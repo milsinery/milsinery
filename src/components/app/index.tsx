@@ -187,7 +187,7 @@ const Application = ({
         }
       >
       {infoLink === '/apps/pulse' && (
-        <NativeShelfBadge className="application__shelf" />
+        <NativeShelfBadge className="application__shelf" linked={false} />
       )}
 
       <div className="application__cover">

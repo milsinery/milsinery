@@ -182,6 +182,8 @@
   z-index: 1;
   width: var(--shelf-width);
   color: var(--color-text-main);
+  cursor: default;
+  pointer-events: none;
 }
 
 .application__shelf.appPage__shelf svg {
