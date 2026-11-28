@@ -169,6 +169,9 @@ const Application = ({
     return () => window.cancelAnimationFrame(id);
   }, [item, canHover, emoji]);
 
+  // Status pills are hidden for now. Flip this to bring Updated/New back;
+  // the pill markup, CSS, and data labels are unchanged.
+  const SHOW_STATUS_LABEL = false;
   const badge = label || (isNewLabel ? 'New' : '');
 
   return (
@@ -203,7 +206,9 @@ const Application = ({
       <div className="application__info">
         <div className="application__title-row">
           <h3 className="application__title t-h2">{name}</h3>
-          {badge && <span className="application__isNewLable">{badge}</span>}
+          {SHOW_STATUS_LABEL && badge && (
+            <span className="application__isNewLable">{badge}</span>
+          )}
         </div>
         <p className="application__description">{info}</p>
         <div className="application__links">
