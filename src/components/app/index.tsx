@@ -177,8 +177,15 @@ const Application = ({
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
-      <div className="application__shell">
-      {badge && <span className="application__isNewLable t-h3">{badge}</span>}
+      <div
+        className={
+          'application__shell' +
+          (infoLink === '/apps/pulse' ? ' application__shell--shelf' : '')
+        }
+      >
+      {infoLink === '/apps/pulse' && (
+        <NativeShelfBadge className="application__shelf" />
+      )}
 
       <div className="application__cover">
         <picture>
@@ -194,7 +201,10 @@ const Application = ({
       </div>
 
       <div className="application__info">
-        <h3 className="application__title t-h2">{name}</h3>
+        <div className="application__title-row">
+          <h3 className="application__title t-h2">{name}</h3>
+          {badge && <span className="application__isNewLable">{badge}</span>}
+        </div>
         <p className="application__description">{info}</p>
         <div className="application__links">
           {comingSoon ? (
@@ -221,7 +231,6 @@ const Application = ({
                   <span className="visually-hidden"> {name}</span>
                 </Link>
               )}
-              {infoLink === '/apps/pulse' && <NativeShelfBadge />}
             </>
           )}
         </div>

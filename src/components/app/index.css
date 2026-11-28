@@ -6,6 +6,8 @@
 /* Visual card lives on the shell so hover scale + radius don't clip
    the review sticker and screenshot fan that overflow it. */
 .application__shell {
+  --shelf-inset: 20px;
+  --shelf-width: clamp(56px, 6.25vmax, 80px);
   position: relative;
   display: flex;
   background-color: var(--color-pad);
@@ -31,8 +33,19 @@
   width: 100%;
 }
 
-.application__title {
+.application__title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35em 0.5em;
   margin-bottom: max(8px, 0.5vmax);
+  /* Same size as .t-h2 so the status pill can be a fraction of the title. */
+  font-size: max(20px, 3vmax);
+  line-height: 1.1;
+}
+
+.application__title {
+  margin-bottom: 0;
 }
 
 .application__description {
@@ -44,13 +57,6 @@
   align-items: center;
   gap: 1.5vmax;
   flex-wrap: wrap;
-}
-
-/* Match .t-h3 link text on the Pulse card. */
-.application__links .appPage__shelf {
-  font-size: max(18px, 2vmax);
-  line-height: 1.1;
-  flex-shrink: 0;
 }
 
 .application__link:last-child {
@@ -122,10 +128,6 @@
   z-index: 1;
 }
 
-.application:hover .application__isNewLable {
-  opacity: 0;
-}
-
 .application:hover .application__shell {
   background-color: var(--color-secondary);
   transform: scale(1.05);
@@ -147,18 +149,45 @@
 }
 
 .application__isNewLable {
-  position: absolute;
-  right: 0;
-  top: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  white-space: nowrap;
+  flex-shrink: 0;
+  /* ~42% of the title, with a readable floor on small viewports. */
+  font-size: max(11px, 0.42em);
+  font-weight: 700;
   line-height: 1;
-  border-radius: 0 1.35vmax 0 1.35vmax;
-  background: var(--color-secondary);
-  padding: 0.55vmax 1.2vmax;
-  transition: all 300ms ease-in-out;
+  color: #000;
+  /* Light-theme --color-secondary yellow, kept in dark theme so black text stays readable
+     (the token itself turns dark blue under prefers-color-scheme: dark). */
+  background: hsl(64, 100%, 58%);
+  border-radius: 999px;
+  padding: 0.22em 0.58em;
+  white-space: nowrap;
+}
+
+/* NativeShelf mark in the Pulse card corner. Inset ~20px; width is the
+   "Updated" pill plus a little, 80px on desktop, scaled down on small screens. */
+.application__shell--shelf {
+  padding-right: calc(var(--shelf-inset) + var(--shelf-width) + 12px);
+}
+
+/* Two-class selectors beat .appPage__shelf { width: fit-content } and
+   .appPage__shelf svg { height: 1.1em }, which would otherwise shrink the
+   homepage corner mark. The Pulse page badge does not use this class. */
+.application__shelf.appPage__shelf {
+  position: absolute;
+  top: var(--shelf-inset);
+  right: var(--shelf-inset);
+  z-index: 1;
+  width: var(--shelf-width);
+  color: var(--color-text-main);
+}
+
+.application__shelf.appPage__shelf svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* Screenshots fan: a small hand of cards, same enter motion as the review. */
@@ -218,6 +247,14 @@
   .application__title,
   .application__info {
     text-align: center;
+  }
+
+  .application__title-row {
+    justify-content: center;
+  }
+
+  .application__shell--shelf {
+    padding-right: 3vmax;
   }
 
   .application__commentary {
