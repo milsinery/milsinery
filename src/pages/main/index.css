@@ -81,7 +81,6 @@
 
   .main__apps,
   .main__mac-apps,
-  .main__extensions,
   .main__plugins, 
   .main__blog {
     margin: 0 0 11vmax 0;
@@ -101,7 +100,6 @@
 
   .main__apps,
   .main__mac-apps,
-  .main__extensions,
   .main__plugins,
   .main__blog {
     display: flex;
@@ -110,7 +108,6 @@
 
   .main__app-title,
   .main__mac-title,
-  .main__extensions-title,
   .main__plugins-title,
   .main__blog-title,
   .main__links-title {

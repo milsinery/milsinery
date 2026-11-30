@@ -51,6 +51,9 @@ const App = () => {
         {/* The plugins list and plugin pages were removed: send old links
             (/plugins and /plugins/:name) to the main page. */}
         <Redirect from="/plugins" to="/" />
+        {/* The PropellerAds Advertiser extension was removed: send old links
+            (/extensions and /extensions/:name) to the main page. */}
+        <Redirect from="/extensions" to="/" />
         <Route exact path="/apps/:name" component={Application} />
         <Route exact path="/apps/weather/privacy-policy" component={PolicyWeather} />
         <Route exact path="/apps/pulse/privacy-policy" component={PolicyPulse} />

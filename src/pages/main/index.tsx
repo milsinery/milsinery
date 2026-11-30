@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import PluginsList from '../../components/pluginsList/index';
-import ExtensionsList from '../../components/extensionsList/index';
 import AppsList from "../../components/appslist/index"
 import MacAppsData from "../../data/macAppsData";
 // Hero photo: swap this one import to change the picture (any square image;
@@ -90,11 +89,6 @@ const Main = () => {
             <section className="main__mac-apps">
               <h2 className="main__mac-title t-h3">Mac applications</h2>
               <AppsList data={MacAppsData}></AppsList>
-            </section>
-
-            <section className="main__extensions">
-              <h2 className="main__extensions-title t-h3">Extensions for browser</h2>
-              <ExtensionsList></ExtensionsList>
             </section>
 
             <section className="main__plugins">
