@@ -1,4 +1,5 @@
 import { CSSProperties, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Helmet from 'react-helmet';
 import pulseScreenshots from '../../../data/pulseScreenshots';
 import posterDuo from '../../../pictures/apps/pulse-promo/poster-duo.png';
@@ -18,7 +19,7 @@ const POSTERS = {
 // Video script, one phrase per card, in order. Edit text here.
 // `poster` pins a promo poster to that card's corner.
 const PHRASES: Array<{ text: string; poster?: keyof typeof POSTERS }> = [
-  { text: 'Hey! Pulse just got a new update - and now it\'s on iPhone Duo.', poster: 'duo' },
+  { text: 'Hey! Pulse just got a new update - now on iPhone Duo and Apple Watch.', poster: 'duo' },
   { text: 'So what\'s the point of Pulse, compared to other task managers?' },
   { text: 'It\'s in the design: it is deliberately simple.' },
   { text: 'On the other hand, it is built to work with AI assistants. Just give your assistant a link to Pulse and say: "Figure it out."' },
@@ -32,7 +33,7 @@ const PHRASES: Array<{ text: string; poster?: keyof typeof POSTERS }> = [
   { text: 'Seriously, all those endless features in other apps: folders, tags, attachments, sorts, and the rest of that junk.' },
   { text: 'All of that was needed when organizing tasks was on the person. Now it just isn\'t.' },
   { text: 'Now there\'s Pulse, where you can do what you need in a couple of seconds: free, with no internet and no tokens.' },
-  { text: 'Pulse needs no sign-up, weighs just 10 MB, and works on all Apple devices - even Apple Watch and Vision Pro.', poster: 'watch' },
+  { text: 'Pulse needs no sign-up, weighs just 10 MB, and works across all your Apple devices - including Apple Watch.', poster: 'watch' },
   { text: 'It collects no data, and sync goes through your iCloud.' },
   { text: 'And the main thing: every feature in Pulse is free, while other apps hide even the basics behind a Pro subscription.' },
   { text: 'Download Pulse right now on iPhone, iPad, Mac, and Apple Watch.' },
@@ -179,6 +180,9 @@ const PulsePromo = () => {
             App Store
             <span className="visually-hidden"> (opens in a new tab)</span>
           </a>
+          <Link className="promo__more t-h3" to="/apps/pulse">
+            Learn more
+          </Link>
         </div>
       </main>
     </>

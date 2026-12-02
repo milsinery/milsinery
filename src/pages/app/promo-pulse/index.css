@@ -121,10 +121,9 @@
   );
 }
 
-/* Pulse green; dark text, white on this green is too low contrast. */
 .promo__card--first {
   background: var(--pulse-green);
-  color: hsl(0, 0%, 9%);
+  color: #fff;
 }
 
 /* ---------- promo posters pinned to card corners ---------- */
@@ -167,19 +166,40 @@
   margin-right: auto;
   transform: none;
   background: var(--pulse-green);
-  color: hsl(0, 0%, 9%);
+  color: #fff;
   text-align: center;
   z-index: 20;
+  transition: transform var(--speed-med) ease, box-shadow var(--speed-med) ease;
 }
 
 a.promo__card--store:link,
 a.promo__card--store:visited {
-  color: hsl(0, 0%, 9%);
+  color: #fff;
   text-decoration-line: none;
 }
 
-a.promo__card--store:hover {
-  color: hsl(0, 0%, 9%);
+a.promo__card--store:hover,
+a.promo__card--store:focus-visible {
+  color: #fff;
+  transform: translateY(-0.55vmax) scale(1.06);
+  box-shadow: 0 1.4vmax 3.6vmax rgba(0, 0, 0, 0.22),
+    0 0.3vmax 0.9vmax rgba(0, 0, 0, 0.1);
+}
+
+a.promo__card--store:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+a.promo__card--store:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.promo__more {
+  display: block;
+  width: fit-content;
+  margin: 1.6vmax auto 0;
+  text-align: center;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -198,6 +218,12 @@ a.promo__card--store:hover {
     box-shadow: 0 0.7vmax 2vmax rgba(0, 0, 0, 0.32),
       0 0.12vmax 0.5vmax rgba(0, 0, 0, 0.16);
   }
+
+  a.promo__card--store:hover,
+  a.promo__card--store:focus-visible {
+    box-shadow: 0 1.4vmax 3.6vmax rgba(0, 0, 0, 0.45),
+      0 0.3vmax 0.9vmax rgba(0, 0, 0, 0.2);
+  }
 }
 
 /* Site-wide reduced motion already shortens transitions. Also skip the lift. */
@@ -207,6 +233,13 @@ a.promo__card--store:hover {
     transform: rotate(var(--rot));
     box-shadow: 0 0.8vmax 2.8vmax rgba(0, 0, 0, 0.12),
       0 0.15vmax 0.6vmax rgba(0, 0, 0, 0.06);
+  }
+
+  a.promo__card--store:hover,
+  a.promo__card--store:focus-visible {
+    transform: none;
+    box-shadow: 0 0.7vmax 2vmax rgba(0, 0, 0, 0.14),
+      0 0.12vmax 0.5vmax rgba(0, 0, 0, 0.06);
   }
 }
 
