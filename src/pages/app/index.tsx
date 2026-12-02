@@ -72,7 +72,7 @@ const App = () => {
                       </a>
                       {promoLink && (
                         <Link to={promoLink}>
-                          <span className="appPage__link t-h2">Why?</span>
+                          <span className="appPage__link t-h2">Why another to-do app?</span>
                         </Link>
                       )}
                       {aiLink && (

@@ -21,7 +21,6 @@ type ApplicationProps = {
   isNewLabel: boolean;
   label?: string;
   comingSoon?: boolean;
-  promoLink?: string;
 };
 
 const HOVER_MQ = '(hover: hover) and (pointer: fine)';
@@ -62,7 +61,6 @@ const Application = ({
   isNewLabel,
   label,
   comingSoon,
-  promoLink,
 }: ApplicationProps) => {
   const pool = useMemo(
     () => buildHoverPool(comment ?? [], screenshots ?? []),
@@ -239,11 +237,6 @@ const Application = ({
                 </Link>
               )}
 
-              {promoLink && (
-                <Link to={promoLink}>
-                  <span className="application__link t-h3">Why?</span>
-                </Link>
-              )}
             </>
           )}
         </div>
