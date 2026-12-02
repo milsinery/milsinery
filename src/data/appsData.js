@@ -50,7 +50,7 @@ const appsData = [
         {
           heading: 'Everything in its own time',
           paragraphs: [
-            'Organize tasks into lists: today, this week, someday — or pick a specific date. Tasks appear in the right place when their time comes.',
+            'Organize tasks into lists: today, tomorrow, this week, this month, this year, later — or pick a specific date. Tasks appear in the right place when their time comes.',
           ],
         },
         {

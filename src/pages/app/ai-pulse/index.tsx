@@ -26,7 +26,7 @@ const PulseForAI = () => {
           <div className="app__section">
             <h2 className="t-h3">What Pulse is</h2>
             <p>
-              Pulse is a local task and note list for iPhone, iPad, and Mac. Tasks sit in a period: today, tomorrow, week, month, or year. A task can also sit on a specific date. Notes have no period and no deadline. Finished tasks stay visible until the end of the day, then move to Done.
+              Pulse is a local task and note list for iPhone, iPad, and Mac. Tasks sit in a period: today, tomorrow, week, month, year, or later. Later has no date and no reminder. It stays where you put it and never goes overdue. A task can also sit on a specific date. Notes have no period and no deadline. Finished tasks stay visible until the end of the day, then move to Done.
             </p>
             <p>
               Pulse does not add, edit, or complete items for you. An assistant does that through the URL scheme or Shortcuts, on the person’s device.
@@ -39,13 +39,14 @@ const PulseForAI = () => {
               URLs only add. They cannot list, edit, complete, or delete. <code>pulse://add</code> creates a task. <code>pulse://note</code> creates a note. Percent-encode the text. A task with no <code>when</code> and no <code>date</code> goes to Today.
             </p>
             <p>
-              <code>when</code> is <code>tomorrow</code>, <code>week</code>, <code>month</code>, or <code>year</code>. <code>date</code> is <code>YYYY-MM-DD</code>. If both are valid, the date wins.
+              <code>when</code> is <code>today</code>, <code>tomorrow</code>, <code>week</code>, <code>month</code>, <code>year</code>, or <code>later</code>. <code>date</code> is <code>YYYY-MM-DD</code>. If both are valid, the date wins. A reminder on <code>later</code> is an error and nothing is saved. <code>when=someday</code> is not a period.
             </p>
             <p>
               Put a time in <code>remind</code>, not in the title. <code>remind=HH:mm</code> is a clock time on the task’s day. <code>remind=YYYY-MM-DDTHH:mm</code> is an absolute time and may fall on another day.
             </p>
             <p><code>pulse://add?text=Buy%20milk</code></p>
             <p><code>pulse://add?text=Buy%20milk&amp;when=tomorrow</code></p>
+            <p><code>pulse://add?text=Read%20later&amp;when=later</code></p>
             <p><code>pulse://add?text=Dentist&amp;date=2026-11-02</code></p>
             <p><code>pulse://add?text=Standup&amp;remind=09:30</code></p>
             <p><code>pulse://add?text=Call&amp;date=2026-11-02&amp;remind=2026-11-03T09:00</code></p>
@@ -63,7 +64,7 @@ const PulseForAI = () => {
             <ul className="app__section">
               <li>
                 <p>
-                  Create Task. Content. Category, default Today: Today, Tomorrow, This week, This month, This year. Reminder time, optional.
+                  Create Task. Content. Category, default Today: Today, Tomorrow, This week, This month, This year, Later. Reminder time, optional. Later does not accept a reminder.
                 </p>
               </li>
               <li>
@@ -72,11 +73,13 @@ const PulseForAI = () => {
                 </p>
               </li>
               <li>
-                <p>Get Tasks. Time period, optional. Returns JSON.</p>
+                <p>
+                  Get Tasks. Time period, optional: Today, Tomorrow, This week, This month, This year, Later. Returns JSON.
+                </p>
               </li>
               <li>
                 <p>
-                  Edit Task. ID. Content. Time period. Date. Clear date. Reminder time. Remove reminder. A period and a date together are rejected. Clear date and a date together are rejected. Reminder time and Remove reminder together are rejected.
+                  Edit Task. ID. Content. Time period. Date. Clear date. Reminder time. Remove reminder. A period and a date together are rejected. Clear date and a date together are rejected. Reminder time and Remove reminder together are rejected. Reminder time on Later is rejected.
                 </p>
               </li>
               <li>
@@ -127,7 +130,7 @@ const PulseForAI = () => {
               Ask the person before you delete a task or a note. The actions themselves do not ask.
             </p>
             <p>
-              Do not put a time in the title. Put it in Reminder time, or in <code>remind</code> on a URL.
+              Do not put a time in the title. Put it in Reminder time, or in <code>remind</code> on a URL. Do not put a reminder on Later.
             </p>
             <p>
               Pulse is local-first. It collects no data. Tasks and notes stay on the device and sync through the person’s iCloud.
