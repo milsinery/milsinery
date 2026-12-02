@@ -41,7 +41,7 @@ const App = () => {
           </header>
 
           {appData &&
-            appData.map(({ webp, png, info, name, installLink, policyLink, EULA, aboutLink, aiLink, page, screenshots }) => (
+            appData.map(({ webp, png, info, name, installLink, policyLink, EULA, aboutLink, aiLink, promoLink, page, screenshots }) => (
               <div className="appPage__content">
                 <div className="appPage__head">
                   <div className="appPage__title">
@@ -70,6 +70,11 @@ const App = () => {
                         </span>
                         <span className="visually-hidden"> {name} (opens in new tab)</span>
                       </a>
+                      {promoLink && (
+                        <Link to={promoLink}>
+                          <span className="appPage__link t-h2">Why?</span>
+                        </Link>
+                      )}
                       {aiLink && (
                         <Link to={aiLink}>
                           <span className="appPage__link t-h2">Use with your AI assistant</span>

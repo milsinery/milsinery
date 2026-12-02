@@ -44,6 +44,7 @@ const appsData = [
     ],
     screenshots: pulseScreenshots,
     aiLink: '/apps/pulse/ai',
+    promoLink: '/apps/pulse/promo',
     page: {
       // App Store description. Lead-in lines are headings; wording unchanged.
       description: [

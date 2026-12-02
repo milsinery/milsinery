@@ -40,7 +40,7 @@
   width: var(--shot-w);
   aspect-ratio: 800 / 1731;
   margin-left: calc(var(--shot-w) / -2);
-  border-radius: 8px;
+  border-radius: 0.5rem;
   overflow: hidden;
   background: var(--color-bg);
   box-shadow: 0 0.8vmax 2.8vmax rgba(0, 0, 0, 0.12),
@@ -137,7 +137,7 @@
   right: calc(var(--poster-w) * -0.28);
   width: var(--poster-w);
   aspect-ratio: 1080 / 1920;
-  border-radius: 8px;
+  border-radius: 0.5rem;
   overflow: hidden;
   box-shadow: 0 0.8vmax 2.4vmax rgba(0, 0, 0, 0.22),
     0 0.15vmax 0.6vmax rgba(0, 0, 0, 0.08);
