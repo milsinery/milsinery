@@ -48,7 +48,7 @@ const Pulse = () => {
               You are responsible for which tools you grant access, and for reviewing the changes they make. The Developer is not responsible for third-party services, their availability, or how they handle data.
             </p>
             <p>
-              How an assistant can use Pulse is described on the <Link to="/apps/pulse/ai">For AI assistants</Link> page.
+              How an assistant can use Pulse is described on the <Link to="/apps/pulse/ai">Use with your AI assistant</Link> page.
             </p>
           </div>
 

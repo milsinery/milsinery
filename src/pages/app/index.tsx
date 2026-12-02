@@ -72,7 +72,7 @@ const App = () => {
                       </a>
                       {aiLink && (
                         <Link to={aiLink}>
-                          <span className="appPage__link t-h2">For AI assistants</span>
+                          <span className="appPage__link t-h2">Use with your AI assistant</span>
                         </Link>
                       )}
                          { aboutLink && <a
