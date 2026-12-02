@@ -12,7 +12,7 @@ const INSTALL_LINK =
   'https://apps.apple.com/us/app/pulse-tasks-notes/id6754890551';
 
 const POSTERS = {
-  duo: { src: posterDuo, webp: posterDuoWebp, rot: -7, width: 1080, height: 1920 },
+  duo: { src: posterDuo, webp: posterDuoWebp, rot: 9, width: 1080, height: 1920 },
   watch: { src: posterWatch, webp: posterWatchWebp, rot: 8, width: 1080, height: 1920 },
 };
 
