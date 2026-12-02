@@ -1,19 +1,47 @@
 .error {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   height: 100%;
   width: 100%;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
+/* Same column and insets as the back-link headers on app pages
+   (6vmax 4vmax margins, max-width 1280px, centered). */
 .error__wrapper {
+  position: absolute;
+  top: 6vmax;
+  left: 4vmax;
+  right: 4vmax;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  max-width: 80vmax;
-  margin: 6vmax 4vmax 12vmax 4vmax;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.error__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2vmax;
+}
+
+.error__header > a {
+  flex-shrink: 0;
+}
+
+.error__hint {
+  margin: 0;
+  text-align: right;
 }
 
 .error__title {
-  margin: 0 0 3vmax 0;
+  margin: 0;
+  text-align: center;
 }

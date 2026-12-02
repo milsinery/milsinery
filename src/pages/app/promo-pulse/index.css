@@ -1,0 +1,170 @@
+/* Pulse promo page: video-script phrases on tilted cards under a fan of
+   App Store screenshots. Reuses the site's theme variables and the
+   .t-h2 type (the same style as the Install / Privacy policy links). */
+
+.promo {
+  --pulse-green: hsl(120, 100%, 46%);
+  /* Card colours follow the theme: light = black card / white text,
+     dark = light card / dark text (text-main and bg swap). */
+  --card-bg: var(--color-text-main);
+  --card-text: var(--color-bg);
+  /* Card width, and how far from the centre the cards sit. */
+  --card-w: min(100%, max(70%, 28rem), 52rem);
+  --shift: clamp(0px, 8vw, 9rem);
+  --shot-w: clamp(104px, 15vw, 260px);
+
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ---------- hero fan ---------- */
+
+.promo__hero {
+  position: relative;
+  /* The screenshots hang above the top edge, which clips them. */
+  height: calc(var(--shot-w) * 2.4);
+  margin-bottom: 4vmax;
+}
+
+.promo__shot {
+  position: absolute;
+  top: calc(var(--shot-w) * var(--y));
+  left: var(--x);
+  width: var(--shot-w);
+  aspect-ratio: 800 / 1731;
+  margin-left: calc(var(--shot-w) / -2);
+  border-radius: calc(var(--shot-w) * 0.1);
+  overflow: hidden;
+  background: var(--color-bg);
+  border: 1px solid var(--color-hairline);
+  box-shadow: 0 0.8vmax 2.8vmax rgba(0, 0, 0, 0.12),
+    0 0.15vmax 0.6vmax rgba(0, 0, 0, 0.06);
+  transform: rotate(var(--rot));
+}
+
+.promo__shot picture,
+.promo__shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- cards ---------- */
+
+.promo__wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: calc(3vmax + 2vw);
+  margin: 0 4vmax 12vmax 4vmax;
+  max-width: 1280px;
+  /* Wider than the cards: centre the column on large screens. */
+  margin-left: max(4vmax, calc((100% - 1280px) / 2));
+  margin-right: max(4vmax, calc((100% - 1280px) / 2));
+}
+
+.promo__card {
+  position: relative;
+  width: var(--card-w);
+  padding: 2.4vmax 2.6vmax;
+  border-radius: 2vmax;
+  background: var(--card-bg);
+  color: var(--card-text);
+  --d: calc(var(--shift) * var(--shift-k));
+  transform: rotate(var(--rot));
+}
+
+/* Centre of the card sits --d from the middle. Once that would push the
+   card past the side padding, margin-left stops at the edge (max / min),
+   so narrow screens pull the cards to the middle and, below the card
+   width, to a plain column. */
+.promo__card--left {
+  margin-left: max(0px, calc(50% - var(--card-w) / 2 - var(--d)));
+}
+
+.promo__card--right {
+  margin-left: min(
+    calc(100% - var(--card-w)),
+    calc(50% - var(--card-w) / 2 + var(--d))
+  );
+}
+
+/* Pulse green; dark text, white on this green is too low contrast. */
+.promo__card--first {
+  background: var(--pulse-green);
+  color: hsl(0, 0%, 9%);
+}
+
+.promo__link {
+  display: block;
+  width: fit-content;
+  margin-top: 1.2vmax;
+}
+
+.promo__card a:link,
+.promo__card a:visited {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+}
+
+.promo__card a:hover {
+  color: var(--pulse-green);
+}
+
+/* ---------- watch pinned to a card corner ---------- */
+
+.promo__watch {
+  position: absolute;
+  top: calc(var(--watch-w) * -0.08);
+  right: calc(var(--watch-w) * -0.3);
+  width: var(--watch-w);
+  aspect-ratio: 422 / 514;
+  border-radius: 24%;
+  overflow: hidden;
+  border: 3px solid hsl(0, 0%, 9%);
+  box-shadow: 0 0.8vmax 2.4vmax rgba(0, 0, 0, 0.3);
+  transform: rotate(9deg);
+}
+
+/* Keep the text clear of the watch. */
+.promo__card--watch {
+  --watch-w: clamp(88px, 14vmax, 230px);
+  min-height: calc(var(--watch-w) * 1.1);
+  padding-right: calc(var(--watch-w) * 0.62 + 2.6vmax);
+}
+
+.promo__watch picture,
+.promo__watch img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-color-scheme: dark) {
+  .promo__watch {
+    border-color: var(--color-bg);
+  }
+}
+
+/* ---------- small screens ---------- */
+
+@media screen and (max-width: 600px) {
+  .promo__card {
+    font-size: max(20px, 2.6vmax);
+    padding: 3vmax 3.4vmax;
+    border-radius: 3vmax;
+  }
+
+  .promo__card--watch {
+    --watch-w: 76px;
+    padding-right: calc(var(--watch-w) * 0.55 + 3vmax);
+  }
+
+  .promo__watch {
+    right: calc(var(--watch-w) * -0.12);
+  }
+}
