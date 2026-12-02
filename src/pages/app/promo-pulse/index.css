@@ -23,15 +23,19 @@
 /* ---------- hero fan ---------- */
 
 .promo__hero {
+  /* Space above the fan so rotated and hovered shots stay on-page.
+     Absolute children are positioned against the padding box, so the
+     same token is added to each shot's top. Left/right may still spill. */
+  --fan-pad-top: calc(var(--shot-w) * 0.72 + 1.2vmax);
   position: relative;
-  /* The screenshots hang above the top edge, which clips them. */
-  height: calc(var(--shot-w) * 2.4);
-  margin-bottom: 4vmax;
+  height: calc(var(--fan-pad-top) + var(--shot-w) * 2.65);
+  /* Extra room under the fan for the Duo poster that sticks up from card 1. */
+  margin-bottom: calc(clamp(88px, 11.5vmax, 190px) * 1.15 + 6vmax);
 }
 
 .promo__shot {
   position: absolute;
-  top: calc(var(--shot-w) * var(--y));
+  top: calc(var(--fan-pad-top) + var(--shot-w) * var(--y));
   left: var(--x);
   width: var(--shot-w);
   aspect-ratio: 800 / 1731;
