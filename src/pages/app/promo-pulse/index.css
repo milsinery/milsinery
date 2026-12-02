@@ -50,7 +50,9 @@
     0 0.15vmax 0.6vmax rgba(0, 0, 0, 0.06);
   transform: rotate(var(--rot));
   transform-origin: 50% 80%;
-  transition: transform var(--speed-med) ease, box-shadow var(--speed-med) ease;
+  /* Slow settle on leave; :hover below uses a snappier duration. */
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.52s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
 }
 
@@ -60,6 +62,8 @@
   transform: rotate(var(--rot)) translateY(-0.55vmax) scale(1.06);
   box-shadow: 0 1.4vmax 3.6vmax rgba(0, 0, 0, 0.22),
     0 0.3vmax 0.9vmax rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .promo__shot:focus {
@@ -134,6 +138,9 @@
   border-radius: 2.6vmax;
   background: var(--pulse-green);
   color: #fff;
+  /* Nudge right so the card plus the Duo poster on the right
+     sit optically in the middle, not pulled left. */
+  margin-left: max(0px, calc(50% - var(--card-w) / 2 + var(--poster-w) * 0.22));
 }
 
 .promo__card--watch {
@@ -182,13 +189,17 @@
   color: #fff;
   text-align: center;
   z-index: 20;
-  transition: transform var(--speed-med) ease, box-shadow var(--speed-med) ease;
 }
 
+/* Global a:link / a:hover only transition color and beat a class-only
+   rule, so the lift transition has to live on these more specific selectors.
+   Slow settle on leave, snappy lift on hover. */
 a.promo__card--store:link,
 a.promo__card--store:visited {
   color: #fff;
   text-decoration-line: none;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 a.promo__card--store:hover,
@@ -197,6 +208,8 @@ a.promo__card--store:focus-visible {
   transform: translateY(-0.55vmax) scale(1.06);
   box-shadow: 0 1.4vmax 3.6vmax rgba(0, 0, 0, 0.22),
     0 0.3vmax 0.9vmax rgba(0, 0, 0, 0.1);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 a.promo__card--store:focus {
@@ -269,6 +282,7 @@ a.promo__card--store:focus:not(:focus-visible) {
   .promo__card--first {
     font-size: 5vmax;
     padding: 4vmax 4.2vmax;
+    margin-left: 0;
   }
 
   /* Stacked almost full-width here, so don't let cards overlap text. */
