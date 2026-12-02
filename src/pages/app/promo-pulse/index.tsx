@@ -122,7 +122,8 @@ const PulsePromo = () => {
         <div className="promo__wrapper">
           {PHRASES.map(({ text, poster }, i) => {
             const left = i % 2 === 0; // 1st, 3rd, ... shift left; 2nd, 4th, ... right
-            const angle = (1.5 + rand(i, 1) * 2.5) * (left ? -1 : 1);
+            const angle =
+              i === 0 ? -1.2 : (1.5 + rand(i, 1) * 2.5) * (left ? -1 : 1);
             const shift = 0.55 + rand(i, 2) * 0.8;
             // Deterministic gaps. A few pairs tuck under the previous card's
             // corner (negative --stack-k). Skip poster cards and the ones
@@ -135,10 +136,12 @@ const PulsePromo = () => {
             return (
               <div
                 className={
-                  'promo__card t-h2' +
+                  'promo__card ' +
+                  (i === 0 ? 't-h1' : 't-h2') +
                   (left ? ' promo__card--left' : ' promo__card--right') +
                   (i === 0 ? ' promo__card--first' : '') +
-                  (pin ? ' promo__card--poster' : '')
+                  (pin ? ' promo__card--poster' : '') +
+                  (poster === 'watch' ? ' promo__card--watch' : '')
                 }
                 key={text}
                 style={

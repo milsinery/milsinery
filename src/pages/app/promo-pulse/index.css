@@ -4,6 +4,8 @@
 
 .promo {
   --pulse-green: hsl(120, 100%, 46%);
+  /* Vivid magenta from the Apple Watch promo poster. */
+  --pulse-pink: #fe0188;
   /* Card colours follow the theme: light = black card / white text,
      dark = light card / dark text (text-main and bg swap). */
   --card-bg: var(--color-text-main);
@@ -11,7 +13,8 @@
   /* Card width, and how far from the centre the cards sit. */
   --card-w: min(100%, max(70%, 28rem), 52rem);
   --shift: clamp(0px, 8vw, 9rem);
-  --shot-w: clamp(104px, 15vw, 260px);
+  --shot-w: clamp(120px, 17vw, 300px);
+  --poster-w: clamp(104px, 13.5vmax, 230px);
 
   position: relative;
   height: 100%;
@@ -29,8 +32,8 @@
   --fan-pad-top: calc(var(--shot-w) * 0.72 + 1.2vmax);
   position: relative;
   height: calc(var(--fan-pad-top) + var(--shot-w) * 2.65);
-  /* Extra room under the fan for the Duo poster that sticks up from card 1. */
-  margin-bottom: calc(clamp(88px, 11.5vmax, 190px) * 1.15 + 6vmax);
+  /* Tight gap like before bf239b8, with a little room for the Duo poster. */
+  margin-bottom: calc(4vmax + var(--poster-w) * 0.28);
 }
 
 .promo__shot {
@@ -40,7 +43,7 @@
   width: var(--shot-w);
   aspect-ratio: 800 / 1731;
   margin-left: calc(var(--shot-w) / -2);
-  border-radius: 0.5rem;
+  border-radius: 1rem;
   overflow: hidden;
   background: var(--color-bg);
   box-shadow: 0 0.8vmax 2.8vmax rgba(0, 0, 0, 0.12),
@@ -125,7 +128,16 @@
 }
 
 .promo__card--first {
+  --card-w: min(100%, 62rem);
+  width: var(--card-w);
+  padding: 3.4vmax 4vmax;
+  border-radius: 2.6vmax;
   background: var(--pulse-green);
+  color: #fff;
+}
+
+.promo__card--watch {
+  background: var(--pulse-pink);
   color: #fff;
 }
 
@@ -137,7 +149,7 @@
   right: calc(var(--poster-w) * -0.28);
   width: var(--poster-w);
   aspect-ratio: 1080 / 1920;
-  border-radius: 0.5rem;
+  border-radius: 1rem;
   overflow: hidden;
   box-shadow: 0 0.8vmax 2.4vmax rgba(0, 0, 0, 0.22),
     0 0.15vmax 0.6vmax rgba(0, 0, 0, 0.08);
@@ -146,7 +158,6 @@
 
 /* Keep the text clear of the poster. */
 .promo__card--poster {
-  --poster-w: clamp(88px, 11.5vmax, 190px);
   min-height: calc(var(--poster-w) * 1.55);
   padding-right: calc(var(--poster-w) * 0.72 + 2.6vmax);
 }
@@ -254,13 +265,19 @@ a.promo__card--store:focus:not(:focus-visible) {
     border-radius: 3vmax;
   }
 
+  /* Same size as the Pulse heading (t-h1 is 5vmax below 640px). */
+  .promo__card--first {
+    font-size: 5vmax;
+    padding: 4vmax 4.2vmax;
+  }
+
   /* Stacked almost full-width here, so don't let cards overlap text. */
   .promo__card:not(:first-child) {
     margin-top: max(2.2vmax, calc(var(--stack-base) * var(--stack-k)));
   }
 
   .promo__card--poster {
-    --poster-w: 72px;
+    --poster-w: 88px;
     padding-right: calc(var(--poster-w) * 0.65 + 3vmax);
   }
 
