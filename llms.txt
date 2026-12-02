@@ -1,0 +1,64 @@
+# milsinery.com
+
+> The personal site of Vladimir Bykov, a product designer and indie iOS developer. Home of Pulse, How you feel, Mac apps, and Figma plugins.
+
+milsinery.com is a small, independently made site. Vladimir Bykov is a product designer with 15+ years in design, now working in an AI-native way. The site presents his Apple apps, a few Mac utilities, and free Figma plugins, with direct links to the App Store, GitHub, and Figma Community.
+
+The site uses a hash router. Page URLs look like `https://milsinery.com/#/path`.
+
+## Site
+
+- [Home](https://milsinery.com/): Product designer, 15+ years in. AI-native now.
+- [Pulse](https://milsinery.com/#/apps/pulse): Tasks and notes in one place. No AI in the app, no tracking, no bloat. For iPhone, iPhone Duo, iPad, Mac, and Apple Watch.
+- [Pulse — Why another to-do app?](https://milsinery.com/#/apps/pulse/promo): An 18-card keynote-style presentation of Pulse. Full text is in the section below.
+- [Pulse for AI assistants](https://milsinery.com/#/apps/pulse/ai): How an assistant can add Pulse tasks and notes with a URL, and list, edit, complete, or delete them with Shortcuts.
+- [Pulse privacy policy](https://milsinery.com/#/apps/pulse/privacy-policy)
+- [Pulse terms of use](https://milsinery.com/#/apps/pulse/terms-of-use)
+- [Pulse on the App Store](https://apps.apple.com/us/app/pulse-tasks-notes/id6754890551)
+- [Making of Pulse](https://medium.com/@milsinery/pulse-tasks-notes-06943b80e001)
+- [How you feel](https://milsinery.com/#/apps/weather): Weather right now, today, and tomorrow.
+- [How you feel on the App Store](https://apps.apple.com/us/app/weather-how-you-feel/id6739215959)
+- [How you feel privacy policy](https://milsinery.com/#/apps/weather/privacy-policy)
+- [Making of How you feel](https://medium.com/@milsinery/weather-how-you-feel-5a82a6c48ab4)
+- [Stay Awake](https://github.com/milsinery/stay-awake/releases/latest/download/StayAwake.dmg): A Mac app that keeps the machine awake, even with the lid closed.
+
+## Pulse — Why another to-do app?
+
+Source: [https://milsinery.com/#/apps/pulse/promo](https://milsinery.com/#/apps/pulse/promo)
+
+This page is an 18-card keynote-style presentation of Pulse. It is written and paced in the spirit of Steve Jobs's on-stage cadence: short punchy beats, deliberate pauses between cards, calm confidence, and a conversational "one more thing" rhythm. It is a visual essay, not a documentation page. Each card is one spoken beat. A fan of Pulse App Store screenshots sits at the top. An iPhone Duo poster is pinned to card 1, and an Apple Watch poster is pinned to card 15. A centered App Store card and a "Learn more" link follow the last phrase.
+
+The cards, in order:
+
+1. Hey! Pulse just got a new update - now on iPhone Duo and Apple Watch.
+2. So what's the point of Pulse, compared to other task managers?
+3. It's in the design: it is deliberately simple.
+4. On the other hand, it is built to work with AI assistants. Just give your assistant a link to Pulse and say: "Figure it out."
+5. Sure, you can keep those same tasks in a chat with an AI now. But here's the catch.
+6. In a chat, tasks get lost. A list stays right in front of you. Pulse keeps a familiar, clear interface.
+7. And let your AI assistant handle all the hard part.
+8. For example, my ChatGPT sets me tasks for recurring events: paying bills and classes, puts together shopping lists, and so on.
+9. In notes, it keeps my thoughts, or anything I want to keep in front of me.
+10. It also looks at completed tasks. For the last three months, it pointed out where I could save money.
+11. In the end, the AI does all the work, and I just have a simple, handy list - no bloated features.
+12. Seriously, all those endless features in other apps: folders, tags, attachments, sorts, and the rest of that junk.
+13. All of that was needed when organizing tasks was on the person. Now it just isn't.
+14. Now there's Pulse, where you can do what you need in a couple of seconds: free, with no internet and no tokens.
+15. Pulse needs no sign-up, weighs just 10 MB, and works across all your Apple devices - including Apple Watch.
+16. It collects no data, and sync goes through your iCloud.
+17. And the main thing: every feature in Pulse is free, while other apps hide even the basics behind a Pro subscription.
+18. Download Pulse right now on iPhone, iPad, Mac, and Apple Watch.
+
+After the eighteenth card there is a call to action labeled "App Store", linking to [Pulse on the App Store](https://apps.apple.com/us/app/pulse-tasks-notes/id6754890551), and a text link labeled "Learn more" to the [Pulse app page](https://milsinery.com/#/apps/pulse).
+
+## Optional
+
+- [Figma plugins](https://milsinery.com/): Renamer, Color Fixer, Meow!, Abracadabra!, COFT, and Now Inside! are listed on the home page.
+- [Renamer for Figma](https://www.figma.com/community/plugin/1185219382747213717/Renamer)
+- [Telegram](https://t.me/milsinery)
+- [Telegram channel](https://t.me/areyoureallyadesigner)
+- [LinkedIn](https://www.linkedin.com/in/milsinery)
+- [Behance](https://www.behance.net/milsinery)
+- [Instagram](https://instagram.com/milsinery)
+- [VSCO](https://www.vsco.co/milsinery)
+- Email: milsinery@icloud.com
