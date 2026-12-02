@@ -98,7 +98,7 @@ const appsData = [
         {
           heading: 'Pulse on all your devices',
           paragraphs: [
-            'On iPhone, iPad, Mac and Apple Watch. Now on iPhone Duo too — more room for your tasks and notes.',
+            'On iPhone, iPhone Duo, iPad, Mac, and Apple Watch.',
           ],
         },
       ],
