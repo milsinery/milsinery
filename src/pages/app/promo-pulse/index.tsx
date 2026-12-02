@@ -90,6 +90,20 @@ const PulsePromo = () => {
       <main className="promo effect-fade-in effect-zoom-in">
         <h1 className="visually-hidden" tabIndex={-1}>Pulse</h1>
 
+        <header className="promo__header">
+          <Link to="/apps/pulse">
+            <span className="t-h3">Back to Pulse</span>
+          </Link>
+          <a
+            href={INSTALL_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="t-h3">App Store</span>
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </header>
+
         <div className="promo__hero">
           {FAN.map(({ shot, rot, y }, i) => {
             const s = pulseScreenshots[shot];

@@ -23,6 +23,30 @@
   overflow-y: auto;
 }
 
+/* Same column and insets as the back-link headers on app and 404 pages
+   (6vmax 4vmax, max-width 1280px, Back on the left, a link on the right). */
+.promo__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2vmax;
+  max-width: 1280px;
+  width: 100%;
+  margin: 6vmax auto 0;
+  padding: 0 4vmax;
+  position: relative;
+  z-index: 30;
+  box-sizing: border-box;
+}
+
+.promo__header > a {
+  flex-shrink: 0;
+}
+
+.promo__header > a:last-child {
+  text-align: right;
+}
+
 /* ---------- hero fan ---------- */
 
 .promo__hero {
