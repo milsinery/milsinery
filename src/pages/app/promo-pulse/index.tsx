@@ -26,7 +26,7 @@ const PHRASES: Array<{ text: string; poster?: keyof typeof POSTERS }> = [
   { text: 'Sure, you can keep those same tasks in a chat with an AI now. But here\'s the catch.' },
   { text: 'In a chat, tasks get lost. A list stays right in front of you. Pulse keeps a familiar, clear interface.' },
   { text: 'And let your AI assistant handle all the hard part.' },
-  { text: 'For example, my ChatGPT sets me tasks for recurring events: paying bills and classes, puts together shopping lists, and so on.' },
+  { text: 'For example, my Grok sets me tasks for recurring events: paying bills and classes, puts together shopping lists, and so on.' },
   { text: 'In notes, it keeps my thoughts, or anything I want to keep in front of me.' },
   { text: 'It also looks at completed tasks. For the last three months, it pointed out where I could save money.' },
   { text: 'In the end, the AI does all the work, and I just have a simple, handy list - no bloated features.' },
@@ -36,7 +36,7 @@ const PHRASES: Array<{ text: string; poster?: keyof typeof POSTERS }> = [
   { text: 'Pulse needs no sign-up, weighs just 10 MB, and works across all your Apple devices - including Apple Watch.', poster: 'watch' },
   { text: 'It collects no data, and sync goes through your iCloud.' },
   { text: 'And the main thing: every feature in Pulse is free, while other apps hide even the basics behind a Pro subscription.' },
-  { text: 'Download Pulse right now on iPhone, iPad, Mac, and Apple Watch.' },
+  { text: 'Download Pulse right now on iPhone, iPhone Duo, iPad, Mac, and Apple Watch.' },
 ];
 
 // Stable pseudo-random in [0, 1) for an index and a seed, so the layout is
