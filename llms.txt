@@ -37,7 +37,7 @@ The cards, in order:
 5. Sure, you can keep those same tasks in a chat with an AI now. But here's the catch.
 6. In a chat, tasks get lost. A list stays right in front of you. Pulse keeps a familiar, clear interface.
 7. And let your AI assistant handle all the hard part.
-8. For example, my ChatGPT sets me tasks for recurring events: paying bills and classes, puts together shopping lists, and so on.
+8. For example, my Grok sets me tasks for recurring events: paying bills and classes, puts together shopping lists, and so on.
 9. In notes, it keeps my thoughts, or anything I want to keep in front of me.
 10. It also looks at completed tasks. For the last three months, it pointed out where I could save money.
 11. In the end, the AI does all the work, and I just have a simple, handy list - no bloated features.
@@ -47,7 +47,7 @@ The cards, in order:
 15. Pulse needs no sign-up, weighs just 10 MB, and works across all your Apple devices - including Apple Watch.
 16. It collects no data, and sync goes through your iCloud.
 17. And the main thing: every feature in Pulse is free, while other apps hide even the basics behind a Pro subscription.
-18. Download Pulse right now on iPhone, iPad, Mac, and Apple Watch.
+18. Download Pulse right now on iPhone, iPhone Duo, iPad, Mac, and Apple Watch.
 
 After the eighteenth card there is a call to action labeled "App Store", linking to [Pulse on the App Store](https://apps.apple.com/us/app/pulse-tasks-notes/id6754890551), and a text link labeled "Learn more" to the [Pulse app page](https://milsinery.com/#/apps/pulse).
 
