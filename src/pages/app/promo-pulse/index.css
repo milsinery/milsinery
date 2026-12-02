@@ -36,13 +36,33 @@
   width: var(--shot-w);
   aspect-ratio: 800 / 1731;
   margin-left: calc(var(--shot-w) / -2);
-  border-radius: calc(var(--shot-w) * 0.1);
+  /* Same radius as .appPage__shot on the Pulse app page. */
+  border-radius: 2rem;
   overflow: hidden;
   background: var(--color-bg);
-  border: 1px solid var(--color-hairline);
   box-shadow: 0 0.8vmax 2.8vmax rgba(0, 0, 0, 0.12),
     0 0.15vmax 0.6vmax rgba(0, 0, 0, 0.06);
   transform: rotate(var(--rot));
+  transform-origin: 50% 80%;
+  transition: transform var(--speed-med) ease, box-shadow var(--speed-med) ease;
+  cursor: pointer;
+}
+
+/* Lift on hover or keyboard focus; z-index is handled in React and stays. */
+.promo__shot:hover,
+.promo__shot:focus-visible {
+  transform: rotate(var(--rot)) translateY(-0.55vmax) scale(1.06);
+  box-shadow: 0 1.4vmax 3.6vmax rgba(0, 0, 0, 0.22),
+    0 0.3vmax 0.9vmax rgba(0, 0, 0, 0.1);
+}
+
+.promo__shot:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.promo__shot:focus:not(:focus-visible) {
+  outline: none;
 }
 
 .promo__shot picture,
@@ -56,9 +76,10 @@
 /* ---------- cards ---------- */
 
 .promo__wrapper {
+  --stack-base: calc(3vmax + 2vw);
   display: flex;
   flex-direction: column;
-  gap: calc(3vmax + 2vw);
+  gap: 0;
   margin: 0 4vmax 12vmax 4vmax;
   max-width: 1280px;
   /* Wider than the cards: centre the column on large screens. */
@@ -75,6 +96,14 @@
   color: var(--card-text);
   --d: calc(var(--shift) * var(--shift-k));
   transform: rotate(var(--rot));
+  box-shadow: 0 0.7vmax 2vmax rgba(0, 0, 0, 0.14),
+    0 0.12vmax 0.5vmax rgba(0, 0, 0, 0.06);
+}
+
+/* Varied gaps, and a few slight overlaps, come from --stack-k.
+   Padding is larger than the overlap, so text stays clear. */
+.promo__card:not(:first-child) {
+  margin-top: calc(var(--stack-base) * var(--stack-k));
 }
 
 /* Centre of the card sits --d from the middle. Once that would push the
@@ -98,55 +127,86 @@
   color: hsl(0, 0%, 9%);
 }
 
-.promo__link {
-  display: block;
-  width: fit-content;
-  margin-top: 1.2vmax;
-}
+/* ---------- promo posters pinned to card corners ---------- */
 
-.promo__card a:link,
-.promo__card a:visited {
-  color: inherit;
-  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
-}
-
-.promo__card a:hover {
-  color: var(--pulse-green);
-}
-
-/* ---------- watch pinned to a card corner ---------- */
-
-.promo__watch {
+.promo__poster {
   position: absolute;
-  top: calc(var(--watch-w) * -0.08);
-  right: calc(var(--watch-w) * -0.3);
-  width: var(--watch-w);
-  aspect-ratio: 422 / 514;
-  border-radius: 24%;
+  top: calc(var(--poster-w) * -0.1);
+  right: calc(var(--poster-w) * -0.28);
+  width: var(--poster-w);
+  aspect-ratio: 1080 / 1920;
+  /* Same radius as .appPage__shot on the Pulse app page. */
+  border-radius: 2rem;
   overflow: hidden;
-  border: 3px solid hsl(0, 0%, 9%);
-  box-shadow: 0 0.8vmax 2.4vmax rgba(0, 0, 0, 0.3);
-  transform: rotate(9deg);
+  box-shadow: 0 0.8vmax 2.4vmax rgba(0, 0, 0, 0.22),
+    0 0.15vmax 0.6vmax rgba(0, 0, 0, 0.08);
+  transform: rotate(var(--poster-rot, 8deg));
 }
 
-/* Keep the text clear of the watch. */
-.promo__card--watch {
-  --watch-w: clamp(88px, 14vmax, 230px);
-  min-height: calc(var(--watch-w) * 1.1);
-  padding-right: calc(var(--watch-w) * 0.62 + 2.6vmax);
+/* Keep the text clear of the poster. */
+.promo__card--poster {
+  --poster-w: clamp(88px, 11.5vmax, 190px);
+  min-height: calc(var(--poster-w) * 1.55);
+  padding-right: calc(var(--poster-w) * 0.72 + 2.6vmax);
 }
 
-.promo__watch picture,
-.promo__watch img {
+.promo__poster picture,
+.promo__poster img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
+/* Final App Store card: centered, no tilt, Pulse green CTA. */
+.promo__card--store {
+  display: block;
+  width: fit-content;
+  margin-top: calc(var(--stack-base) * 1.15);
+  margin-left: auto;
+  margin-right: auto;
+  transform: none;
+  background: var(--pulse-green);
+  color: hsl(0, 0%, 9%);
+  text-align: center;
+  z-index: 20;
+}
+
+a.promo__card--store:link,
+a.promo__card--store:visited {
+  color: hsl(0, 0%, 9%);
+  text-decoration-line: none;
+}
+
+a.promo__card--store:hover {
+  color: hsl(0, 0%, 9%);
+}
+
 @media (prefers-color-scheme: dark) {
-  .promo__watch {
-    border-color: var(--color-bg);
+  .promo__shot {
+    box-shadow: 0 0.8vmax 2.8vmax rgba(0, 0, 0, 0.28),
+      0 0.15vmax 0.6vmax rgba(0, 0, 0, 0.12);
+  }
+
+  .promo__shot:hover,
+  .promo__shot:focus-visible {
+    box-shadow: 0 1.4vmax 3.6vmax rgba(0, 0, 0, 0.45),
+      0 0.3vmax 0.9vmax rgba(0, 0, 0, 0.2);
+  }
+
+  .promo__card {
+    box-shadow: 0 0.7vmax 2vmax rgba(0, 0, 0, 0.32),
+      0 0.12vmax 0.5vmax rgba(0, 0, 0, 0.16);
+  }
+}
+
+/* Site-wide reduced motion already shortens transitions. Also skip the lift. */
+@media (prefers-reduced-motion: reduce) {
+  .promo__shot:hover,
+  .promo__shot:focus-visible {
+    transform: rotate(var(--rot));
+    box-shadow: 0 0.8vmax 2.8vmax rgba(0, 0, 0, 0.12),
+      0 0.15vmax 0.6vmax rgba(0, 0, 0, 0.06);
   }
 }
 
@@ -159,12 +219,17 @@
     border-radius: 3vmax;
   }
 
-  .promo__card--watch {
-    --watch-w: 76px;
-    padding-right: calc(var(--watch-w) * 0.55 + 3vmax);
+  /* Stacked almost full-width here, so don't let cards overlap text. */
+  .promo__card:not(:first-child) {
+    margin-top: max(2.2vmax, calc(var(--stack-base) * var(--stack-k)));
   }
 
-  .promo__watch {
-    right: calc(var(--watch-w) * -0.12);
+  .promo__card--poster {
+    --poster-w: 72px;
+    padding-right: calc(var(--poster-w) * 0.65 + 3vmax);
+  }
+
+  .promo__poster {
+    right: calc(var(--poster-w) * -0.12);
   }
 }

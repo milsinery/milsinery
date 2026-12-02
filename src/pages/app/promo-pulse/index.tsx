@@ -1,18 +1,24 @@
-import { CSSProperties } from 'react';
+import { CSSProperties, useState } from 'react';
 import Helmet from 'react-helmet';
 import pulseScreenshots from '../../../data/pulseScreenshots';
-import watch from '../../../pictures/apps/pulse-watch/watch-tasks-default.png';
-import watchWebp from '../../../pictures/apps/pulse-watch/watch-tasks-default.webp';
+import posterDuo from '../../../pictures/apps/pulse-promo/poster-duo.png';
+import posterDuoWebp from '../../../pictures/apps/pulse-promo/poster-duo.webp';
+import posterWatch from '../../../pictures/apps/pulse-promo/poster-watch.png';
+import posterWatchWebp from '../../../pictures/apps/pulse-promo/poster-watch.webp';
 import './index.css';
 
 const INSTALL_LINK =
   'https://apps.apple.com/us/app/pulse-tasks-notes/id6754890551';
 
+const POSTERS = {
+  duo: { src: posterDuo, webp: posterDuoWebp, rot: -7, width: 1080, height: 1920 },
+  watch: { src: posterWatch, webp: posterWatchWebp, rot: 8, width: 1080, height: 1920 },
+};
+
 // Video script, one phrase per card, in order. Edit text here.
-// The last card gets the App Store link after its text.
-// `watch: true` pins the Apple Watch screenshot to that card's corner.
-const PHRASES: Array<{ text: string; watch?: boolean }> = [
-  { text: 'Hey! Pulse just got a new update - and now it\'s a full app on Apple Watch.' },
+// `poster` pins a promo poster to that card's corner.
+const PHRASES: Array<{ text: string; poster?: keyof typeof POSTERS }> = [
+  { text: 'Hey! Pulse just got a new update - and now it\'s on iPhone Duo.', poster: 'duo' },
   { text: 'So what\'s the point of Pulse, compared to other task managers?' },
   { text: 'It\'s in the design: it is deliberately simple.' },
   { text: 'On the other hand, it is built to work with AI assistants. Just give your assistant a link to Pulse and say: "Figure it out."' },
@@ -26,7 +32,7 @@ const PHRASES: Array<{ text: string; watch?: boolean }> = [
   { text: 'Seriously, all those endless features in other apps: folders, tags, attachments, sorts, and the rest of that junk.' },
   { text: 'All of that was needed when organizing tasks was on the person. Now it just isn\'t.' },
   { text: 'Now there\'s Pulse, where you can do what you need in a couple of seconds: free, with no internet and no tokens.' },
-  { text: 'Pulse needs no sign-up, weighs just 10 MB, and works on all Apple devices - even Apple Watch and Vision Pro.', watch: true },
+  { text: 'Pulse needs no sign-up, weighs just 10 MB, and works on all Apple devices - even Apple Watch and Vision Pro.', poster: 'watch' },
   { text: 'It collects no data, and sync goes through your iCloud.' },
   { text: 'And the main thing: every feature in Pulse is free, while other apps hide even the basics behind a Pro subscription.' },
   { text: 'Download Pulse right now on iPhone, iPad, Mac, and Apple Watch.' },
@@ -54,7 +60,21 @@ const FAN = [
 ];
 
 const PulsePromo = () => {
-  const lastIndex = PHRASES.length - 1;
+  // Start from the hand-placed stack; a hover or focus bumps that shot to the
+  // front and leaves it there, so the user can rearrange the fan.
+  const [layers, setLayers] = useState(() => FAN.map((item) => item.z));
+
+  const bringForward = (index: number) => {
+    setLayers((prev) => {
+      const top = Math.max(...prev);
+      if (prev[index] === top) {
+        return prev;
+      }
+      const next = [...prev];
+      next[index] = top + 1;
+      return next;
+    });
+  };
 
   return (
     <>
@@ -69,25 +89,29 @@ const PulsePromo = () => {
       <main className="promo effect-fade-in effect-zoom-in">
         <h1 className="visually-hidden" tabIndex={-1}>Pulse</h1>
 
-        <div className="promo__hero" aria-hidden="true">
-          {FAN.map(({ shot, rot, y, z }, i) => {
+        <div className="promo__hero">
+          {FAN.map(({ shot, rot, y }, i) => {
             const s = pulseScreenshots[shot];
             return (
               <div
                 className="promo__shot"
                 key={s.src}
+                tabIndex={0}
+                onMouseEnter={() => bringForward(i)}
+                onPointerDown={() => bringForward(i)}
+                onFocus={() => bringForward(i)}
                 style={
                   {
                     '--x': `${6 + (i * 88) / (FAN.length - 1)}%`,
                     '--y': y,
                     '--rot': `${rot}deg`,
-                    zIndex: z,
+                    zIndex: layers[i],
                   } as CSSProperties
                 }
               >
                 <picture>
                   <source srcSet={s.webp} type="image/webp" />
-                  <img src={s.src} alt="" width={800} height={1731} />
+                  <img src={s.src} alt={s.alt} width={800} height={1731} />
                 </picture>
               </div>
             );
@@ -95,49 +119,66 @@ const PulsePromo = () => {
         </div>
 
         <div className="promo__wrapper">
-          {PHRASES.map(({ text, watch: hasWatch }, i) => {
+          {PHRASES.map(({ text, poster }, i) => {
             const left = i % 2 === 0; // 1st, 3rd, ... shift left; 2nd, 4th, ... right
             const angle = (1.5 + rand(i, 1) * 2.5) * (left ? -1 : 1);
             const shift = 0.55 + rand(i, 2) * 0.8;
+            // Deterministic gaps. A few pairs tuck under the previous card's
+            // corner (negative --stack-k). Skip poster cards and the ones
+            // after them, so a poster never covers another card's text.
+            const overlap = i === 3 || i === 6 || i === 10 || i === 16;
+            const stack = overlap
+              ? -(0.22 + rand(i, 3) * 0.14)
+              : 0.7 + rand(i, 3) * 0.7;
+            const pin = poster ? POSTERS[poster] : null;
             return (
               <div
                 className={
                   'promo__card t-h2' +
                   (left ? ' promo__card--left' : ' promo__card--right') +
                   (i === 0 ? ' promo__card--first' : '') +
-                  (hasWatch ? ' promo__card--watch' : '')
+                  (pin ? ' promo__card--poster' : '')
                 }
                 key={text}
                 style={
                   {
                     '--rot': `${angle.toFixed(2)}deg`,
                     '--shift-k': shift.toFixed(2),
+                    '--stack-k': stack.toFixed(2),
+                    zIndex: i + 1,
                   } as CSSProperties
                 }
               >
                 {text}
-                {i === lastIndex && (
-                  <a
-                    className="promo__link"
-                    href={INSTALL_LINK}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                {pin && (
+                  <div
+                    className="promo__poster"
+                    aria-hidden="true"
+                    style={{ '--poster-rot': `${pin.rot}deg` } as CSSProperties}
                   >
-                    Download on the App Store <span aria-hidden="true">🚀</span>
-                    <span className="visually-hidden"> (opens in a new tab)</span>
-                  </a>
-                )}
-                {hasWatch && (
-                  <div className="promo__watch" aria-hidden="true">
                     <picture>
-                      <source srcSet={watchWebp} type="image/webp" />
-                      <img src={watch} alt="" width={422} height={514} />
+                      <source srcSet={pin.webp} type="image/webp" />
+                      <img
+                        src={pin.src}
+                        alt=""
+                        width={pin.width}
+                        height={pin.height}
+                      />
                     </picture>
                   </div>
                 )}
               </div>
             );
           })}
+          <a
+            className="promo__card promo__card--store t-h2"
+            href={INSTALL_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            App Store
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </a>
         </div>
       </main>
     </>
