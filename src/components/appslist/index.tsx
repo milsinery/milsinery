@@ -14,6 +14,7 @@ type AppItem = {
   isNewLabel: boolean;
   label?: string;
   comingSoon?: boolean;
+  promoLink?: string;
 };
 
 const AppList = ({ data = AppsData as AppItem[] }) => {
@@ -34,6 +35,7 @@ const AppList = ({ data = AppsData as AppItem[] }) => {
               isNewLabel={item.isNewLabel}
               label={item.label}
               comingSoon={item.comingSoon}
+              promoLink={item.promoLink}
               key={key}
             ></App>
           );
