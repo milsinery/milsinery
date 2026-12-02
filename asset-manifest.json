@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.ef048145.css",
-    "main.js": "/static/js/main.b65e82c3.js",
+    "main.css": "/static/css/main.f06f4e1c.css",
+    "main.js": "/static/js/main.2dcb6d6a.js",
     "static/js/787.ec6ca389.chunk.js": "/static/js/787.ec6ca389.chunk.js",
     "static/media/05-wear.jpg": "/static/media/05-wear.8440d2c965b31d92068a.jpg",
     "static/media/08-thoughts.jpg": "/static/media/08-thoughts.5f59dc784bcfb89176c3.jpg",
@@ -23,6 +23,7 @@
     "static/media/08-thoughts.webp": "/static/media/08-thoughts.a79cad8c86af63b3efa2.webp",
     "static/media/01-hey.jpg": "/static/media/01-hey.b6ff4251204ff7b6dfd5.jpg",
     "static/media/05-wear.webp": "/static/media/05-wear.0fd82e4ca75c47d1763a.webp",
+    "static/media/watch-tasks-default.png": "/static/media/watch-tasks-default.f905024067dfc9a789ab.png",
     "static/media/abracadabra.png": "/static/media/abracadabra.112703682413c2fa2dc3.png",
     "static/media/10-themes.webp": "/static/media/10-themes.cc1ea5bff8701b9d9c77.webp",
     "static/media/01-pulse.webp": "/static/media/01-pulse.abaab5e2fab5af1a7ca5.webp",
@@ -45,6 +46,7 @@
     "static/media/stay_awake.png": "/static/media/stay_awake.9200026833e5df2a7aee.png",
     "static/media/abracadabra.webp": "/static/media/abracadabra.3b929c2acca72f723c4c.webp",
     "static/media/pulse.webp": "/static/media/pulse.3e52c3655039bfb2e475.webp",
+    "static/media/watch-tasks-default.webp": "/static/media/watch-tasks-default.f0ba11f25b3104d90783.webp",
     "static/media/stay_awake.webp": "/static/media/stay_awake.f552bf28e8d38e0bfd38.webp",
     "static/media/meow.png": "/static/media/meow.86b16fdba29631d10c2d.png",
     "static/media/renamer.png": "/static/media/renamer.531e72037732a8642833.png",
@@ -55,12 +57,12 @@
     "static/media/colorFixer.webp": "/static/media/colorFixer.d7314d390e828f3775e4.webp",
     "static/media/renamer.webp": "/static/media/renamer.ddf289c22638e4719142.webp",
     "index.html": "/index.html",
-    "main.ef048145.css.map": "/static/css/main.ef048145.css.map",
-    "main.b65e82c3.js.map": "/static/js/main.b65e82c3.js.map",
+    "main.f06f4e1c.css.map": "/static/css/main.f06f4e1c.css.map",
+    "main.2dcb6d6a.js.map": "/static/js/main.2dcb6d6a.js.map",
     "787.ec6ca389.chunk.js.map": "/static/js/787.ec6ca389.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.ef048145.css",
-    "static/js/main.b65e82c3.js"
+    "static/css/main.f06f4e1c.css",
+    "static/js/main.2dcb6d6a.js"
   ]
 }
