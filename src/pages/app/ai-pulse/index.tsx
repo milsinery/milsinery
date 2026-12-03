@@ -26,7 +26,7 @@ const PulseForAI = () => {
           <div className="app__section">
             <h2 className="t-h3">What Pulse is</h2>
             <p>
-              Pulse is a local task and note list for iPhone, iPhone Duo, iPad, Mac, and Apple Watch. Tasks sit in a period: today, tomorrow, week, month, year, or later. Later has no date and no reminder. It stays where you put it and never goes overdue. A task can also sit on a specific date. Notes have no period and no deadline. Finished tasks stay visible until the end of the day, then move to Done.
+              Pulse is a local task and note list for iPhone, iPhone Duo, iPad, Mac, and Apple Watch. Tasks sit in a period: today, tomorrow, week, month, year, or someday. Someday has no date and no reminder. It stays where you put it and never goes overdue. A task can also sit on a specific date. Notes have no period and no deadline. Finished tasks stay visible until the end of the day, then move to Done.
             </p>
             <p>
               Pulse does not add, edit, or complete items for you. An assistant does that through the URL scheme or Shortcuts, on the person’s device.
@@ -39,14 +39,14 @@ const PulseForAI = () => {
               URLs only add. They cannot list, edit, complete, or delete. <code>pulse://add</code> creates a task. <code>pulse://note</code> creates a note. Percent-encode the text. A task with no <code>when</code> and no <code>date</code> goes to Today.
             </p>
             <p>
-              <code>when</code> is <code>today</code>, <code>tomorrow</code>, <code>week</code>, <code>month</code>, <code>year</code>, or <code>later</code>. <code>date</code> is <code>YYYY-MM-DD</code>. If both are valid, the date wins. A reminder on <code>later</code> is an error and nothing is saved. <code>when=someday</code> is not a period.
+              <code>when</code> is <code>today</code>, <code>tomorrow</code>, <code>week</code>, <code>month</code>, <code>year</code>, or <code>someday</code>. <code>someday</code> is the period for undated tasks; notes are separate and use <code>pulse://note</code>. <code>date</code> is <code>YYYY-MM-DD</code>. If both are valid, the date wins. A reminder on <code>someday</code> is an error and nothing is saved. The older value <code>later</code> is still accepted as a legacy alias for <code>when=someday</code>.
             </p>
             <p>
               Put a time in <code>remind</code>, not in the title. <code>remind=HH:mm</code> is a clock time on the task’s day. <code>remind=YYYY-MM-DDTHH:mm</code> is an absolute time and may fall on another day.
             </p>
             <p><code>pulse://add?text=Buy%20milk</code></p>
             <p><code>pulse://add?text=Buy%20milk&amp;when=tomorrow</code></p>
-            <p><code>pulse://add?text=Read%20later&amp;when=later</code></p>
+            <p><code>pulse://add?text=Read%20later&amp;when=someday</code></p>
             <p><code>pulse://add?text=Dentist&amp;date=2026-11-02</code></p>
             <p><code>pulse://add?text=Standup&amp;remind=09:30</code></p>
             <p><code>pulse://add?text=Call&amp;date=2026-11-02&amp;remind=2026-11-03T09:00</code></p>
@@ -64,7 +64,7 @@ const PulseForAI = () => {
             <ul className="app__section">
               <li>
                 <p>
-                  Create Task. Content. Category, default Today: Today, Tomorrow, This week, This month, This year, Later. Reminder time, optional. Later does not accept a reminder.
+                  Create Task. Content. Category, default Today: Today, Tomorrow, This week, This month, This year, Someday. Reminder time, optional. Someday does not accept a reminder.
                 </p>
               </li>
               <li>
@@ -74,12 +74,12 @@ const PulseForAI = () => {
               </li>
               <li>
                 <p>
-                  Get Tasks. Time period, optional: Today, Tomorrow, This week, This month, This year, Later. Returns JSON.
+                  Get Tasks. Time period, optional: Today, Tomorrow, This week, This month, This year, Someday. Returns JSON.
                 </p>
               </li>
               <li>
                 <p>
-                  Edit Task. ID. Content. Time period. Date. Clear date. Reminder time. Remove reminder. A period and a date together are rejected. Clear date and a date together are rejected. Reminder time and Remove reminder together are rejected. Reminder time on Later is rejected.
+                  Edit Task. ID. Content. Time period. Date. Clear date. Reminder time. Remove reminder. A period and a date together are rejected. Clear date and a date together are rejected. Reminder time and Remove reminder together are rejected. Reminder time on Someday is rejected.
                 </p>
               </li>
               <li>
@@ -127,7 +127,7 @@ const PulseForAI = () => {
               </li>
               <li>
                 <p>
-                  <code>group</code> — a stored list name, not the Shortcuts display title. Exact strings: <code>today</code>, <code>tomorrow</code>, <code>week</code>, <code>nextWeek</code>, <code>month</code>, <code>nextMonth</code>, <code>year</code>, <code>later</code>, <code>specific</code>, <code>expired</code>, <code>completed</code>, and <code>note</code>. Later is <code>later</code>, never <code>nextYear</code> or <code>someday</code>. A note is <code>note</code>.
+                  <code>group</code> — a stored list name, not the Shortcuts display title. Exact strings: <code>today</code>, <code>tomorrow</code>, <code>week</code>, <code>nextWeek</code>, <code>month</code>, <code>nextMonth</code>, <code>year</code>, <code>someday</code>, <code>specific</code>, <code>expired</code>, <code>completed</code>, and <code>note</code>. Someday is <code>someday</code>, never <code>nextYear</code>. The older value <code>later</code> is still accepted as a legacy alias. A note is <code>note</code>.
                 </p>
               </li>
               <li>
@@ -151,7 +151,7 @@ const PulseForAI = () => {
               When there is no date or reminder, the key is still present and the value is <code>null</code>, not omitted.
             </p>
             <p>
-              Get Tasks with no period returns open lists only: today, tomorrow, week, next week, month, next month, year, later, a specific date, and expired. It does not return notes or the Done list. A period filter is only Today, Tomorrow, This week, This month, This year, or Later — it cannot request next week, next month, a specific date, or expired. Get Notes returns notes. Get Done Tasks returns only tasks already on the Done list, where <code>group</code> is <code>completed</code>.
+              Get Tasks with no period returns open lists only: today, tomorrow, week, next week, month, next month, year, someday, a specific date, and expired. It does not return notes or the Done list. A period filter is only Today, Tomorrow, This week, This month, This year, or Someday — it cannot request next week, next month, a specific date, or expired. Get Notes returns notes. Get Done Tasks returns only tasks already on the Done list, where <code>group</code> is <code>completed</code>.
             </p>
             <p>
               A checked-off task stays in its period until the next day, with <code>isCompleted</code> true and <code>group</code> still that period. It is not on the Done list yet, so Get Done Tasks and the shared export will not include it. After it moves, <code>group</code> becomes <code>completed</code>. If you combine Get Tasks and Get Done Tasks, count each <code>id</code> once.
@@ -199,7 +199,7 @@ const PulseForAI = () => {
               Ask the person before you delete a task or a note. The actions themselves do not ask.
             </p>
             <p>
-              Do not put a time in the title. Put it in Reminder time, or in <code>remind</code> on a URL. Do not put a reminder on Later.
+              Do not put a time in the title. Put it in Reminder time, or in <code>remind</code> on a URL. Do not put a reminder on Someday.
             </p>
             <p>
               Pulse is local-first. It collects no data. Tasks and notes stay on the device and sync through the person’s iCloud.
