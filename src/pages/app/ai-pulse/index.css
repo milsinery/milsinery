@@ -1,0 +1,25 @@
+/* The AI page reuses the EULA layout, but not its large mobile title
+   margin. At max-width 480px, .app__title in the shared stylesheet gets
+   margin-bottom: 8vmax, and .app__wrapper already adds a 4vmax gap — so
+   on iPhone the opener sat a long way below "Connect your AI". Keep the
+   title, the short note for the person, and "Instructions for AI" as one
+   tight intro. */
+
+.app--pulse-ai .app__header {
+  margin-bottom: 0;
+}
+
+.app--pulse-ai .app__title {
+  margin: 0;
+}
+
+.app--pulse-ai .app__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vmax;
+}
+
+.app--pulse-ai .app__intro > .t-h2 {
+  /* A slightly larger step into the assistant instructions, still tight. */
+  margin-top: 1vmax;
+}

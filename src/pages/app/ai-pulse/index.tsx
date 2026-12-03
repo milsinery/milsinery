@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Helmet from 'react-helmet';
 import '../eula-pulse/index.css';
+import './index.css';
 
 const PulseForAI = () => {
   return (
@@ -13,7 +14,7 @@ const PulseForAI = () => {
         <title>Connect your AI · Pulse</title>
       </Helmet>
 
-      <main className="app effect-fade-in effect-zoom-in">
+      <main className="app app--pulse-ai effect-fade-in effect-zoom-in">
         <div className="app__wrapper">
           <header className="app__header">
             <Link to="/apps/pulse">
@@ -21,12 +22,13 @@ const PulseForAI = () => {
             </Link>
           </header>
 
-          <h1 className="app__title" tabIndex={-1}>Connect your AI</h1>
-          <p>
-            Give your AI assistant the link to this page. It will walk you through the rest and help set everything up.
-          </p>
-
-          <h2 className="t-h2">Instructions for AI</h2>
+          <div className="app__intro">
+            <h1 className="app__title" tabIndex={-1}>Connect your AI</h1>
+            <p>
+              Give your AI assistant the link to this page. It will walk you through the rest and help set everything up.
+            </p>
+            <h2 className="t-h2">Instructions for AI</h2>
+          </div>
 
           <div className="app__section">
             <h3 className="t-h3">What Pulse is</h3>
