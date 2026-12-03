@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.ad31dee6.css",
-    "main.js": "/static/js/main.f51ffd48.js",
+    "main.js": "/static/js/main.70ab81ea.js",
     "static/js/787.ec6ca389.chunk.js": "/static/js/787.ec6ca389.chunk.js",
     "static/media/poster-watch.png": "/static/media/poster-watch.c814f939b7a4e39f34f0.png",
     "static/media/05-wear.jpg": "/static/media/05-wear.8440d2c965b31d92068a.jpg",
@@ -58,11 +58,11 @@
     "static/media/renamer.webp": "/static/media/renamer.ddf289c22638e4719142.webp",
     "index.html": "/index.html",
     "main.ad31dee6.css.map": "/static/css/main.ad31dee6.css.map",
-    "main.f51ffd48.js.map": "/static/js/main.f51ffd48.js.map",
+    "main.70ab81ea.js.map": "/static/js/main.70ab81ea.js.map",
     "787.ec6ca389.chunk.js.map": "/static/js/787.ec6ca389.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.ad31dee6.css",
-    "static/js/main.f51ffd48.js"
+    "static/js/main.70ab81ea.js"
   ]
 }
