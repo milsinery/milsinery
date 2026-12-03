@@ -80,4 +80,10 @@ test('Pulse AI page opens with a note for the person, then assistant instruction
   expect(
     screen.getByText(paragraphMatching(/the period parameter is when, not group/i))
   ).toBeInTheDocument();
+  expect(
+    screen.getByText(paragraphMatching(/occasionally again even after Always Allow/i))
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByText(paragraphMatching(/for a one-time test/i))
+  ).not.toBeInTheDocument();
 });
