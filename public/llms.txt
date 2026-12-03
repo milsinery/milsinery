@@ -11,7 +11,7 @@ The site uses a hash router. Page URLs look like `https://milsinery.com/#/path`.
 - [Home](https://milsinery.com/): Product designer, 15+ years in. AI-native now.
 - [Pulse](https://milsinery.com/#/apps/pulse): Tasks and notes in one place. No AI in the app, no tracking, no bloat. For iPhone, iPhone Duo, iPad, Mac, and Apple Watch.
 - [Pulse — Why another to-do app?](https://milsinery.com/#/apps/pulse/promo): An 18-card keynote-style presentation of Pulse. Full text is in the section below.
-- [Pulse for AI assistants](https://milsinery.com/#/apps/pulse/ai): How an assistant can add Pulse tasks and notes with a URL, and list, edit, complete, or delete them with Shortcuts.
+- [Pulse — Connect your AI](https://milsinery.com/#/apps/pulse/ai): Give your assistant the link to this page. It explains how to add tasks and notes with a URL, and list, edit, complete, or delete them with Shortcuts. On macOS, run `shortcuts list` first, ask the person to create any missing shortcuts, and do one short test so they can approve the Allow prompt.
 - [Pulse privacy policy](https://milsinery.com/#/apps/pulse/privacy-policy)
 - [Pulse terms of use](https://milsinery.com/#/apps/pulse/terms-of-use)
 - [Pulse on the App Store](https://apps.apple.com/us/app/pulse-tasks-notes/id6754890551)

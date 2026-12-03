@@ -56,3 +56,26 @@ test('Pulse AI docs use someday as the undated period and keep later as a legacy
     screen.queryByText(paragraphMatching(/Later is later, never nextYear or someday/i))
   ).not.toBeInTheDocument();
 });
+
+test('Pulse app page links to Connect your AI', () => {
+  renderPath('/apps/pulse');
+
+  expect(screen.getByRole('link', { name: /connect your ai/i })).toBeInTheDocument();
+  expect(screen.queryByText(/use with your AI assistant/i)).not.toBeInTheDocument();
+  expect(screen.queryByText(/for AI assistants/i)).not.toBeInTheDocument();
+});
+
+test('Pulse AI page opens with a note for the person, then assistant instructions', () => {
+  renderPath('/apps/pulse/ai');
+
+  expect(screen.getByRole('heading', { name: /connect your ai/i })).toBeInTheDocument();
+  expect(
+    screen.getByText(/give your AI assistant the link to this page/i)
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText(paragraphMatching(/before you promise to list, edit, complete, or delete/i))
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText(paragraphMatching(/the period parameter is when, not group/i))
+  ).toBeInTheDocument();
+});

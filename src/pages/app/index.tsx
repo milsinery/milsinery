@@ -77,7 +77,7 @@ const App = () => {
                       )}
                       {aiLink && (
                         <Link to={aiLink}>
-                          <span className="appPage__link t-h2">Use with your AI assistant</span>
+                          <span className="appPage__link t-h2">Connect your AI</span>
                         </Link>
                       )}
                          { aboutLink && <a

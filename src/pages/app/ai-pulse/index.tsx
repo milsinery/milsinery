@@ -10,7 +10,7 @@ const PulseForAI = () => {
           name="description"
           content="How an AI assistant can add Pulse tasks and notes with a URL, and list, edit, complete, or delete them with Shortcuts."
         />
-        <title>For AI assistants · Pulse</title>
+        <title>Connect your AI · Pulse</title>
       </Helmet>
 
       <main className="app effect-fade-in effect-zoom-in">
@@ -21,7 +21,10 @@ const PulseForAI = () => {
             </Link>
           </header>
 
-          <h1 className="app__title" tabIndex={-1}>For AI assistants</h1>
+          <h1 className="app__title" tabIndex={-1}>Connect your AI</h1>
+          <p>
+            Give your AI assistant the link to this page. It will walk you through the rest and help set everything up.
+          </p>
 
           <div className="app__section">
             <h2 className="t-h3">What Pulse is</h2>
@@ -34,12 +37,48 @@ const PulseForAI = () => {
           </div>
 
           <div className="app__section">
+            <h2 className="t-h3">What to use</h2>
+            <p>
+              Prefer a URL when you only need to add. <code>pulse://add</code> creates a task. <code>pulse://note</code> creates a note. A URL typically returns in about 60–100 ms. Adding this way works on a locked Mac if Pulse is already running, and it does not show the macOS Shortcuts share sheet.
+            </p>
+            <p>
+              The period parameter is <code>when</code>, not <code>group</code>. <code>when</code> is <code>today</code>, <code>tomorrow</code>, <code>week</code>, <code>month</code>, <code>year</code>, or <code>someday</code>. If you pass <code>group=</code> instead, it is ignored and the task goes to Today.
+            </p>
+            <p>
+              Use Shortcuts to list, edit, complete, or delete. Those actions have no URL. <code>shortcuts run</code> only runs shortcuts that appear in <code>shortcuts list</code>. It does not run a raw App Intent name such as <code>Get Tasks</code>.
+            </p>
+            <p>
+              On a locked Mac, <code>shortcuts run</code> fails in about a third of a second with: <code>This shortcut requires your Mac to be unlocked.</code> It does not hang. Adding with a URL does not require the Mac to be unlocked.
+            </p>
+            <p>
+              If <code>shortcuts run</code> hangs or fails with <code>OSStatus error -1712</code> (a timeout) while Pulse has been idle in the background, bring Pulse to the front, wait a second or two, then run the shortcut again:
+            </p>
+            <p><code>open -a pulse</code></p>
+            <p>
+              <code>open -a Pulse</code> also works. Once Pulse is in the foreground, the shortcut typically returns in about 250–300 ms. The Mac still has to be unlocked.
+            </p>
+          </div>
+
+          <div className="app__section">
+            <h2 className="t-h3">Set up once</h2>
+            <p>
+              Before you promise to list, edit, complete, or delete items on macOS, run <code>shortcuts list</code> and see which Pulse shortcuts actually exist in the person’s Shortcuts library.
+            </p>
+            <p>
+              If a shortcut is missing for something a URL cannot do — listing tasks or notes, editing, completing, or deleting — ask the person to create those shortcuts in the Shortcuts app, one per action you need, and to tell you the exact names. A typical Get Tasks shortcut contains the Get Tasks action and returns its JSON. A typical Edit Task shortcut takes the shortcut input, splits it on new lines, and passes the first line as the id and the next line as the new text.
+            </p>
+            <p>
+              Then ask the person to stay at the screen for about 30 seconds for a one-time test: add a temporary task with a URL, list it, edit or delete it with the new shortcut, and remove the test item. The first time a shortcut shares text with Pulse, macOS may show a prompt such as: Allow “Pulse Delete Note” to share 1 text item with “Pulse”? A command in the terminal cannot see that popup and will hang or time out until the person clicks Always Allow — or Allow Once, though that will ask again later.
+            </p>
+          </div>
+
+          <div className="app__section">
             <h2 className="t-h3">URL scheme</h2>
             <p>
               URLs only add. They cannot list, edit, complete, or delete. <code>pulse://add</code> creates a task. <code>pulse://note</code> creates a note. Percent-encode the text. A task with no <code>when</code> and no <code>date</code> goes to Today.
             </p>
             <p>
-              <code>when</code> is <code>today</code>, <code>tomorrow</code>, <code>week</code>, <code>month</code>, <code>year</code>, or <code>someday</code>. <code>someday</code> is the period for undated tasks; notes are separate and use <code>pulse://note</code>. <code>date</code> is <code>YYYY-MM-DD</code>. If both are valid, the date wins. A reminder on <code>someday</code> is an error and nothing is saved. The older value <code>later</code> is still accepted as a legacy alias for <code>when=someday</code>.
+              <code>when</code> is <code>today</code>, <code>tomorrow</code>, <code>week</code>, <code>month</code>, <code>year</code>, or <code>someday</code>. <code>someday</code> is the period for undated tasks; notes are separate and use <code>pulse://note</code>. <code>date</code> is <code>YYYY-MM-DD</code>. If both are valid, the date wins. A reminder on <code>someday</code> is an error and nothing is saved. The older value <code>later</code> is still accepted as a legacy alias for <code>when=someday</code>. Do not use <code>group=</code> as a period; it is ignored and the task goes to Today.
             </p>
             <p>
               Put a time in <code>remind</code>, not in the title. <code>remind=HH:mm</code> is a clock time on the task’s day. <code>remind=YYYY-MM-DDTHH:mm</code> is an absolute time and may fall on another day.
@@ -185,12 +224,16 @@ const PulseForAI = () => {
               Call Get Tasks or Get Notes, read the <code>id</code>, then pass that id to Edit, Complete, or Delete. Do not invent an id.
             </p>
             <p>
-              On macOS, a shortcut that wraps one of these actions can be run from the terminal. The name is the shortcut’s own name. The built-in App Shortcuts are named Create Task, Pulse Task Date, Create Note, Get Tasks, Get Notes, and Get Done Tasks.
+              On macOS, run the shortcut names from <code>shortcuts list</code>, not a raw App Intent name. These names are typical, but use whatever the person actually has:
             </p>
-            <p><code>shortcuts run "Get Tasks"</code></p>
+            <p><code>shortcuts run "Pulse Get Tasks" -o tasks.json</code></p>
+            <p><code>shortcuts run "Pulse Get Notes" -o notes.json</code></p>
             <p>
-              Edit Task, Complete Task, Delete Task, Edit Note, and Delete Note are actions you place inside a shortcut. <code>shortcuts run</code> uses the name of that shortcut, not a hidden intent name.
+              Edit and delete take their input on stdin, or with <code>-i</code>. A typical Edit Task shortcut changes the text only:
             </p>
+            <p><code>{`printf '%s\\n%s' "TASK-ID" "New text" | shortcuts run "Pulse Edit Task"`}</code></p>
+            <p><code>{`printf '%s' "TASK-ID" | shortcuts run "Pulse Delete Task"`}</code></p>
+            <p><code>{`printf '%s' "NOTE-ID" | shortcuts run "Pulse Delete Note"`}</code></p>
           </div>
 
           <div className="app__section">
@@ -209,7 +252,7 @@ const PulseForAI = () => {
           <div className="app__section">
             <h2 className="t-h3">A tested scenario</h2>
             <p>
-              Tested on November 24, 2026 by an AI assistant on a Mac running Pulse.
+              Tested on November 24, 2026, and again on December 3, 2026, by an AI assistant on a Mac running Pulse.
             </p>
             <ul className="app__section">
               <li>
@@ -225,7 +268,7 @@ const PulseForAI = () => {
               </li>
               <li>
                 <p>
-                  Shortcuts that read, edit, or delete — Get Tasks, Edit Task, Delete Task, Get Notes, and Delete Note — require the Mac to be unlocked. That is a macOS authentication policy. Creating a task or note with a URL does not.
+                  Shortcuts that read, edit, or delete — Get Tasks, Edit Task, Delete Task, Get Notes, and Delete Note — require the Mac to be unlocked. That is a macOS authentication policy. Creating a task or note with a URL does not. On a locked Mac, <code>shortcuts run</code> fails in about a third of a second with: <code>This shortcut requires your Mac to be unlocked.</code>
                 </p>
               </li>
               <li>
