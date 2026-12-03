@@ -26,8 +26,10 @@ const PulseForAI = () => {
             Give your AI assistant the link to this page. It will walk you through the rest and help set everything up.
           </p>
 
+          <h2 className="t-h2">Instructions for AI</h2>
+
           <div className="app__section">
-            <h2 className="t-h3">What Pulse is</h2>
+            <h3 className="t-h3">What Pulse is</h3>
             <p>
               Pulse is a local task and note list for iPhone, iPhone Duo, iPad, Mac, and Apple Watch. Tasks sit in a period: today, tomorrow, week, month, year, or someday. Someday has no date and no reminder. It stays where you put it and never goes overdue. A task can also sit on a specific date. Notes have no period and no deadline. Finished tasks stay visible until the end of the day, then move to Done.
             </p>
@@ -37,7 +39,7 @@ const PulseForAI = () => {
           </div>
 
           <div className="app__section">
-            <h2 className="t-h3">What to use</h2>
+            <h3 className="t-h3">What to use</h3>
             <p>
               Prefer a URL when you only need to add. <code>pulse://add</code> creates a task. <code>pulse://note</code> creates a note. A URL typically returns in about 60–100 ms. Adding this way works on a locked Mac if Pulse is already running, and it does not show the macOS Shortcuts share sheet.
             </p>
@@ -60,7 +62,7 @@ const PulseForAI = () => {
           </div>
 
           <div className="app__section">
-            <h2 className="t-h3">Set up once</h2>
+            <h3 className="t-h3">Set up once</h3>
             <p>
               Before you promise to list, edit, complete, or delete items on macOS, run <code>shortcuts list</code> and see which Pulse shortcuts actually exist in the person’s Shortcuts library.
             </p>
@@ -73,7 +75,7 @@ const PulseForAI = () => {
           </div>
 
           <div className="app__section">
-            <h2 className="t-h3">URL scheme</h2>
+            <h3 className="t-h3">URL scheme</h3>
             <p>
               URLs only add. They cannot list, edit, complete, or delete. <code>pulse://add</code> creates a task. <code>pulse://note</code> creates a note. Percent-encode the text. A task with no <code>when</code> and no <code>date</code> goes to Today.
             </p>
@@ -96,7 +98,7 @@ const PulseForAI = () => {
           </div>
 
           <div className="app__section">
-            <h2 className="t-h3">Shortcuts and App Intents</h2>
+            <h3 className="t-h3">Shortcuts and App Intents</h3>
             <p>
               Listing, editing, completing, and deleting are Shortcuts actions, not URLs. These are the names and parameters Pulse shows in Shortcuts.
             </p>
@@ -150,7 +152,7 @@ const PulseForAI = () => {
           </div>
 
           <div className="app__section">
-            <h2 className="t-h3">JSON format</h2>
+            <h3 className="t-h3">JSON format</h3>
             <p>
               Get Tasks, Get Notes, and Get Done Tasks return a JSON string. Edit Task, Complete Task, Delete Task, Edit Note, and Delete Note return the same shape for the item they just changed. Do not invent keys. Key order is not meaningful.
             </p>
@@ -219,7 +221,7 @@ const PulseForAI = () => {
           </div>
 
           <div className="app__section">
-            <h2 className="t-h3">How to change an existing item</h2>
+            <h3 className="t-h3">How to change an existing item</h3>
             <p>
               Call Get Tasks or Get Notes, read the <code>id</code>, then pass that id to Edit, Complete, or Delete. Do not invent an id.
             </p>
@@ -237,7 +239,7 @@ const PulseForAI = () => {
           </div>
 
           <div className="app__section">
-            <h2 className="t-h3">Notes for assistants</h2>
+            <h3 className="t-h3">Notes for assistants</h3>
             <p>
               Ask the person before you delete a task or a note. The actions themselves do not ask.
             </p>
@@ -250,7 +252,7 @@ const PulseForAI = () => {
           </div>
 
           <div className="app__section">
-            <h2 className="t-h3">A tested scenario</h2>
+            <h3 className="t-h3">A tested scenario</h3>
             <p>
               Tested on November 24, 2026, and again on December 3, 2026, by an AI assistant on a Mac running Pulse.
             </p>

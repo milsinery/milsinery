@@ -68,10 +68,12 @@ test('Pulse app page links to Connect your AI', () => {
 test('Pulse AI page opens with a note for the person, then assistant instructions', () => {
   renderPath('/apps/pulse/ai');
 
-  expect(screen.getByRole('heading', { name: /connect your ai/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1, name: 'Connect your AI' })).toBeInTheDocument();
   expect(
     screen.getByText(/give your AI assistant the link to this page/i)
   ).toBeInTheDocument();
+  const instructions = screen.getByRole('heading', { level: 2, name: 'Instructions for AI' });
+  expect(instructions).toHaveClass('t-h2');
   expect(
     screen.getByText(paragraphMatching(/before you promise to list, edit, complete, or delete/i))
   ).toBeInTheDocument();
