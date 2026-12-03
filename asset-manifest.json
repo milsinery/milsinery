@@ -1,10 +1,9 @@
 {
   "files": {
-    "main.css": "/static/css/main.161cbec6.css",
-    "main.js": "/static/js/main.3c853a15.js",
+    "main.css": "/static/css/main.ad31dee6.css",
+    "main.js": "/static/js/main.f51ffd48.js",
     "static/js/787.ec6ca389.chunk.js": "/static/js/787.ec6ca389.chunk.js",
     "static/media/poster-watch.png": "/static/media/poster-watch.c814f939b7a4e39f34f0.png",
-    "static/media/poster-duo.png": "/static/media/poster-duo.ee180e45aa12adc4cd99.png",
     "static/media/05-wear.jpg": "/static/media/05-wear.8440d2c965b31d92068a.jpg",
     "static/media/08-thoughts.jpg": "/static/media/08-thoughts.5f59dc784bcfb89176c3.jpg",
     "static/media/weather_hyf.png": "/static/media/weather_hyf.8397156c75e83c483636.png",
@@ -26,7 +25,6 @@
     "static/media/01-hey.jpg": "/static/media/01-hey.b6ff4251204ff7b6dfd5.jpg",
     "static/media/05-wear.webp": "/static/media/05-wear.0fd82e4ca75c47d1763a.webp",
     "static/media/poster-watch.webp": "/static/media/poster-watch.5b7318f35d95c69aea7e.webp",
-    "static/media/poster-duo.webp": "/static/media/poster-duo.6139af2b67a60ecc02ac.webp",
     "static/media/abracadabra.png": "/static/media/abracadabra.112703682413c2fa2dc3.png",
     "static/media/10-themes.webp": "/static/media/10-themes.cc1ea5bff8701b9d9c77.webp",
     "static/media/01-pulse.webp": "/static/media/01-pulse.abaab5e2fab5af1a7ca5.webp",
@@ -59,12 +57,12 @@
     "static/media/colorFixer.webp": "/static/media/colorFixer.d7314d390e828f3775e4.webp",
     "static/media/renamer.webp": "/static/media/renamer.ddf289c22638e4719142.webp",
     "index.html": "/index.html",
-    "main.161cbec6.css.map": "/static/css/main.161cbec6.css.map",
-    "main.3c853a15.js.map": "/static/js/main.3c853a15.js.map",
+    "main.ad31dee6.css.map": "/static/css/main.ad31dee6.css.map",
+    "main.f51ffd48.js.map": "/static/js/main.f51ffd48.js.map",
     "787.ec6ca389.chunk.js.map": "/static/js/787.ec6ca389.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.161cbec6.css",
-    "static/js/main.3c853a15.js"
+    "static/css/main.ad31dee6.css",
+    "static/js/main.f51ffd48.js"
   ]
 }

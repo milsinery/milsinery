@@ -26,11 +26,11 @@ The site uses a hash router. Page URLs look like `https://milsinery.com/#/path`.
 
 Source: [https://milsinery.com/#/apps/pulse/promo](https://milsinery.com/#/apps/pulse/promo)
 
-This page is an 18-card keynote-style presentation of Pulse. It is written and paced in the spirit of Steve Jobs's on-stage cadence: short punchy beats, deliberate pauses between cards, calm confidence, and a conversational "one more thing" rhythm. It is a visual essay, not a documentation page. Each card is one spoken beat. A fan of Pulse App Store screenshots sits at the top. An iPhone Duo poster is pinned to card 1, and an Apple Watch poster is pinned to card 15. A centered App Store card and a "Learn more" link follow the last phrase.
+This page is an 18-card keynote-style presentation of Pulse. It is written and paced in the spirit of Steve Jobs's on-stage cadence: short punchy beats, deliberate pauses between cards, calm confidence, and a conversational "one more thing" rhythm. It is a visual essay, not a documentation page. Each card is one spoken beat. A fan of Pulse App Store screenshots sits at the top. An Apple Watch poster is pinned to card 15. A centered App Store card and a "Learn more" link follow the last phrase.
 
 The cards, in order:
 
-1. Hey! Pulse just got a new update - now on iPhone Duo and Apple Watch.
+1. Pulse is tasks and notes with nothing extra.
 2. So what's the point of Pulse, compared to other task managers?
 3. It's in the design: it is deliberately simple.
 4. On the other hand, it is built to work with AI assistants. Just give your assistant a link to Pulse and say: "Figure it out."
