@@ -15,6 +15,7 @@
   --shift: clamp(0px, 8vw, 9rem);
   --shot-w: clamp(120px, 17vw, 300px);
   --poster-w: clamp(104px, 13.5vmax, 230px);
+  --enter-ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   position: relative;
   height: 100%;
@@ -37,6 +38,7 @@
   position: relative;
   z-index: 30;
   box-sizing: border-box;
+  animation: promo-fade-in 0.5s var(--enter-ease) backwards;
 }
 
 .promo__header > a {
@@ -56,8 +58,7 @@
   --fan-pad-top: calc(var(--shot-w) * 0.72 + 1.2vmax);
   position: relative;
   height: calc(var(--fan-pad-top) + var(--shot-w) * 2.65);
-  /* Tight gap like before bf239b8, with a little room for the Duo poster. */
-  margin-bottom: calc(4vmax + var(--poster-w) * 0.28);
+  margin-bottom: 4vmax;
 }
 
 .promo__shot {
@@ -67,16 +68,11 @@
   width: var(--shot-w);
   aspect-ratio: 800 / 1731;
   margin-left: calc(var(--shot-w) / -2);
-  border-radius: 1rem;
-  overflow: hidden;
-  background: var(--color-bg);
-  box-shadow: 0 0.8vmax 2.8vmax rgba(0, 0, 0, 0.12),
-    0 0.15vmax 0.6vmax rgba(0, 0, 0, 0.06);
+  /* Resting rotation lives here so the entrance animation on the inner
+     wrapper never fights the hover lift. */
   transform: rotate(var(--rot));
   transform-origin: 50% 80%;
-  /* Slow settle on leave; :hover below uses a snappier duration. */
-  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
 }
 
@@ -84,10 +80,7 @@
 .promo__shot:hover,
 .promo__shot:focus-visible {
   transform: rotate(var(--rot)) translateY(-0.55vmax) scale(1.06);
-  box-shadow: 0 1.4vmax 3.6vmax rgba(0, 0, 0, 0.22),
-    0 0.3vmax 0.9vmax rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .promo__shot:focus {
@@ -99,12 +92,67 @@
   outline: none;
 }
 
-.promo__shot picture,
-.promo__shot img {
+/* Visual frame + drop-from-camera entrance. After the animation ends
+   (fill-mode: backwards) this wrapper is just the rounded shot, and
+   hover still transforms the outer .promo__shot. */
+.promo__shot-enter {
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--color-bg);
+  box-shadow: 0 0.8vmax 2.8vmax rgba(0, 0, 0, 0.12),
+    0 0.15vmax 0.6vmax rgba(0, 0, 0, 0.06);
+  transform-origin: 50% 80%;
+  animation: promo-fan-drop 0.92s var(--enter-ease) var(--enter-delay, 0ms)
+    backwards;
+  transition: box-shadow 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.promo__shot:hover .promo__shot-enter,
+.promo__shot:focus-visible .promo__shot-enter {
+  box-shadow: 0 1.4vmax 3.6vmax rgba(0, 0, 0, 0.22),
+    0 0.3vmax 0.9vmax rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.promo__shot-enter picture,
+.promo__shot-enter img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+@keyframes promo-fan-drop {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--shot-w) * -0.3)) scale(1.22);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes promo-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes promo-card-rise {
+  from {
+    opacity: 0;
+    transform: rotate(var(--rot, 0deg)) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--rot, 0deg));
+  }
 }
 
 /* ---------- cards ---------- */
@@ -132,6 +180,8 @@
   transform: rotate(var(--rot));
   box-shadow: 0 0.7vmax 2vmax rgba(0, 0, 0, 0.14),
     0 0.12vmax 0.5vmax rgba(0, 0, 0, 0.06);
+  animation: promo-card-rise 0.62s var(--enter-ease) var(--enter-delay, 0ms)
+    backwards;
 }
 
 /* Varied gaps, and a few slight overlaps, come from --stack-k.
@@ -162,9 +212,15 @@
   border-radius: 2.6vmax;
   background: var(--pulse-green);
   color: #fff;
-  /* Nudge right so the card plus the Duo poster on the right
-     sit optically in the middle, not pulled left. */
-  margin-left: max(0px, calc(50% - var(--card-w) / 2 + var(--poster-w) * 0.22));
+}
+
+/* Flat cards keep the same width, padding, tilt and rhythm; only the
+   surface changes, so the layout does not shift. Text uses the page
+   foreground (--color-text-main) on the page background. */
+.promo__card--flat {
+  background: transparent;
+  color: var(--color-text-main);
+  box-shadow: none;
 }
 
 .promo__card--watch {
@@ -250,16 +306,18 @@ a.promo__card--store:focus:not(:focus-visible) {
   width: fit-content;
   margin: 1.6vmax auto 0;
   text-align: center;
+  animation: promo-fade-in 0.62s var(--enter-ease) var(--enter-delay, 0ms)
+    backwards;
 }
 
 @media (prefers-color-scheme: dark) {
-  .promo__shot {
+  .promo__shot-enter {
     box-shadow: 0 0.8vmax 2.8vmax rgba(0, 0, 0, 0.28),
       0 0.15vmax 0.6vmax rgba(0, 0, 0, 0.12);
   }
 
-  .promo__shot:hover,
-  .promo__shot:focus-visible {
+  .promo__shot:hover .promo__shot-enter,
+  .promo__shot:focus-visible .promo__shot-enter {
     box-shadow: 0 1.4vmax 3.6vmax rgba(0, 0, 0, 0.45),
       0 0.3vmax 0.9vmax rgba(0, 0, 0, 0.2);
   }
@@ -269,6 +327,10 @@ a.promo__card--store:focus:not(:focus-visible) {
       0 0.12vmax 0.5vmax rgba(0, 0, 0, 0.16);
   }
 
+  .promo__card--flat {
+    box-shadow: none;
+  }
+
   a.promo__card--store:hover,
   a.promo__card--store:focus-visible {
     box-shadow: 0 1.4vmax 3.6vmax rgba(0, 0, 0, 0.45),
@@ -276,11 +338,23 @@ a.promo__card--store:focus:not(:focus-visible) {
   }
 }
 
-/* Site-wide reduced motion already shortens transitions. Also skip the lift. */
+/* Site-wide reduced motion already shortens transitions. Also skip the
+   lift and the entrance animations so the page appears in its rest state. */
 @media (prefers-reduced-motion: reduce) {
+  .promo__header,
+  .promo__shot-enter,
+  .promo__card,
+  .promo__more {
+    animation: none;
+  }
+
   .promo__shot:hover,
   .promo__shot:focus-visible {
     transform: rotate(var(--rot));
+  }
+
+  .promo__shot:hover .promo__shot-enter,
+  .promo__shot:focus-visible .promo__shot-enter {
     box-shadow: 0 0.8vmax 2.8vmax rgba(0, 0, 0, 0.12),
       0 0.15vmax 0.6vmax rgba(0, 0, 0, 0.06);
   }
