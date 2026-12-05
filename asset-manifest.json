@@ -1,8 +1,8 @@
 {
   "files": {
     "main.css": "/static/css/main.451617e6.css",
-    "main.js": "/static/js/main.3dca6f0c.js",
-    "static/js/787.ec6ca389.chunk.js": "/static/js/787.ec6ca389.chunk.js",
+    "main.js": "/static/js/main.901a1f42.js",
+    "static/js/731.f48479ca.chunk.js": "/static/js/731.f48479ca.chunk.js",
     "static/media/poster-watch.png": "/static/media/poster-watch.c814f939b7a4e39f34f0.png",
     "static/media/05-wear.jpg": "/static/media/05-wear.8440d2c965b31d92068a.jpg",
     "static/media/08-thoughts.jpg": "/static/media/08-thoughts.5f59dc784bcfb89176c3.jpg",
@@ -44,25 +44,25 @@
     "static/media/01-hey.webp": "/static/media/01-hey.4f8b8e707f416b2a95ee.webp",
     "static/media/coft.png": "/static/media/coft.34b13ff10c8afeb772cb.png",
     "static/media/photo.webp": "/static/media/photo.e15f15e2c1f178da5914.webp",
-    "static/media/stay_awake.png": "/static/media/stay_awake.9200026833e5df2a7aee.png",
     "static/media/abracadabra.webp": "/static/media/abracadabra.3b929c2acca72f723c4c.webp",
     "static/media/pulse.webp": "/static/media/pulse.3e52c3655039bfb2e475.webp",
-    "static/media/stay_awake.webp": "/static/media/stay_awake.f552bf28e8d38e0bfd38.webp",
+    "static/media/stay_awake.png": "/static/media/stay_awake.0274797dd587ed956b3f.png",
     "static/media/meow.png": "/static/media/meow.86b16fdba29631d10c2d.png",
     "static/media/renamer.png": "/static/media/renamer.531e72037732a8642833.png",
     "static/media/name_arc.svg": "/static/media/name_arc.61471134524423d8e7c8006e13329067.svg",
     "static/media/meow.webp": "/static/media/meow.3743de241fd10cce15ff.webp",
     "static/media/coft.webp": "/static/media/coft.26f6fa125992d8f5b1cc.webp",
     "static/media/nowinside.webp": "/static/media/nowinside.7a6112f66abe03da531b.webp",
+    "static/media/stay_awake.webp": "/static/media/stay_awake.52c920e022c640e06d14.webp",
     "static/media/colorFixer.webp": "/static/media/colorFixer.d7314d390e828f3775e4.webp",
     "static/media/renamer.webp": "/static/media/renamer.ddf289c22638e4719142.webp",
     "index.html": "/index.html",
     "main.451617e6.css.map": "/static/css/main.451617e6.css.map",
-    "main.3dca6f0c.js.map": "/static/js/main.3dca6f0c.js.map",
-    "787.ec6ca389.chunk.js.map": "/static/js/787.ec6ca389.chunk.js.map"
+    "main.901a1f42.js.map": "/static/js/main.901a1f42.js.map",
+    "731.f48479ca.chunk.js.map": "/static/js/731.f48479ca.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.451617e6.css",
-    "static/js/main.3dca6f0c.js"
+    "static/js/main.901a1f42.js"
   ]
 }
