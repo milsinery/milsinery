@@ -156,10 +156,10 @@ const PulseForAI = () => {
           <div className="app__section">
             <h3 className="t-h3">JSON format</h3>
             <p>
-              Get Tasks, Get Notes, and Get Done Tasks return a JSON string. Edit Task, Complete Task, Delete Task, Edit Note, and Delete Note return the same shape for the item they just changed. Do not invent keys. Key order is not meaningful.
+              Get Tasks, Get Notes, Get Done Tasks, and Complete Task return a JSON string. Edit Task, Edit Note, Delete Task, and Delete Note only show a confirmation and return no JSON. Do not invent keys. Key order is not meaningful.
             </p>
             <p>
-              The value is an object with one key, <code>items</code>, whose value is an array. An empty list is <code>{`{"items":[]}`}</code>. Every item has exactly these keys:
+              The value is an object with <code>schemaVersion</code> (the number <code>2</code>) and <code>items</code>, an array. An empty list is <code>{`{"schemaVersion":2,"items":[]}`}</code>. Shortcuts and the shared <code>Pulse.json</code> file use the same format. Each item has a <code>type</code>: <code>task</code> or <code>note</code>.
             </p>
             <ul className="app__section">
               <li>
@@ -170,28 +170,38 @@ const PulseForAI = () => {
               </li>
               <li>
                 <p>
-                  <code>group</code> — a stored list name, not the Shortcuts display title. Exact strings: <code>today</code>, <code>tomorrow</code>, <code>week</code>, <code>nextWeek</code>, <code>month</code>, <code>nextMonth</code>, <code>year</code>, <code>someday</code>, <code>specific</code>, <code>expired</code>, <code>completed</code>, and <code>note</code>. Someday is <code>someday</code>, never <code>nextYear</code>. The older value <code>later</code> is still accepted as a legacy alias. A note is <code>note</code>.
+                  Tasks only. <code>group</code> — the task’s period, not the Shortcuts display title. Exact strings: <code>today</code>, <code>tomorrow</code>, <code>week</code>, <code>nextWeek</code>, <code>month</code>, <code>nextMonth</code>, <code>year</code>, <code>someday</code>, <code>specific</code>, <code>expired</code>, and <code>completed</code>. Someday is <code>someday</code>, never <code>nextYear</code> or <code>later</code>. Notes have no <code>group</code>; they are marked by <code>type</code>.
                 </p>
               </li>
               <li>
                 <p>
-                  <code>date</code> — a calendar day <code>YYYY-MM-DD</code> in the device time zone, only when the task has a specific date. A task in Today or another period usually has <code>null</code> here. This is not a timestamp.
+                  <code>date</code> — a calendar day <code>YYYY-MM-DD</code> in the device time zone, only when the task has a specific date. A task without a specific date has no <code>date</code> key. This is not a timestamp.
                 </p>
               </li>
               <li>
                 <p>
-                  <code>remind</code> — a 24-hour clock time <code>HH:mm</code> in the device time zone, not a full date and time.
+                  <code>remind</code> — for a reminder at a clock time, a 24-hour <code>HH:mm</code> on the task’s day, in the device time zone. For a reminder at an absolute date and time, an ISO-8601 date and time with the device’s UTC offset, such as <code>2026-12-16T09:00:00+01:00</code>. No <code>remind</code> key means no reminder.
                 </p>
               </li>
               <li>
-                <p><code>isNote</code> — <code>true</code> for a note, <code>false</code> for a task.</p>
+                <p>
+                  <code>type</code> — <code>task</code> or <code>note</code>. A task has <code>id</code>, <code>type</code>, <code>text</code>, <code>group</code>, and <code>isCompleted</code>, plus <code>date</code>, <code>remind</code>, and <code>completedAt</code> when set. A note has only <code>id</code>, <code>type</code>, and <code>text</code>.
+                </p>
               </li>
               <li>
-                <p><code>isCompleted</code> — <code>true</code> or <code>false</code>. Never omitted.</p>
+                <p><code>isCompleted</code> — <code>true</code> or <code>false</code> on every task. A note does not have this key.</p>
+              </li>
+              <li>
+                <p>
+                  <code>completedAt</code> — when the task was completed, as an ISO-8601 date and time with the device’s UTC offset; present only when <code>isCompleted</code> is <code>true</code>.
+                </p>
               </li>
             </ul>
             <p>
-              When there is no date or reminder, the key is still present and the value is <code>null</code>, not omitted.
+              Optional keys are omitted when they do not apply. There are no <code>null</code> values. <code>schemaVersion</code> tells you the format: <code>2</code> is this format. Older Pulse versions (before 2.7.1) returned format 1, with <code>isNote</code>, <code>null</code> values, and no <code>schemaVersion</code>.
+            </p>
+            <p>
+              If a shortcut reads the JSON by key, update it for format 2: use <code>type</code> instead of <code>isNote</code>, <code>text</code> instead of <code>content</code>, and <code>items</code> instead of <code>tasks</code> in <code>Pulse.json</code>. Check that an optional key exists instead of checking for <code>null</code>.
             </p>
             <p>
               Get Tasks with no period returns open lists only: today, tomorrow, week, next week, month, next month, year, someday, a specific date, and expired. It does not return notes or the Done list. A period filter is only Today, Tomorrow, This week, This month, This year, or Someday — it cannot request next week, next month, a specific date, or expired. Get Notes returns notes. Get Done Tasks returns only tasks already on the Done list, where <code>group</code> is <code>completed</code>.
@@ -200,26 +210,20 @@ const PulseForAI = () => {
               A checked-off task stays in its period until the next day, with <code>isCompleted</code> true and <code>group</code> still that period. It is not on the Done list yet, so Get Done Tasks and the shared export will not include it. After it moves, <code>group</code> becomes <code>completed</code>. If you combine Get Tasks and Get Done Tasks, count each <code>id</code> once.
             </p>
             <p>
-              Sharing records with an assistant from the Done screen writes a pretty-printed file named <code>Pulse.json</code>. It is not a full backup: only tasks already on the Done list, not notes, and not tasks checked off today that have not moved yet. There is no version field. The object has two keys:
+              Sharing records with an assistant from the Done screen writes a pretty-printed file named <code>Pulse.json</code>. It is not a full backup: only tasks already on the Done list, not notes, and not tasks checked off today that have not moved yet. It uses the same format as Shortcuts, with <code>schemaVersion</code> <code>2</code>, and adds one key, <code>exportedAt</code>.
             </p>
             <ul className="app__section">
               <li>
                 <p>
-                  <code>exportedAt</code> — a local display string in the form <code>d MMM yyyy, HH:mm</code>, English (<code>en_US</code>), in the device time zone. Example: <code>1 Dec 2026, 18:30</code>. It is not ISO-8601.
+                  <code>exportedAt</code> — when the file was generated, as an ISO-8601 date and time with the device’s UTC offset, such as <code>2026-12-01T18:30:00+01:00</code>.
                 </p>
               </li>
               <li>
                 <p>
-                  <code>tasks</code> — an array. Each element is one Done-list task. Count each once. These keys are stripped and will not appear: <code>source</code>, <code>isCompleted</code>, <code>tag</code>, and <code>note</code>. Every item in the array is a completed task; do not look for a status flag.
+                  <code>items</code> — an array. Each element is one Done-list task with <code>type</code> <code>task</code> and <code>group</code> <code>completed</code>. The file has no <code>createdAt</code> or <code>assignedAt</code>, and no seconds-since-2001 numbers. <code>completedAt</code> — when the task was completed, as an ISO-8601 date and time with the device’s UTC offset; present only when <code>isCompleted</code> is <code>true</code>.
                 </p>
               </li>
             </ul>
-            <p>
-              Each exported task uses <code>content</code> for the text, not <code>text</code>. It always has <code>id</code>, <code>content</code>, <code>createdAt</code>, <code>assignedAt</code>, <code>completedAt</code>, and <code>reminderIsAbsolute</code> (a boolean). <code>specificDate</code> and <code>reminderTime</code> appear only when the stored task still has them.
-            </p>
-            <p>
-              <code>createdAt</code>, <code>assignedAt</code>, <code>completedAt</code>, and any <code>specificDate</code> or <code>reminderTime</code> are numbers: seconds since 1 January 2001, 00:00:00 UTC (Apple’s reference date). This is not a Unix timestamp. Add 978307200 to get seconds since 1 January 1970, 00:00:00 UTC. Use <code>completedAt</code> as the time the task was marked done, not <code>createdAt</code> or <code>assignedAt</code>.
-            </p>
           </div>
 
           <div className="app__section">
