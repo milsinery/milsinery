@@ -7,7 +7,7 @@
    the review sticker and screenshot fan that overflow it. */
 .application__shell {
   --shelf-inset: 20px;
-  --shelf-width: clamp(90px, 10.8vmax, 138px);
+  --shelf-width: clamp(56px, 6.25vmax, 80px);
   position: relative;
   display: flex;
   background-color: var(--color-pad);
@@ -166,15 +166,14 @@
   white-space: nowrap;
 }
 
-/* Launch on Watch badge in the Pulse card corner. Inset ~20px. The compact
-   badge is 5:1, so it is wider than the old 2.9:1 mark to keep the same
-   height: 138px on desktop (28px tall), 90px on small screens (18px tall). */
+/* NativeShelf mark in the Pulse card corner. Inset ~20px; width is the
+   "Updated" pill plus a little, 80px on desktop, scaled down on small screens. */
 .application__shell--shelf {
   padding-right: calc(var(--shelf-inset) + var(--shelf-width) + 12px);
 }
 
 /* Two-class selectors beat .appPage__shelf { width: fit-content } and
-   .appPage__shelf img { height: 1.1em }, which would otherwise shrink the
+   .appPage__shelf svg { height: 1.1em }, which would otherwise shrink the
    homepage corner mark. The Pulse page badge does not use this class. */
 .application__shelf.appPage__shelf {
   position: absolute;
@@ -187,7 +186,7 @@
   pointer-events: none;
 }
 
-.application__shelf.appPage__shelf img {
+.application__shelf.appPage__shelf svg {
   display: block;
   width: 100%;
   height: auto;
@@ -258,10 +257,6 @@
 
   .application__shell--shelf {
     padding-right: 3vmax;
-    /* Stacked layout: the wide 5:1 Launch on Watch badge in the top-right
-       corner would otherwise reach the centred app icon on narrow phones.
-       Push the icon below the badge. */
-    padding-top: calc(var(--shelf-inset) + clamp(90px, 10.8vmax, 138px) / 5 + 10px);
   }
 
   .application__commentary {
