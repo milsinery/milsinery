@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.css": "/static/css/main.5163bb90.css",
+    "main.css": "/static/css/main.d3c01417.css",
     "main.js": "/static/js/main.17b29573.js",
     "static/js/787.ec6ca389.chunk.js": "/static/js/787.ec6ca389.chunk.js",
     "static/media/poster-watch.png": "/static/media/poster-watch.c814f939b7a4e39f34f0.png",
@@ -57,12 +57,12 @@
     "static/media/colorFixer.webp": "/static/media/colorFixer.d7314d390e828f3775e4.webp",
     "static/media/renamer.webp": "/static/media/renamer.ddf289c22638e4719142.webp",
     "index.html": "/index.html",
-    "main.5163bb90.css.map": "/static/css/main.5163bb90.css.map",
+    "main.d3c01417.css.map": "/static/css/main.d3c01417.css.map",
     "main.17b29573.js.map": "/static/js/main.17b29573.js.map",
     "787.ec6ca389.chunk.js.map": "/static/js/787.ec6ca389.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.5163bb90.css",
+    "static/css/main.d3c01417.css",
     "static/js/main.17b29573.js"
   ]
 }
