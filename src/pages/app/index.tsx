@@ -1,7 +1,7 @@
 import { Link, useRouteMatch } from 'react-router-dom';
 import Helmet from 'react-helmet';
 import AppsData from '../../data/appsData';
-import NativeShelfBadge from './NativeShelfBadge';
+import LaunchOnWatchBadge from './LaunchOnWatchBadge';
 import './index.css';
 
 const App = () => {
@@ -33,7 +33,7 @@ const App = () => {
 
       <main className="appPage effect-fade-in effect-zoom-in">
         <div className={'appPage__wrapper' + (url === '/apps/pulse' ? ' appPage__wrapper--pulse' : '')}>
-          {url === '/apps/pulse' && <NativeShelfBadge className="main__contact" />}
+          {url === '/apps/pulse' && <LaunchOnWatchBadge className="main__contact" />}
           <header className="appPage__header">
             <Link to="/">
               <span className="t-h3">Back to main</span>

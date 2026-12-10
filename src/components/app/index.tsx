@@ -6,7 +6,6 @@ import {
   Screenshot,
   HoverItem,
 } from './pickHoverItem';
-import NativeShelfBadge from '../../pages/app/NativeShelfBadge';
 import './index.css';
 
 type ApplicationProps = {
@@ -188,10 +187,6 @@ const Application = ({
           (infoLink === '/apps/pulse' ? ' application__shell--shelf' : '')
         }
       >
-      {infoLink === '/apps/pulse' && (
-        <NativeShelfBadge className="application__shelf" linked={false} />
-      )}
-
       <div className="application__cover">
         <picture>
           <source srcSet={webp} type="image/webp" />
