@@ -215,6 +215,12 @@
   line-height: 1.1;
 }
 
+/* No underline on the corner mark (the site underlines text links). */
+a.appPage__shelf:link,
+a.appPage__shelf:visited {
+  text-decoration: none;
+}
+
 /* Narrow phones: the corner text would otherwise run into "Back to main". */
 @media screen and (max-width: 360px) {
   .appPage__wrapper > .appPage__shelf {
