@@ -190,28 +190,18 @@
 }
 
 .appPage__shelf {
-  display: block;
   width: fit-content;
   color: var(--color-text-main);
   line-height: 1.1;
   white-space: nowrap;
-}
-
-/* Text links in the site style carry the faint underline. */
-a.appPage__shelf:link,
-a.appPage__shelf:visited {
-  text-decoration: none;
-}
-
-/* Option A: two lines, centred, overall height about the old mark's 1.1em. */
-.appPage__shelf--a {
+  /* Monochrome two-line mark, centred, overall height about the old mark's 1.1em. */
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
 
-.appPage__shelf--a .appPage__shelf-eyebrow {
+.appPage__shelf .appPage__shelf-eyebrow {
   font-size: 0.36em;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -219,31 +209,15 @@ a.appPage__shelf:visited {
   line-height: 1.3;
 }
 
-.appPage__shelf--a .appPage__shelf-name {
+.appPage__shelf .appPage__shelf-name {
   font-size: 0.72em;
   font-weight: 700;
   line-height: 1.1;
 }
 
-/* Option B: one line, size of the homepage "Contact" corner link. */
-.appPage__wrapper > .appPage__shelf--b {
-  font-size: max(16px, 1.5vmax);
-}
-
-.appPage__shelf--b .appPage__shelf-name {
-  text-decoration-line: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 20%, transparent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2.88px;
-}
-
 /* Narrow phones: the corner text would otherwise run into "Back to main". */
 @media screen and (max-width: 360px) {
-  .appPage__wrapper > .appPage__shelf--a {
+  .appPage__wrapper > .appPage__shelf {
     font-size: 20px;
-  }
-
-  .appPage__wrapper > .appPage__shelf--b {
-    font-size: 14px;
   }
 }
