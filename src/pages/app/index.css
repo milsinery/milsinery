@@ -197,11 +197,17 @@
 }
 
 .appPage__shelf-mark,
-.appPage__shelf svg {
+.appPage__shelf img {
   display: block;
 }
 
-.appPage__shelf svg {
+.appPage__shelf img {
   height: 1.1em;
   width: auto;
+}
+
+/* Image links carry no underline. */
+a.appPage__shelf:link,
+a.appPage__shelf:visited {
+  text-decoration: none;
 }
