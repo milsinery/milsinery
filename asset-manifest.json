@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.52d7b1d7.css",
-    "main.js": "/static/js/main.e628fba3.js",
+    "main.js": "/static/js/main.d2528745.js",
     "static/js/787.ec6ca389.chunk.js": "/static/js/787.ec6ca389.chunk.js",
     "static/media/poster-watch.png": "/static/media/poster-watch.c814f939b7a4e39f34f0.png",
     "static/media/izmir-07.webp": "/static/media/izmir-07.658c6b032e27b16a7d06.webp",
@@ -11,8 +11,10 @@
     "static/media/izmir-05.webp": "/static/media/izmir-05.4509b2d26998ed7f907e.webp",
     "static/media/izmir-09.webp": "/static/media/izmir-09.758f6cd3d9104646cab2.webp",
     "static/media/izmir-13.webp": "/static/media/izmir-13.e9497b6ffdc157c16783.webp",
+    "static/media/weather_dark.png": "/static/media/weather_dark.e9d61594d7242e648e2c.png",
     "static/media/izmir-01.webp": "/static/media/izmir-01.9cdb52f27dae93050b47.webp",
     "static/media/05-wear.jpg": "/static/media/05-wear.8440d2c965b31d92068a.jpg",
+    "static/media/pulse_dark.png": "/static/media/pulse_dark.9028c033c311909c9324.png",
     "static/media/izmir-10.webp": "/static/media/izmir-10.4e8cd1c030e7a33a4bff.webp",
     "static/media/08-thoughts.jpg": "/static/media/08-thoughts.5f59dc784bcfb89176c3.jpg",
     "static/media/weather_hyf.png": "/static/media/weather_hyf.8397156c75e83c483636.png",
@@ -74,12 +76,16 @@
     "static/media/izmir-04-thumb.webp": "/static/media/izmir-04-thumb.833623ea92648a073220.webp",
     "static/media/abracadabra.webp": "/static/media/abracadabra.3b929c2acca72f723c4c.webp",
     "static/media/pulse.webp": "/static/media/pulse.3e52c3655039bfb2e475.webp",
+    "static/media/pulse_dark.webp": "/static/media/pulse_dark.7f928cb0e5b67a9780cc.webp",
     "static/media/izmir-15-thumb.webp": "/static/media/izmir-15-thumb.1d380e3ec94c72aa87dd.webp",
     "static/media/izmir-03-thumb.webp": "/static/media/izmir-03-thumb.cd9ea6cc1d33beb6a832.webp",
+    "static/media/weather_dark.webp": "/static/media/weather_dark.cc80c81cbd695651950b.webp",
     "static/media/stay_awake.png": "/static/media/stay_awake.0274797dd587ed956b3f.png",
+    "static/media/stay_awake_dark.png": "/static/media/stay_awake_dark.cf851a4c17215b490765.png",
     "static/media/meow.png": "/static/media/meow.86b16fdba29631d10c2d.png",
     "static/media/renamer.png": "/static/media/renamer.531e72037732a8642833.png",
     "static/media/name_arc.svg": "/static/media/name_arc.61471134524423d8e7c8006e13329067.svg",
+    "static/media/stay_awake_dark.webp": "/static/media/stay_awake_dark.48711582c256095d12b2.webp",
     "static/media/meow.webp": "/static/media/meow.3743de241fd10cce15ff.webp",
     "static/media/coft.webp": "/static/media/coft.26f6fa125992d8f5b1cc.webp",
     "static/media/nowinside.webp": "/static/media/nowinside.7a6112f66abe03da531b.webp",
@@ -88,11 +94,11 @@
     "static/media/renamer.webp": "/static/media/renamer.ddf289c22638e4719142.webp",
     "index.html": "/index.html",
     "main.52d7b1d7.css.map": "/static/css/main.52d7b1d7.css.map",
-    "main.e628fba3.js.map": "/static/js/main.e628fba3.js.map",
+    "main.d2528745.js.map": "/static/js/main.d2528745.js.map",
     "787.ec6ca389.chunk.js.map": "/static/js/787.ec6ca389.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.52d7b1d7.css",
-    "static/js/main.e628fba3.js"
+    "static/js/main.d2528745.js"
   ]
 }
