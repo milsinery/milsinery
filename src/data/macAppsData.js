@@ -9,6 +9,7 @@ const macAppsData = [
     info: 'Keeps your Mac awake, even with the lid closed.',
     installLink:
       'https://github.com/milsinery/stay-awake/releases/latest/download/StayAwake.dmg',
+    infoLink: '/apps/stay-awake',
     comments: [],
     isNewLabel: true,
     comingSoon: false,
