@@ -38,7 +38,8 @@ export class GameAudio {
     }
   }
 
-  play(kind: SoundKind): void {
+  /** delay is in seconds. */
+  play(kind: SoundKind, delay: number = 0): void {
     if (this.muted) {
       return;
     }
@@ -49,53 +50,44 @@ export class GameAudio {
     if (context.state === "suspended") {
       void context.resume();
     }
-    const now = context.currentTime;
-    if (kind === "tap") {
-      this.tone(context, 720, now, 0.045, "sine", 0.05);
+    const now = context.currentTime + delay;
+    if (kind === "step") {
+      this.noise(context, now, 0.05, 0.05);
+      this.tone(context, 150, now, 0.05, "triangle", 0.04);
       return;
     }
-    if (kind === "select") {
-      this.tone(context, 520, now, 0.07, "sine", 0.05, 860);
+    if (kind === "hit") {
+      this.tone(context, 320, now, 0.07, "square", 0.04, 160);
+      this.noise(context, now, 0.06, 0.05);
+      return;
+    }
+    if (kind === "hurt") {
+      this.tone(context, 200, now, 0.14, "sawtooth", 0.045, 90);
       return;
     }
     if (kind === "pickup") {
-      this.tone(context, 280, now, 0.06, "triangle", 0.05, 640);
-      return;
-    }
-    if (kind === "place") {
-      this.tone(context, 180, now, 0.09, "sine", 0.06);
-      this.noise(context, now, 0.04, 0.04);
-      return;
-    }
-    if (kind === "tool") {
-      this.tone(context, 240, now, 0.04, "square", 0.03);
-      this.tone(context, 180, now + 0.05, 0.06, "triangle", 0.04);
-      return;
-    }
-    if (kind === "fire") {
-      this.noise(context, now, 0.12, 0.05);
-      this.tone(context, 90, now, 0.14, "sawtooth", 0.02);
+      this.tone(context, 520, now, 0.07, "triangle", 0.05, 780);
+      this.tone(context, 780, now + 0.07, 0.09, "triangle", 0.05, 1040);
       return;
     }
     if (kind === "death") {
-      this.tone(context, 220, now, 0.16, "sine", 0.05, 70);
+      this.tone(context, 260, now, 0.18, "square", 0.04, 60);
+      this.noise(context, now, 0.12, 0.05);
       return;
     }
-    if (kind === "season") {
-      this.tone(context, 523, now, 0.08, "sine", 0.04);
-      this.tone(context, 659, now + 0.09, 0.12, "sine", 0.04);
+    if (kind === "heartbeat") {
+      this.tone(context, 70, now, 0.1, "sine", 0.09);
+      this.tone(context, 62, now + 0.16, 0.1, "sine", 0.07);
       return;
     }
-    this.tone(context, 196, now, 0.05, "square", 0.03);
-    this.tone(context, 140, now + 0.07, 0.06, "square", 0.03);
+    // over
+    this.tone(context, 330, now, 0.2, "sawtooth", 0.05, 220);
+    this.tone(context, 220, now + 0.22, 0.3, "sawtooth", 0.05, 110);
   }
 
   /** Stand-in for haptics. No-op where vibrate is missing (including iOS Safari). */
   haptic(pattern: number | number[]): void {
-    if (this.muted) {
-      return;
-    }
-    if (typeof navigator.vibrate !== "function") {
+    if (this.muted || typeof navigator.vibrate !== "function") {
       return;
     }
     navigator.vibrate(pattern);
@@ -125,12 +117,7 @@ export class GameAudio {
     oscillator.stop(when + duration + 0.02);
   }
 
-  private noise(
-    context: AudioContext,
-    when: number,
-    duration: number,
-    gainValue: number
-  ): void {
+  private noise(context: AudioContext, when: number, duration: number, gainValue: number): void {
     const length = Math.max(1, Math.floor(context.sampleRate * duration));
     const buffer = context.createBuffer(1, length, context.sampleRate);
     const data = buffer.getChannelData(0);
@@ -141,7 +128,7 @@ export class GameAudio {
     source.buffer = buffer;
     const filter = context.createBiquadFilter();
     filter.type = "lowpass";
-    filter.frequency.setValueAtTime(480, when);
+    filter.frequency.setValueAtTime(900, when);
     const amp = context.createGain();
     amp.gain.setValueAtTime(gainValue, when);
     amp.gain.exponentialRampToValueAtTime(0.001, when + duration);

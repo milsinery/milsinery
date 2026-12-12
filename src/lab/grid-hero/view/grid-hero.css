@@ -1,0 +1,387 @@
+.gh {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  background: #1b1220;
+  color: #e9dcc8;
+  font-family: ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+.gh,
+.gh * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.gh-top {
+  display: flex;
+  justify-content: flex-end;
+  min-height: 44px;
+  padding: 4px 8px 0;
+}
+
+.gh-icon {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.gh-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gh-board {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  cursor: pointer;
+}
+
+/* The floor is one image: no cell borders, no gaps between tiles. */
+.gh-floor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.gh-sprite {
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.gh-ent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: transform 150ms ease-out;
+  pointer-events: none;
+}
+
+.gh-ent--hero {
+  z-index: 3;
+}
+
+/* Only a faint light on the cell under the pointer or finger. */
+.gh-highlight {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+.gh-item {
+  animation: gh-bob 1.8s ease-in-out infinite;
+}
+
+@keyframes gh-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6%);
+  }
+}
+
+.gh-enemy {
+  animation: gh-appear 260ms ease-out;
+}
+
+@keyframes gh-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* An enemy that was hit blinks white. Two class names so it can replay. */
+.gh-flash-0 {
+  animation: gh-flash-a 220ms ease-out;
+}
+
+.gh-flash-1 {
+  animation: gh-flash-b 220ms ease-out;
+}
+
+@keyframes gh-flash-a {
+  0% {
+    filter: brightness(3);
+    transform: translateX(-8%);
+  }
+  100% {
+    filter: none;
+    transform: none;
+  }
+}
+
+@keyframes gh-flash-b {
+  0% {
+    filter: brightness(3);
+    transform: translateX(8%);
+  }
+  100% {
+    filter: none;
+    transform: none;
+  }
+}
+
+.gh-ghost {
+  animation: gh-vanish 420ms ease-out forwards;
+}
+
+@keyframes gh-vanish {
+  0% {
+    filter: brightness(3);
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    filter: brightness(3);
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+/* Hero: the weapon sits in his hand; the colour tells how he is doing. */
+.gh-hero-wrap {
+  position: relative;
+}
+
+.gh-hero-wrap--hurt {
+  animation: gh-hurt 320ms ease-out;
+}
+
+@keyframes gh-hurt {
+  0% {
+    filter: sepia(1) saturate(8) hue-rotate(-50deg) brightness(1.4);
+    transform: translateX(-6%);
+  }
+  50% {
+    transform: translateX(5%);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.gh-hero--hurt1 .gh-sprite {
+  filter: sepia(0.5) saturate(1.7) hue-rotate(-25deg);
+}
+
+.gh-hero--hurt2 .gh-sprite {
+  filter: sepia(1) saturate(4) hue-rotate(-50deg);
+}
+
+.gh-hero--hurt2 {
+  animation: gh-throb 0.9s ease-in-out infinite;
+}
+
+.gh-hero--hurt2.gh-hero-wrap--hurt {
+  animation: gh-hurt 320ms ease-out, gh-throb 0.9s ease-in-out 320ms infinite;
+}
+
+@keyframes gh-throb {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.94);
+  }
+}
+
+.gh-weapon {
+  position: absolute;
+  transform: rotate(28deg);
+  transform-origin: 50% 80%;
+  pointer-events: none;
+}
+
+.gh-aura {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: gh-aura 1.4s ease-in-out infinite;
+}
+
+.gh-aura--rage {
+  background: radial-gradient(circle, rgba(255, 140, 40, 0.55), transparent 68%);
+}
+
+.gh-aura--guard {
+  background: radial-gradient(circle, rgba(70, 150, 255, 0.55), transparent 68%);
+}
+
+.gh-aura--weak {
+  background: radial-gradient(circle, rgba(120, 190, 60, 0.5), transparent 68%);
+}
+
+.gh-aura--fog {
+  background: radial-gradient(circle, rgba(130, 110, 160, 0.6), transparent 68%);
+}
+
+@keyframes gh-aura {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Low health: the edges of the board pulse red. */
+.gh-board--danger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  box-shadow: inset 0 0 34px 6px rgba(210, 25, 40, 0.65);
+  animation: gh-danger 1.1s ease-in-out infinite;
+}
+
+@keyframes gh-danger {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.gh-bottom {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 10px;
+}
+
+.gh-hint {
+  min-height: 16px;
+  font-size: 13px;
+  text-align: center;
+  color: rgba(233, 220, 200, 0.7);
+  transition: opacity 400ms;
+}
+
+.gh-hint--gone {
+  opacity: 0;
+}
+
+.gh-wait {
+  min-width: 120px;
+  height: 44px;
+  padding: 0 24px;
+  border: 1px solid rgba(233, 220, 200, 0.28);
+  border-radius: 22px;
+  background: rgba(233, 220, 200, 0.08);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.gh-wait:active {
+  background: rgba(233, 220, 200, 0.18);
+}
+
+.gh-wait:disabled {
+  opacity: 0.35;
+}
+
+.gh-credit {
+  font-size: 10px;
+  color: rgba(233, 220, 200, 0.35);
+}
+
+.gh-over {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(12, 6, 16, 0.72);
+  animation: gh-appear 400ms ease-out;
+}
+
+.gh-over-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 40px;
+  border-radius: 18px;
+  background: #2a1b33;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.gh-over-title {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.gh-over-turns {
+  font-size: 15px;
+  color: rgba(233, 220, 200, 0.7);
+}
+
+.gh-restart {
+  min-width: 140px;
+  height: 48px;
+  border: 0;
+  border-radius: 24px;
+  background: #e9dcc8;
+  color: #1b1220;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-item,
+  .gh-aura,
+  .gh-hero--hurt2,
+  .gh-board--danger::after {
+    animation: none;
+  }
+}
