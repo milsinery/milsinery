@@ -5,6 +5,8 @@ import './index.css';
 type AppItem = {
   webp: string;
   png: string;
+  darkWebp?: string;
+  darkPng?: string;
   name: string;
   info: string;
   installLink?: string;
@@ -26,6 +28,8 @@ const AppList = ({ data = AppsData as AppItem[] }) => {
             <App
               webp={item.webp}
               png={item.png}
+              darkWebp={item.darkWebp}
+              darkPng={item.darkPng}
               name={item.name}
               info={item.info}
               installLink={item.installLink}

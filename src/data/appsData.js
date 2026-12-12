@@ -2,6 +2,10 @@ import weather from '../pictures/apps/weather_hyf.png';
 import weather2 from '../pictures/apps/weather_hyf.webp';
 import pulse from '../pictures/apps/pulse.png';
 import pulse2 from '../pictures/apps/pulse.webp';
+import pulseDark from '../pictures/apps/pulse_dark.png';
+import pulseDark2 from '../pictures/apps/pulse_dark.webp';
+import weatherDark from '../pictures/apps/weather_dark.png';
+import weatherDark2 from '../pictures/apps/weather_dark.webp';
 import pulseScreenshots from './pulseScreenshots';
 import weatherScreenshots from './weatherScreenshots';
 
@@ -9,6 +13,8 @@ const appsData = [
    {
     webp: pulse2,
     png: pulse,
+    darkWebp: pulseDark2,
+    darkPng: pulseDark,
     name: 'Pulse',
     info: 'Tasks & notes. No AI. No tracking. No\u00A0bloat.',
     installLink: 'https://apps.apple.com/us/app/pulse-tasks-notes/id6754890551',
@@ -114,6 +120,8 @@ const appsData = [
   {
     webp: weather2,
     png: weather,
+    darkWebp: weatherDark2,
+    darkPng: weatherDark,
     name: 'How you feel',
     info: 'Weather right now, today, and tomorrow.',
     installLink: 'https://apps.apple.com/us/app/weather-how-you-feel/id6739215959',

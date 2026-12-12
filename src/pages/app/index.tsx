@@ -41,12 +41,18 @@ const App = () => {
           </header>
 
           {appData &&
-            appData.map(({ webp, png, info, name, installLink, policyLink, EULA, aboutLink, aiLink, promoLink, page, screenshots }) => (
+            appData.map(({ webp, png, darkWebp, darkPng, info, name, installLink, policyLink, EULA, aboutLink, aiLink, promoLink, page, screenshots }) => (
               <div className="appPage__content">
                 <div className="appPage__head">
                   <div className="appPage__title">
                     <div className="appPage__cover">
                       <picture>
+                        <source
+                          srcSet={darkWebp}
+                          type="image/webp"
+                          media="(prefers-color-scheme: dark)"
+                        />
+                        <source srcSet={darkPng} media="(prefers-color-scheme: dark)" />
                         <source srcSet={webp} type="image/webp" />
                         <img
                           loading="lazy"

@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import Helmet from 'react-helmet';
 import stayAwake from '../../../pictures/apps/stay_awake.png';
 import stayAwakeWebp from '../../../pictures/apps/stay_awake.webp';
+import stayAwakeDark from '../../../pictures/apps/stay_awake_dark.png';
+import stayAwakeDarkWebp from '../../../pictures/apps/stay_awake_dark.webp';
 import '../index.css';
 
 const download =
@@ -34,6 +36,12 @@ const StayAwake = () => {
               <div className="appPage__title">
                 <div className="appPage__cover">
                   <picture>
+                    <source
+                      srcSet={stayAwakeDarkWebp}
+                      type="image/webp"
+                      media="(prefers-color-scheme: dark)"
+                    />
+                    <source srcSet={stayAwakeDark} media="(prefers-color-scheme: dark)" />
                     <source srcSet={stayAwakeWebp} type="image/webp" />
                     <img
                       loading="lazy"

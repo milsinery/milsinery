@@ -11,6 +11,8 @@ import './index.css';
 type ApplicationProps = {
   webp: string;
   png: string;
+  darkWebp?: string;
+  darkPng?: string;
   name: string;
   info: string;
   installLink?: string;
@@ -52,6 +54,8 @@ const randomSymbol = () => symbols[Math.floor(Math.random() * symbols.length)];
 const Application = ({
   webp,
   png,
+  darkWebp,
+  darkPng,
   name,
   info,
   installLink,
@@ -193,6 +197,8 @@ const Application = ({
 
       <div className="application__cover">
         <picture>
+          <source srcSet={darkWebp} type="image/webp" media="(prefers-color-scheme: dark)" />
+          <source srcSet={darkPng} media="(prefers-color-scheme: dark)" />
           <source srcSet={webp} type="image/webp" />
           <img
             loading="lazy"
