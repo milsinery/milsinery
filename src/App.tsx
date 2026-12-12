@@ -8,6 +8,7 @@ import PolicyPulse from './pages/app/policy-pulse/index';
 import EULAPulse from './pages/app/eula-pulse/index';
 import PulseForAI from './pages/app/ai-pulse/index';
 import PulsePromo from './pages/app/promo-pulse/index';
+import StayAwake from './pages/app/stay-awake/index';
 import Error from './pages/error/index';
 import PuzzlePage from './lab/puzzle/view/PuzzlePage';
 
@@ -55,6 +56,7 @@ const App = () => {
         {/* The PropellerAds Advertiser extension was removed: send old links
             (/extensions and /extensions/:name) to the main page. */}
         <Redirect from="/extensions" to="/" />
+        <Route exact path="/apps/stay-awake" component={StayAwake} />
         <Route exact path="/apps/:name" component={Application} />
         <Route exact path="/apps/weather/privacy-policy" component={PolicyWeather} />
         <Route exact path="/apps/pulse/privacy-policy" component={PolicyPulse} />
