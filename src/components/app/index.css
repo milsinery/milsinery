@@ -124,6 +124,10 @@
   transition: all 300ms ease-in-out;
 }
 
+.application:hover .application__isNewLable {
+  opacity: 0;
+}
+
 .application:hover {
   z-index: 1;
 }
@@ -149,21 +153,18 @@
 }
 
 .application__isNewLable {
+  position: absolute;
+  right: 0;
+  top: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  /* ~42% of the title, with a readable floor on small viewports. */
-  font-size: max(11px, 0.42em);
-  font-weight: 700;
-  line-height: 1;
-  color: #000;
-  /* Light-theme --color-secondary yellow, kept in dark theme so black text stays readable
-     (the token itself turns dark blue under prefers-color-scheme: dark). */
-  background: hsl(64, 100%, 58%);
-  border-radius: 999px;
-  padding: 0.22em 0.58em;
   white-space: nowrap;
+  line-height: 1;
+  border-radius: 0 1.35vmax 0 1.35vmax;
+  background: var(--color-secondary);
+  padding: 0.55vmax 1.2vmax;
+  transition: all 300ms ease-in-out;
 }
 
 /* NativeShelf mark in the Pulse card corner. Inset ~20px; width is the

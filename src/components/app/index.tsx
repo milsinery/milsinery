@@ -187,6 +187,10 @@ const Application = ({
           (infoLink === '/apps/pulse' ? ' application__shell--shelf' : '')
         }
       >
+      {SHOW_STATUS_LABEL && badge && (
+        <span className="application__isNewLable t-h3">{badge}</span>
+      )}
+
       <div className="application__cover">
         <picture>
           <source srcSet={webp} type="image/webp" />
@@ -203,9 +207,6 @@ const Application = ({
       <div className="application__info">
         <div className="application__title-row">
           <h3 className="application__title t-h2">{name}</h3>
-          {SHOW_STATUS_LABEL && badge && (
-            <span className="application__isNewLable">{badge}</span>
-          )}
         </div>
         <p className="application__description">{info}</p>
         <div className="application__links">
