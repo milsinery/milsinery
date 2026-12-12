@@ -170,9 +170,9 @@ const Application = ({
     return () => window.cancelAnimationFrame(id);
   }, [item, canHover, emoji]);
 
-  // Status pills are hidden for now. Flip this to bring Updated/New back;
+  // Status pills are shown. Flip this to false to hide Updated/New;
   // the pill markup, CSS, and data labels are unchanged.
-  const SHOW_STATUS_LABEL = false;
+  const SHOW_STATUS_LABEL = true;
   const badge = label || (isNewLabel ? 'New' : '');
 
   return (

@@ -109,8 +109,7 @@ const appsData = [
       content:
         "Tasks and notes in one place. No projects, no labels, no clutter. Just what needs to get done and the thoughts you don't want to lose.",
     },
-    label: 'Updated',
-    isNewLabel: false
+    isNewLabel: true
   },
   {
     webp: weather2,
