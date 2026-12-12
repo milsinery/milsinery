@@ -11,6 +11,7 @@ import PulsePromo from './pages/app/promo-pulse/index';
 import StayAwake from './pages/app/stay-awake/index';
 import Error from './pages/error/index';
 import PuzzlePage from './lab/puzzle/view/PuzzlePage';
+import Izmir from './pages/travel/izmir/index';
 
 const usePageViews = () => {
   const location = useLocation();
@@ -63,6 +64,7 @@ const App = () => {
         <Route exact path="/apps/pulse/terms-of-use" component={EULAPulse} />
         <Route exact path="/apps/pulse/ai" component={PulseForAI} />
         <Route exact path="/apps/pulse/promo" component={PulsePromo} />
+        <Route exact path="/travel/izmir" component={Izmir} />
         <Route exact path="/balance" component={PuzzlePage} />
         <Redirect exact from="/lab/puzzle" to="/balance" />
         <Route component={Error} />

@@ -1,0 +1,151 @@
+.trip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  overflow-y: auto;
+}
+
+.trip__wrapper {
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - 8vmax);
+  max-width: 1280px;
+  margin: 6vmax 4vmax 12vmax 4vmax;
+  gap: 4vmax;
+}
+
+.trip__header {
+  display: flex;
+  margin-bottom: 1vmax;
+}
+
+.trip__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vmax;
+}
+
+.trip__dates {
+  color: var(--color-text-optional);
+}
+
+/* Photos keep their own proportions: columns, not rows, so portrait and
+   landscape shots sit together without cropping. */
+.trip__grid {
+  list-style: none;
+  columns: 3;
+  column-gap: 1.5vmax;
+}
+
+.trip__item {
+  break-inside: avoid;
+  margin-bottom: 1.5vmax;
+}
+
+.trip__thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--color-pad);
+  border-radius: 1vmax;
+  overflow: hidden;
+  cursor: zoom-in;
+  line-height: 0;
+}
+
+.trip__thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform var(--speed-med) ease-out;
+}
+
+.trip__thumb:hover img {
+  transform: scale(1.03);
+}
+
+.trip__thumb:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.trip__viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: hsla(0, 0%, 4%, 0.92);
+}
+
+.trip__viewer-image {
+  max-width: 100vw;
+  max-height: 100vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.trip__viewer-button {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: hsla(0, 0%, 100%, 0.14);
+  color: hsl(0, 0%, 100%);
+  font: inherit;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.trip__viewer-button:hover {
+  background: hsla(0, 0%, 100%, 0.28);
+}
+
+.trip__viewer-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+}
+
+.trip__viewer-close {
+  top: 16px;
+  right: 16px;
+}
+
+.trip__viewer-prev {
+  left: 16px;
+}
+
+.trip__viewer-next {
+  right: 16px;
+}
+
+@media screen and (max-width: 900px) {
+  .trip__grid {
+    columns: 2;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .trip__grid {
+    column-gap: 2vmax;
+  }
+
+  .trip__item {
+    margin-bottom: 2vmax;
+  }
+
+  .trip__viewer-prev,
+  .trip__viewer-next {
+    top: auto;
+    bottom: 16px;
+  }
+}
