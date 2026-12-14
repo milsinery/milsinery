@@ -29,7 +29,7 @@
     right: 0;
     z-index: 1;
     font-weight: 700;
-    font-size: max(16px, 1.5vmax);
+    font-size: max(18px, 2vmax);
     line-height: 1.1;
   }
 

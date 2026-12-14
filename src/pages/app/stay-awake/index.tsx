@@ -40,7 +40,7 @@ const StayAwake = () => {
                     rel="noopener noreferrer"
                   >
                     <span className="t-h2">
-                      Download <span aria-hidden="true">🚀</span>
+                      Download
                     </span>
                     <span className="visually-hidden"> Stay Awake (opens in new tab)</span>
                   </a>

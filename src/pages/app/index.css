@@ -29,11 +29,6 @@
     line-height: 1.1;
   }
 
-  .appPage__wrapper--pulse .appPage__header {
-    /* Room for the corner badge without wrapping "Back to main". */
-    padding-right: max(96px, 6em);
-  }
-
   
   .appPage__header {
     display: flex;
@@ -238,28 +233,6 @@ a.appPage__shelf:visited {
   .appPage__wrapper > .appPage__shelf {
     font-size: 20px;
   }
-}
-
-/* "App Store" link on app pages: the app icon inline at the start,
-   sized to the cap height of the link text, with a small gap after it. */
-.appPage__store {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.35em;
-}
-
-.appPage__store picture {
-  display: inline-flex;
-  align-self: baseline;
-}
-
-.appPage__store-icon {
-  display: block;
-  height: 0.7em;
-  height: 1cap;
-  width: auto;
-  aspect-ratio: 1;
-  border-radius: 22.5%;
 }
 
 /* Links in the app page link list after the first (App Store) use the

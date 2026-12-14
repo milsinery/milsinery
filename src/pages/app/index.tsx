@@ -1,7 +1,6 @@
 import { Link, useRouteMatch } from 'react-router-dom';
 import Helmet from 'react-helmet';
 import AppsData from '../../data/appsData';
-import LaunchOnWatchBadge from './LaunchOnWatchBadge';
 import './index.css';
 
 const App = () => {
@@ -32,8 +31,7 @@ const App = () => {
         })}
 
       <main className="appPage effect-fade-in effect-zoom-in">
-        <div className={'appPage__wrapper' + (url === '/apps/pulse' ? ' appPage__wrapper--pulse' : '')}>
-          {url === '/apps/pulse' && <LaunchOnWatchBadge className="main__contact" />}
+        <div className="appPage__wrapper">
           <header className="appPage__header">
             <Link to="/">
               <span className="t-h3">Back to main</span>
@@ -41,7 +39,7 @@ const App = () => {
           </header>
 
           {appData &&
-            appData.map(({ webp, png, darkWebp, darkPng, name, installLink, policyLink, EULA, aboutLink, aiLink, promoLink, page, screenshots }) => (
+            appData.map(({ name, installLink, policyLink, EULA, aboutLink, aiLink, promoLink, page, screenshots }) => (
               <div className="appPage__content">
                 <div className="appPage__head">
                   {/* App icon hidden for now (Vladimir, 14 Dec); image files kept. */}
@@ -57,24 +55,7 @@ const App = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <span className="t-h2 appPage__store">
-                      <picture>
-                        <source
-                          srcSet={darkWebp}
-                          type="image/webp"
-                          media="(prefers-color-scheme: dark)"
-                        />
-                        <source srcSet={darkPng} media="(prefers-color-scheme: dark)" />
-                        <source srcSet={webp} type="image/webp" />
-                        <img
-                          className="appPage__store-icon"
-                          src={png}
-                          alt=""
-                          aria-hidden="true"
-                        />
-                      </picture>
-                      App Store
-                    </span>
+                    <span className="t-h2">App Store</span>
                     <span className="visually-hidden"> {name} (opens in new tab)</span>
                   </a>
                   {promoLink && (
