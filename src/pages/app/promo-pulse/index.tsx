@@ -79,7 +79,7 @@ const PulsePromo = () => {
       <Helmet>
         <meta
           name="description"
-          content="Pulse is now a full standalone app on Apple Watch. Same simple list, all 18 themes, no companion limits."
+          content="Pulse is now a full standalone app on Apple Watch. Same simple list, all 20 themes, no companion limits."
         />
         <title>Pulse</title>
       </Helmet>
