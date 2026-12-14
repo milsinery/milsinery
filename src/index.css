@@ -59,7 +59,7 @@
 
 * {
   box-sizing: border-box;
-  margin: 0;
+  margin: 0 0 2vmax 0;
   padding: 0;
 }
 
@@ -378,7 +378,6 @@ small a:hover {
 
 /* Subpage headings use the home page's section-label style
    (.main__app-title.t-h3, e.g. "iOS applications"), not display type. */
-.appPage h1,
 .app h1,
 .trip h1,
 .error h1 {
@@ -390,4 +389,28 @@ small a:hover {
 .app h2.t-h2,
 .app div.t-h2 {
   font-size: max(18px, 2vmax);
+}
+
+/* App page titles (Pulse, How you feel, Stay Awake): the same style and
+   size as the big headline on the home page (.main__title). The size
+   follows the column width, as on the home page (--title-size there). */
+.appPage__wrapper {
+  container-type: inline-size;
+}
+
+.appPage h1.appPage__title-text {
+  margin: 0 0 2vmax 0;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  overflow-wrap: normal;
+  /* Fallback for browsers without container units. */
+  font-size: clamp(32px, 12vw, 120px);
+  font-size: clamp(32px, 16.4cqi, 120px);
+}
+
+@media screen and (min-width: 600px) {
+  .appPage h1.appPage__title-text {
+    font-size: clamp(32px, 13.4cqi, 120px);
+  }
 }

@@ -23,7 +23,7 @@ const FLAT_CARDS = new Set([4, 6, 7, 10, 12, 14, 18]);
 // `poster` pins a promo poster to that card's corner.
 const PHRASES: Array<{ text: string; poster?: keyof typeof POSTERS }> = [
   // The opening "Pulse" is the page title above; the rest is the first card.
-  { text: 'is tasks and notes with nothing extra.' },
+  { text: 'Is tasks and notes with nothing extra.' },
   { text: 'So what\'s the point of Pulse, compared to other task managers?' },
   { text: 'It\'s in the design: it is deliberately simple.' },
   { text: 'On the other hand, it is built to work with AI assistants. Just give your assistant a link to Pulse and say: "Figure it out."' },
@@ -100,9 +100,6 @@ const PulsePromo = () => {
           </a>
         </header>
 
-        {/* Big title in the home page headline style, centred and straight. */}
-        <h1 className="promo__title" tabIndex={-1}>Pulse</h1>
-
         <div className="promo__hero">
           {FAN.map(({ shot, rot, y }, i) => {
             const s = pulseScreenshots[shot];
@@ -134,6 +131,9 @@ const PulsePromo = () => {
             );
           })}
         </div>
+
+        {/* Big title in the home page headline style, centred and straight. */}
+        <h1 className="promo__title" tabIndex={-1}>Pulse</h1>
 
         <div className="promo__wrapper">
           {PHRASES.map(({ text, poster }, i) => {
