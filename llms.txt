@@ -1,6 +1,6 @@
 # milsinery.com
 
-> The personal site of Vladimir Bykov, a product designer and indie iOS developer. Home of Pulse, How you feel, Mac apps, and Figma plugins.
+> The personal site of Vladimir Bykov, a product designer and indie iOS developer. Home of Pulse, Weather — how you feel, Mac apps, and Figma plugins.
 
 milsinery.com is a small, independently made site. Vladimir Bykov is a product designer with 15+ years in design, now working in an AI-native way. The site presents his Apple apps, a few Mac utilities, and free Figma plugins, with direct links to the App Store, GitHub, and Figma Community.
 
@@ -16,10 +16,10 @@ The site uses a hash router. Page URLs look like `https://milsinery.com/#/path`.
 - [Pulse terms of use](https://milsinery.com/#/apps/pulse/terms-of-use)
 - [Pulse on the App Store](https://apps.apple.com/us/app/pulse-tasks-notes/id6754890551)
 - [Making of Pulse](https://medium.com/@milsinery/pulse-tasks-notes-06943b80e001)
-- [How you feel](https://milsinery.com/#/apps/weather): Weather right now, today, and tomorrow.
-- [How you feel on the App Store](https://apps.apple.com/us/app/weather-how-you-feel/id6739215959)
-- [How you feel privacy policy](https://milsinery.com/#/apps/weather/privacy-policy)
-- [Making of How you feel](https://medium.com/@milsinery/weather-how-you-feel-5a82a6c48ab4)
+- [Weather — how you feel](https://milsinery.com/#/apps/weather): Weather right now, today, and tomorrow.
+- [Weather — how you feel on the App Store](https://apps.apple.com/us/app/weather-how-you-feel/id6739215959)
+- [Weather — how you feel privacy policy](https://milsinery.com/#/apps/weather/privacy-policy)
+- [Making of Weather — how you feel](https://medium.com/@milsinery/weather-how-you-feel-5a82a6c48ab4)
 - [Stay Awake](https://github.com/milsinery/stay-awake/releases/latest/download/StayAwake.dmg): A Mac app that keeps the machine awake, even with the lid closed.
 
 ## Pulse — Why another to-do app?
