@@ -122,7 +122,7 @@ const appsData = [
     png: weather,
     darkWebp: weatherDark2,
     darkPng: weatherDark,
-    name: 'How you feel',
+    name: 'Weather — how you feel',
     info: 'Weather right now, today, and tomorrow.',
     installLink: 'https://apps.apple.com/us/app/weather-how-you-feel/id6739215959',
     infoLink: '/apps/weather',
@@ -233,7 +233,7 @@ const appsData = [
     meta: {
       content:
         'Weather right now, today, and tomorrow. Without numbers, charts or something else. The app sums up the temperature in a single headline and gives you a quick tip on what to wear.',
-      title: 'How you feel',
+      title: 'Weather — how you feel',
     },
     isNewLabel: false
   },

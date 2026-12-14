@@ -241,3 +241,11 @@ a.appPage__shelf:visited {
 .appPage__links > :not(:first-child) .t-h2 {
   font-size: max(18px, 2vmax);
 }
+
+/* Links in the app page link list are clickable only across their text,
+   not the whole row. */
+.appPage__links > a {
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+}
