@@ -24,6 +24,12 @@
   --speed-slow: 600ms;
 
   /* transitions */
+
+  /* Page column shared by the home page and every subpage: at most
+     80vmax wide, never closer than 4vmax to the screen edges, centred. */
+  --page-max-width: 80vmax;
+  --page-side: 4vmax;
+
   --tr-min: color ease-in-out 150ms;
   --tr-mid: color ease-in-out 300ms;
   --tr-big: color ease-in-out 600ms;
@@ -357,4 +363,31 @@ small a:hover {
    they are not keyboard-reachable, so hide the focus ring on them. */
 [tabindex="-1"]:focus {
   outline: none;
+}
+
+/* Shared page column (same as .main__wrapper on the home page). */
+.main__wrapper,
+.appPage__wrapper,
+.app > .app__wrapper,
+.trip__wrapper {
+  width: calc(100% - 2 * var(--page-side));
+  max-width: var(--page-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Subpage headings use the home page's section-label style
+   (.main__app-title.t-h3, e.g. "iOS applications"), not display type. */
+.appPage h1,
+.app h1,
+.trip h1,
+.error h1 {
+  font-size: max(18px, 2vmax);
+}
+
+/* Section headings and date lines set in .t-h2 on text pages
+   (privacy, EULA, AI) get the same style. Links keep their own size. */
+.app h2.t-h2,
+.app div.t-h2 {
+  font-size: max(18px, 2vmax);
 }

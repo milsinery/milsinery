@@ -229,7 +229,9 @@ const Application = ({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span className="t-h3">Install</span>
+                  <span className="t-h3">
+                    {installLink.includes('apps.apple.com') ? 'App Store' : 'Install'}
+                  </span>
                   <span className="visually-hidden"> {name} (opens in new tab)</span>
                 </a>
               )}

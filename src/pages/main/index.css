@@ -11,8 +11,8 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    max-width: 80vmax;
-    margin: 6vmax 4vmax 12vmax 4vmax;
+    max-width: var(--page-max-width);
+    margin: 6vmax var(--page-side) 12vmax var(--page-side);
   }
   
   /* Landmarks inside the wrapper keep the same column layout. */

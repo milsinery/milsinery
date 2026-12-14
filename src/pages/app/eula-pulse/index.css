@@ -10,8 +10,8 @@
 .app__wrapper {
   display: flex;
   flex-direction: column;
-  max-width: 1280px;
-  margin: 6vmax 4vmax 12vmax 4vmax;
+    max-width: var(--page-max-width);
+  margin: 6vmax var(--page-side) 12vmax var(--page-side);
   gap: 4vmax;
 }
 

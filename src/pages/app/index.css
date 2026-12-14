@@ -1,6 +1,7 @@
-.appPage {
+  .appPage {
     display: flex;
     flex-direction: column;
+    align-items: center;
     height: 100%;
     width: 100%;
     overflow-y: auto;
@@ -11,25 +12,28 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    max-width: 1280px;
-    margin: 6vmax 4vmax 12vmax 4vmax;
+        max-width: var(--page-max-width);
+    margin: 6vmax var(--page-side) 12vmax var(--page-side);
   }
 
-  /* Same corner placement as the homepage .main__contact link. */
+    /* Corner mark in the header row, right-aligned with the column, like
+     the homepage .main__contact link. Its base size is the same as the
+     "Back to main" link (.t-h3). */
   .appPage__wrapper > .main__contact {
     position: absolute;
     top: 0;
     right: 0;
     z-index: 1;
     font-weight: 700;
-    font-size: calc(max(16px, 1.5vmax) * 1.5);
+    font-size: max(18px, 2vmax);
     line-height: 1.1;
   }
 
   .appPage__wrapper--pulse .appPage__header {
-    /* Room for the 1.5× corner badge (~77px at 320px) without wrapping "Back to main". */
+    /* Room for the corner badge without wrapping "Back to main". */
     padding-right: max(96px, 6em);
   }
+
   
   .appPage__header {
     display: flex;
@@ -76,6 +80,12 @@
   .appPage__links {
     gap: 2vmax;
   }
+
+  /* Link list moved below the screenshots: same gap before the
+     description as the old header block had. */
+  .appPage__content > .appPage__links {
+    margin-bottom: 5vmax;
+  }
   
   .appPage__comment:not(:last-child),
   .appPage__comments-title {
@@ -91,10 +101,11 @@
    next shot always peeks past the right edge of the screen. */
 .appPage__shots {
   --shot-gap: 1.25vmax;
-  --shot-end: 4vmax; /* same as the page's side margin */
+    /* Trailing space = distance from the column to the right screen edge. */
+  --shot-end: max(var(--page-side), calc((100vw - var(--page-max-width)) / 2));
   display: flex;
   gap: var(--shot-gap);
-  width: calc(100vw - 4vmax);
+  width: calc(100% + var(--shot-end));
   max-width: none;
   overflow-x: auto;
   overflow-y: hidden;
@@ -210,7 +221,8 @@
 }
 
 .appPage__shelf .appPage__shelf-name {
-  font-size: 0.72em;
+  /* Same size as the "Back to main" link next to it. */
+  font-size: 1em;
   font-weight: 700;
   line-height: 1.1;
 }
@@ -226,4 +238,33 @@ a.appPage__shelf:visited {
   .appPage__wrapper > .appPage__shelf {
     font-size: 20px;
   }
+}
+
+/* "App Store" link on app pages: the app icon inline at the start,
+   sized to the cap height of the link text, with a small gap after it. */
+.appPage__store {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+}
+
+.appPage__store picture {
+  display: inline-flex;
+  align-self: baseline;
+}
+
+.appPage__store-icon {
+  display: block;
+  height: 0.7em;
+  height: 1cap;
+  width: auto;
+  aspect-ratio: 1;
+  border-radius: 22.5%;
+}
+
+/* Links in the app page link list after the first (App Store) use the
+   same style as the "Back to main" link (.t-h3). The first link keeps
+   its larger .t-h2 size. */
+.appPage__links > :not(:first-child) .t-h2 {
+  font-size: max(18px, 2vmax);
 }

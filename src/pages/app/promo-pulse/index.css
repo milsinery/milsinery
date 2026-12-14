@@ -31,10 +31,10 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 2vmax;
-  max-width: 1280px;
-  width: 100%;
+    max-width: var(--page-max-width);
+  width: calc(100% - 2 * var(--page-side));
   margin: 6vmax auto 0;
-  padding: 0 4vmax;
+  padding: 0;
   position: relative;
   z-index: 30;
   box-sizing: border-box;
@@ -162,11 +162,11 @@
   display: flex;
   flex-direction: column;
   gap: 0;
-  margin: 0 4vmax 12vmax 4vmax;
-  max-width: 1280px;
+    margin: 0 var(--page-side) 12vmax var(--page-side);
+  max-width: var(--page-max-width);
   /* Wider than the cards: centre the column on large screens. */
-  margin-left: max(4vmax, calc((100% - 1280px) / 2));
-  margin-right: max(4vmax, calc((100% - 1280px) / 2));
+  margin-left: max(var(--page-side), calc((100% - var(--page-max-width)) / 2));
+  margin-right: max(var(--page-side), calc((100% - var(--page-max-width)) / 2));
 }
 
 .promo__card {
@@ -396,4 +396,22 @@ a.promo__card--store:focus:not(:focus-visible) {
   .promo__poster {
     right: calc(var(--poster-w) * -0.12);
   }
+}
+
+/* Big "Pulse" title: the home page headline style (.main__title),
+   centred horizontally, no card, no rotation. */
+.promo__title {
+  margin: 2vmax auto 0;
+  text-align: center;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-size: clamp(32px, 12vw, 120px);
+  transform: none;
+}
+
+/* Phrase cards: one column rhythm. Same gap between every pair,
+   same offset from the centre, same tilt (mirrored). */
+.promo__card:not(:first-child) {
+  margin-top: var(--stack-base);
 }

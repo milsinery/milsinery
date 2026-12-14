@@ -41,11 +41,23 @@ const App = () => {
           </header>
 
           {appData &&
-            appData.map(({ webp, png, darkWebp, darkPng, info, name, installLink, policyLink, EULA, aboutLink, aiLink, promoLink, page, screenshots }) => (
+            appData.map(({ webp, png, darkWebp, darkPng, name, installLink, policyLink, EULA, aboutLink, aiLink, promoLink, page, screenshots }) => (
               <div className="appPage__content">
                 <div className="appPage__head">
-                  <div className="appPage__title">
-                    <div className="appPage__cover">
+                  {/* App icon hidden for now (Vladimir, 14 Dec); image files kept. */}
+                  <h1 className="appPage__title-text" tabIndex={-1}>{name}</h1>
+                </div>
+                {screenshots && screenshots.length > 0 && (
+                  <ScreenshotStrip name={name} shots={screenshots} />
+                )}
+                <div className="appPage__links">
+                  <a
+                    className="appPage__link"
+                    href={installLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span className="t-h2 appPage__store">
                       <picture>
                         <source
                           srcSet={darkWebp}
@@ -55,61 +67,46 @@ const App = () => {
                         <source srcSet={darkPng} media="(prefers-color-scheme: dark)" />
                         <source srcSet={webp} type="image/webp" />
                         <img
-                          loading="lazy"
+                          className="appPage__store-icon"
                           src={png}
-                          width="100%"
-                          height="100%"
-                          alt={`${name} icon`}
+                          alt=""
+                          aria-hidden="true"
                         />
                       </picture>
-                    </div>
-                    <h1 className="appPage__title-text" tabIndex={-1}>{name}</h1>
-                    <div className="appPage__links">
-                      <a
-                        className="appPage__link"
-                        href={installLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <span className="t-h2">
-                          Install <span aria-hidden="true">🚀</span>
-                        </span>
-                        <span className="visually-hidden"> {name} (opens in new tab)</span>
-                      </a>
-                      {promoLink && (
-                        <Link to={promoLink}>
-                          <span className="appPage__link t-h2">Why another to-do app?</span>
-                        </Link>
-                      )}
-                      {aiLink && (
-                        <Link to={aiLink}>
-                          <span className="appPage__link t-h2">Connect your AI</span>
-                        </Link>
-                      )}
-                         { aboutLink && <a
-            className="application__link"
-            href={aboutLink}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="t-h2">Making of</span>
-            <span className="visually-hidden"> {name} (opens in new tab)</span>
-          </a>
-}
-            <Link to={policyLink}>
-                        <span className="appPage__link t-h2">Privacy policy</span>
-                      </Link>
-
-                      { EULA && <Link to={EULA}>
-                        <span className="appPage__link t-h2">Terms of Use (EULA)</span>
-                      </Link>
-            }
-                    </div>
-                  </div>
+                      App Store
+                    </span>
+                    <span className="visually-hidden"> {name} (opens in new tab)</span>
+                  </a>
+                  {promoLink && (
+                    <Link to={promoLink}>
+                      <span className="appPage__link t-h2">Why another to-do app?</span>
+                    </Link>
+                  )}
+                  {aiLink && (
+                    <Link to={aiLink}>
+                      <span className="appPage__link t-h2">Connect your AI</span>
+                    </Link>
+                  )}
+                  {aboutLink && (
+                    <a
+                      className="application__link"
+                      href={aboutLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="t-h2">Making of</span>
+                      <span className="visually-hidden"> {name} (opens in new tab)</span>
+                    </a>
+                  )}
+                  <Link to={policyLink}>
+                    <span className="appPage__link t-h2">Privacy policy</span>
+                  </Link>
+                  {EULA && (
+                    <Link to={EULA}>
+                      <span className="appPage__link t-h2">Terms of Use (EULA)</span>
+                    </Link>
+                  )}
                 </div>
-                {screenshots && screenshots.length > 0 && (
-                  <ScreenshotStrip name={name} shots={screenshots} />
-                )}
                 <AppStoreDescription blocks={page && page.description} />
               </div>
             ))}

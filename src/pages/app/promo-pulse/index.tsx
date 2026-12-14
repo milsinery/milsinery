@@ -14,12 +14,16 @@ const POSTERS = {
 };
 
 // 1-indexed phrase cards that use the flat, page-background style.
+// Tilt of every phrase card, in degrees (left cards negative, right positive).
+const CARD_TILT = 2;
+
 const FLAT_CARDS = new Set([4, 6, 7, 10, 12, 14, 18]);
 
 // Video script, one phrase per card, in order. Edit text here.
 // `poster` pins a promo poster to that card's corner.
 const PHRASES: Array<{ text: string; poster?: keyof typeof POSTERS }> = [
-  { text: 'Pulse is tasks and notes with nothing extra.' },
+  // The opening "Pulse" is the page title above; the rest is the first card.
+  { text: 'is tasks and notes with nothing extra.' },
   { text: 'So what\'s the point of Pulse, compared to other task managers?' },
   { text: 'It\'s in the design: it is deliberately simple.' },
   { text: 'On the other hand, it is built to work with AI assistants. Just give your assistant a link to Pulse and say: "Figure it out."' },
@@ -38,13 +42,6 @@ const PHRASES: Array<{ text: string; poster?: keyof typeof POSTERS }> = [
   { text: 'And the main thing: every feature in Pulse is free, while other apps hide even the basics behind a Pro subscription.' },
   { text: 'Download Pulse right now on iPhone, iPhone Duo, iPad, Mac, and Apple Watch.' },
 ];
-
-// Stable pseudo-random in [0, 1) for an index and a seed, so the layout is
-// the same on every render and every visit.
-const rand = (i: number, seed: number) => {
-  const x = Math.sin((i + 1) * 12.9898 + seed * 78.233) * 43758.5453;
-  return x - Math.floor(x);
-};
 
 // Hand-placed fan of App Store screenshots (indexes into pulseScreenshots):
 // rotation in degrees, vertical shift in screenshot widths (negative = up,
@@ -88,7 +85,6 @@ const PulsePromo = () => {
       </Helmet>
 
       <main className="promo">
-        <h1 className="visually-hidden" tabIndex={-1}>Pulse</h1>
 
         <header className="promo__header">
           <Link to="/apps/pulse">
@@ -103,6 +99,9 @@ const PulsePromo = () => {
             <span className="visually-hidden"> (opens in a new tab)</span>
           </a>
         </header>
+
+        {/* Big title in the home page headline style, centred and straight. */}
+        <h1 className="promo__title" tabIndex={-1}>Pulse</h1>
 
         <div className="promo__hero">
           {FAN.map(({ shot, rot, y }, i) => {
@@ -138,25 +137,16 @@ const PulsePromo = () => {
 
         <div className="promo__wrapper">
           {PHRASES.map(({ text, poster }, i) => {
-            const left = i % 2 === 0; // 1st, 3rd, ... shift left; 2nd, 4th, ... right
-            const angle =
-              i === 0 ? -1.2 : (1.5 + rand(i, 1) * 2.5) * (left ? -1 : 1);
-            const shift = 0.55 + rand(i, 2) * 0.8;
-            // Deterministic gaps. A few pairs tuck under the previous card's
-            // corner (negative --stack-k). Skip poster cards and the ones
-            // after them, so a poster never covers another card's text.
-            const overlap = i === 3 || i === 6 || i === 10 || i === 16;
-            const stack = overlap
-              ? -(0.22 + rand(i, 3) * 0.14)
-              : 0.7 + rand(i, 3) * 0.7;
+            const left = i % 2 === 0; // 1st, 3rd, ... on the left; 2nd, 4th, ... on the right
+            // Same tilt for every card, mirrored left/right.
+            const angle = left ? -CARD_TILT : CARD_TILT;
             const pin = poster ? POSTERS[poster] : null;
             return (
               <div
                 className={
                   'promo__card ' +
-                  (i === 0 ? 't-h1' : 't-h2') +
+                  't-h2' +
                   (left ? ' promo__card--left' : ' promo__card--right') +
-                  (i === 0 ? ' promo__card--first' : '') +
                   (pin ? ' promo__card--poster' : '') +
                   (poster === 'watch' ? ' promo__card--watch' : '') +
                   (FLAT_CARDS.has(i + 1) ? ' promo__card--flat' : '')
@@ -165,8 +155,7 @@ const PulsePromo = () => {
                 style={
                   {
                     '--rot': `${angle.toFixed(2)}deg`,
-                    '--shift-k': shift.toFixed(2),
-                    '--stack-k': stack.toFixed(2),
+                    '--shift-k': '1',
                     '--enter-delay': `${220 + i * 52}ms`,
                     zIndex: i + 1,
                   } as CSSProperties
