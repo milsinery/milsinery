@@ -9,6 +9,8 @@ type AppItem = {
   darkPng?: string;
   name: string;
   info: string;
+  cardName?: string;
+  cardInfo?: string;
   installLink?: string;
   infoLink?: string;
   comments?: Array<{ text: string; author: string }>;
@@ -30,8 +32,8 @@ const AppList = ({ data = AppsData as AppItem[] }) => {
               png={item.png}
               darkWebp={item.darkWebp}
               darkPng={item.darkPng}
-              name={item.name}
-              info={item.info}
+              name={item.cardName ?? item.name}
+              info={item.cardInfo ?? item.info}
               installLink={item.installLink}
               infoLink={item.infoLink}
               comment={item.comments}

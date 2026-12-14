@@ -123,6 +123,8 @@ const appsData = [
     darkWebp: weatherDark2,
     darkPng: weatherDark,
     name: 'Weather — how you feel',
+    cardName: 'Weather',
+    cardInfo: 'How you feel right now, today and tomorrow.',
     info: 'Weather right now, today, and tomorrow.',
     installLink: 'https://apps.apple.com/us/app/weather-how-you-feel/id6739215959',
     infoLink: '/apps/weather',
@@ -212,7 +214,7 @@ const appsData = [
       description: [
         {
           paragraphs: [
-            'Weather without numbers, charts or AI—just the essentials.',
+            'Weather — how you feel now, today and tomorrow. Without numbers, charts or AI—just the essentials.',
             'The app sums up the temperature in a single headline and gives you a quick tip on what to wear. Need more details? There’s a short note on the weather and wind.',
             'Next, a forecast for the rest of the day—will it get warmer or colder? Do you need an umbrella?',
             'And finally, a brief look at tomorrow.',

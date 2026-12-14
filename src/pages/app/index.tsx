@@ -43,7 +43,7 @@ const App = () => {
               <div className="appPage__content">
                 <div className="appPage__head">
                   {/* App icon hidden for now (Vladimir, 14 Dec); image files kept. */}
-                  <h1 className="appPage__title-text" tabIndex={-1}>{name === 'Weather — how you feel' ? 'Weather\u00a0— how you feel' : name}</h1>
+                  <h1 className="appPage__title-text" tabIndex={-1}>{name === 'Weather — how you feel' ? 'Weather' : name}</h1>
                 </div>
                 {screenshots && screenshots.length > 0 && (
                   <ScreenshotStrip name={name} shots={screenshots} />
