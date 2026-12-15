@@ -2,6 +2,8 @@ import Helmet from 'react-helmet';
 import NextAppLink from '../../../components/nextApp';
 import '../index.css';
 import { SubpageHeader } from '../../../components/subpage';
+import { ScreenshotStrip } from '../index';
+import stayAwakeScreenshots from '../../../data/stayAwakeScreenshots';
 
 const download =
   'https://github.com/milsinery/stay-awake/releases/latest/download/StayAwake.dmg';
@@ -26,23 +28,22 @@ const StayAwake = () => {
 
           <div className="appPage__content">
             <div className="appPage__head">
-              <div className="appPage__title">
-                {/* App icon hidden for now (Vladimir, 14 Dec); image files kept. */}
-                <h1 className="appPage__title-text" tabIndex={-1}>Stay Awake</h1>
-                <div className="appPage__links">
-                  <a
-                    className="appPage__link"
-                    href={download}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="t-h2">
-                      Download
-                    </span>
-                    <span className="visually-hidden"> Stay Awake (opens in new tab)</span>
-                  </a>
-                </div>
-              </div>
+              {/* App icon hidden for now (Vladimir, 14 Dec); image files kept. */}
+              <h1 className="appPage__title-text" tabIndex={-1}>Stay Awake</h1>
+            </div>
+
+            <ScreenshotStrip name="Stay Awake" shots={stayAwakeScreenshots} square />
+
+            <div className="appPage__links">
+              <a
+                className="appPage__link"
+                href={download}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="t-h2">Download</span>
+                <span className="visually-hidden"> Stay Awake (opens in new tab)</span>
+              </a>
             </div>
 
             <div className="app__wrapper">

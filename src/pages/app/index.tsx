@@ -99,23 +99,23 @@ const App = () => {
 
 type Shot = { webp: string; src: string; alt: string };
 
-function ScreenshotStrip({ name, shots }: { name: string; shots: Shot[] }) {
+export function ScreenshotStrip({ name, shots, square = false }: { name: string; shots: Shot[]; square?: boolean }) {
   return (
     <div
-      className="appPage__shots"
+      className={square ? 'appPage__shots appPage__shots--square' : 'appPage__shots'}
       role="region"
       aria-label={`${name} screenshots`}
       tabIndex={0}
     >
       {shots.map((shot) => (
-        <div className="appPage__shot" key={shot.src}>
+        <div className={square ? 'appPage__shot appPage__shot--square' : 'appPage__shot'} key={shot.src}>
           <picture>
             <source srcSet={shot.webp} type="image/webp" />
             <img
               src={shot.src}
               alt={shot.alt}
-              width={1242}
-              height={2688}
+              width={square ? 296 : 1242}
+              height={square ? 294 : 2688}
               loading="lazy"
             />
           </picture>
