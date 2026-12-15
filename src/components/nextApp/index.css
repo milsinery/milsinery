@@ -1,12 +1,12 @@
 /* End-of-page link to the next app: same style as "Back to main" (.t-h3),
    clickable only across its text, aligned to the right edge of the content
-   column. Top gap matches the gap between the description sections (4vmax);
+   column. Top gap is the large gap between page blocks (--app-block-gap);
    the page's bottom margin stays as is. */
 .appPage__next {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  margin-top: 4vmax;
+  margin-top: var(--app-block-gap);
 }
 
 .appPage__next > a {

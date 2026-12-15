@@ -30,6 +30,12 @@
   --page-max-width: 80vmax;
   --page-side: 4vmax;
 
+  /* App subpages read as blocks: Back to main / title + screenshots /
+     links / description / Next. One large gap between blocks, one small
+     gap inside the title + screenshots block. */
+  --app-block-gap: 7vmax;
+  --app-inner-gap: 5vmax;
+
   --tr-min: color ease-in-out 150ms;
   --tr-mid: color ease-in-out 300ms;
   --tr-big: color ease-in-out 600ms;
@@ -399,7 +405,7 @@ small a:hover {
 }
 
 .appPage h1.appPage__title-text {
-  margin: 0 0 2vmax 0;
+  margin: 0;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;

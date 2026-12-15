@@ -32,17 +32,17 @@
   
   .appPage__header {
     display: flex;
-    margin-bottom: 5vmax;
+    margin-bottom: var(--app-block-gap);
   }
   
   .appPage__head {
     display: flex;
-    margin-bottom: 5vmax;
+    margin-bottom: var(--app-inner-gap);
   }
   
   .appPage__cover,
   .appPage__title-text {
-    margin-bottom: 2vmax;
+    margin-bottom: 0;
   }
   
   .appPage__cover {
@@ -79,7 +79,7 @@
   /* Link list moved below the screenshots: same gap before the
      description as the old header block had. */
   .appPage__content > .appPage__links {
-    margin-bottom: 5vmax;
+    margin-bottom: var(--app-block-gap);
   }
   
   .appPage__comment:not(:last-child),
@@ -111,7 +111,7 @@
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   align-items: flex-start;
-  margin: 0 0 5vmax 0;
+  margin: 0 0 var(--app-block-gap) 0;
 }
 
 /* Trailing space after the last shot. A flex spacer, not padding-right:
@@ -248,4 +248,16 @@ a.appPage__shelf:visited {
   align-self: flex-start;
   width: fit-content;
   max-width: 100%;
+}
+
+/* Stay Awake has no screenshot strip: its title and its Download link are
+   separate blocks, so the large block gap goes between them. */
+.appPage__title > .appPage__links {
+  margin-top: var(--app-block-gap);
+}
+
+/* ...and the gap after that Download link (its head wraps title + links)
+   is the large block gap too. */
+.appPage__head:has(> .appPage__title) {
+  margin-bottom: var(--app-block-gap);
 }
