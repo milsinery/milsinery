@@ -4,8 +4,6 @@ import full01 from '../pictures/travel/izmir/izmir-01.webp';
 import thumb01 from '../pictures/travel/izmir/izmir-01-thumb.webp';
 import full02 from '../pictures/travel/izmir/izmir-02.webp';
 import thumb02 from '../pictures/travel/izmir/izmir-02-thumb.webp';
-import full03 from '../pictures/travel/izmir/izmir-03.webp';
-import thumb03 from '../pictures/travel/izmir/izmir-03-thumb.webp';
 import full04 from '../pictures/travel/izmir/izmir-04.webp';
 import thumb04 from '../pictures/travel/izmir/izmir-04-thumb.webp';
 import full05 from '../pictures/travel/izmir/izmir-05.webp';
@@ -36,7 +34,6 @@ export interface TripPhoto { full: string; thumb: string; width: number; height:
 const izmirPhotos: TripPhoto[] = [
   { full: full01, thumb: thumb01, width: 1500, height: 2000, thumbWidth: 600, thumbHeight: 800 },
   { full: full02, thumb: thumb02, width: 2000, height: 1333, thumbWidth: 800, thumbHeight: 533 },
-  { full: full03, thumb: thumb03, width: 2000, height: 1333, thumbWidth: 800, thumbHeight: 533 },
   { full: full04, thumb: thumb04, width: 2000, height: 1333, thumbWidth: 800, thumbHeight: 533 },
   { full: full05, thumb: thumb05, width: 2000, height: 1333, thumbWidth: 800, thumbHeight: 533 },
   { full: full06, thumb: thumb06, width: 2000, height: 1333, thumbWidth: 800, thumbHeight: 533 },
