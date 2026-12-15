@@ -16,7 +16,7 @@ const Pulse = () => {
       </Helmet>
 
       <main className="app appPage effect-fade-in effect-zoom-in">
-        <div className="app__wrapper appPage__wrapper">
+        <div className="appPage__wrapper">
           <SubpageHeader to="/apps/pulse">Back to app</SubpageHeader>
 
           <SubpageTitle>Privacy policy</SubpageTitle>

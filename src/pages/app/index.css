@@ -266,7 +266,7 @@ a.appPage__shelf:visited {
    header and title components as the app pages. Their wrappers used a
    4vmax flex gap between every child; the block gaps below replace it. */
 .trip__wrapper.appPage__wrapper,
-.app__wrapper.appPage__wrapper {
+.appPage__wrapper {
   gap: 0;
 }
 
@@ -292,11 +292,11 @@ a.appPage__shelf:visited {
 
 /* Privacy, EULA, Connect your AI: title (+ "Updated" line) is one block;
    the large block gap goes before the text. */
-.app__wrapper > .appPage__head {
+.appPage__wrapper > .appPage__head {
   margin-bottom: var(--app-block-gap);
 }
 
-.app__wrapper > .appPage__head + .t-h2 {
+.appPage__wrapper > .appPage__head + .t-h2 {
   margin-top: calc(var(--app-inner-gap) - var(--app-block-gap));
   margin-bottom: var(--app-block-gap);
 }
@@ -315,7 +315,7 @@ a.appPage__shelf:visited {
 
 /* A section heading belongs to the content below it: the larger gap
    goes above it, the small heading-to-text gap below it. */
-.app__wrapper > .appPage__section-heading {
+.appPage__wrapper > .appPage__section-heading {
   margin: var(--app-block-gap) 0 0;
 }
 
@@ -326,12 +326,12 @@ a.appPage__shelf:visited {
 }
 
 /* Same gap below as a section heading has above its own text (1vmax). */
-.app__wrapper.appPage__wrapper > .appPage__section-heading + .app__section {
+.appPage__wrapper > .appPage__section-heading + .app__section {
   margin-top: 1vmax;
 }
 
 /* The old 4vmax wrapper gap also separated the description sections;
    keep that spacing between sections (it is internal to the text block). */
-.app__wrapper.appPage__wrapper > * + .app__section {
+.appPage__wrapper > * + .app__section {
   margin-top: 4vmax;
 }
