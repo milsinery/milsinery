@@ -101,6 +101,9 @@ const pluginsData = [
     webp: abracadabra,
     png: abracadabra2,
     name: 'Abracadabra!',
+    // Soft hyphen for the big page title only (browsers' hyphenation
+    // dictionaries don't split "Abracadabra"): breaks as "Abraca- / dabra!".
+    titleHyphenation: 'Abraca\u00addabra!',
     info: 'You no longer have to write lorem-ipsum-text manually and insert images into layouts — Abracadabra will do it for you.',
     installLink:
       'https://www.figma.com/community/plugin/919546417582505589/Abracadabra!',

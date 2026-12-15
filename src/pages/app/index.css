@@ -319,8 +319,15 @@ a.appPage__shelf:visited {
   margin: var(--app-block-gap) 0 0;
 }
 
+/* Higher-level section heading: the link-list size (.t-h2, e.g. "Figma
+   Community"), not the smaller size text-page h2s are reduced to. */
+.app h2.t-h2.appPage__section-heading {
+  font-size: max(20px, 3vmax);
+}
+
+/* Same gap below as a section heading has above its own text (1vmax). */
 .app__wrapper.appPage__wrapper > .appPage__section-heading + .app__section {
-  margin-top: 0.5vmax;
+  margin-top: 1vmax;
 }
 
 /* The old 4vmax wrapper gap also separated the description sections;

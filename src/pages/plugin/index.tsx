@@ -40,7 +40,7 @@ const PluginPage = () => {
           <SubpageHeader to="/">Back to main</SubpageHeader>
 
           <div className="appPage__content">
-            <SubpageTitle>{plugin.name}</SubpageTitle>
+            <SubpageTitle>{plugin.titleHyphenation || plugin.name}</SubpageTitle>
 
             {page.cover && (
               <div

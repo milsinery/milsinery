@@ -60,7 +60,9 @@ test.each([
       <App />
     </MemoryRouter>
   );
-  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(name);
+  // Soft hyphens (optional line breaks in the big title) are ignored.
+  const h1 = screen.getByRole('heading', { level: 1 });
+  expect((h1.textContent || '').replace(/\u00ad/g, '')).toBe(name);
   expect(screen.getByRole('link', { name: 'Back to main' })).toHaveAttribute('href', '/');
   expect(screen.getByRole('link', { name: new RegExp(`^Figma Community ${name.replace('!', '\\!')}`) })).toHaveAttribute(
     'href',
@@ -111,4 +113,24 @@ test('the Why/promo page has no next-app link', () => {
     </MemoryRouter>
   );
   expect(screen.queryByText(/^Next — /)).not.toBeInTheDocument();
+});
+
+test('the soft hyphen is only in the Abracadabra big title, not in Next links', () => {
+  render(
+    <MemoryRouter initialEntries={['/plugins/abracadabra']}>
+      <App />
+    </MemoryRouter>
+  );
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Abraca\u00addabra!');
+  const next = screen.getByRole('link', { name: /^Next — / });
+  expect(next.textContent).not.toMatch(/\u00ad/);
+});
+
+test('the Next link pointing to Abracadabra reads "Next — Abracadabra!"', () => {
+  render(
+    <MemoryRouter initialEntries={['/plugins/meow']}>
+      <App />
+    </MemoryRouter>
+  );
+  expect(screen.getByRole('link', { name: /^Next — / }).textContent).toBe('Next — Abracadabra!');
 });
