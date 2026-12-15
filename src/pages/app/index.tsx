@@ -1,6 +1,7 @@
 import { Link, useRouteMatch } from 'react-router-dom';
 import Helmet from 'react-helmet';
 import AppsData from '../../data/appsData';
+import NextAppLink from '../../components/nextApp';
 import './index.css';
 
 const App = () => {
@@ -89,6 +90,7 @@ const App = () => {
                   )}
                 </div>
                 <AppStoreDescription blocks={page && page.description} />
+                <NextAppLink path={url} />
               </div>
             ))}
         </div>

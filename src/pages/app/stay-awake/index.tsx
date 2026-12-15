@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Helmet from 'react-helmet';
+import NextAppLink from '../../../components/nextApp';
 import '../index.css';
 
 const download =
@@ -68,6 +69,7 @@ const StayAwake = () => {
                 <p>Requires macOS 13 or later.</p>
               </div>
             </div>
+            <NextAppLink path="/apps/stay-awake" />
           </div>
         </div>
       </main>
