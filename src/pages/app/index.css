@@ -261,3 +261,62 @@ a.appPage__shelf:visited {
 .appPage__head:has(> .appPage__title) {
   margin-bottom: var(--app-block-gap);
 }
+
+/* Text subpages (trip, Connect your AI, privacy, EULA) use the same shared
+   header and title components as the app pages. Their wrappers used a
+   4vmax flex gap between every child; the block gaps below replace it. */
+.trip__wrapper.appPage__wrapper,
+.app__wrapper.appPage__wrapper {
+  gap: 0;
+}
+
+/* Trip: title + date line + photos are one block, with the small inner
+   gap between title and date line and between date line and photos. */
+.trip__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-inner-gap);
+  margin-bottom: var(--app-inner-gap);
+}
+
+.trip__intro > .appPage__head {
+  margin-bottom: 0;
+}
+
+/* Date / location line: normal body text (same as <p>), not the grey
+   optional colour. */
+.trip__dates {
+  margin: 0;
+  color: inherit;
+}
+
+/* Privacy, EULA, Connect your AI: title (+ "Updated" line) is one block;
+   the large block gap goes before the text. */
+.app__wrapper > .appPage__head {
+  margin-bottom: var(--app-block-gap);
+}
+
+.app__wrapper > .appPage__head + .t-h2 {
+  margin-top: calc(var(--app-inner-gap) - var(--app-block-gap));
+  margin-bottom: var(--app-block-gap);
+}
+
+.app--pulse-ai .app__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-inner-gap);
+}
+
+.app--pulse-ai .app__intro > .appPage__head {
+  margin-bottom: 0;
+}
+
+.app--pulse-ai .app__wrapper > .app__intro {
+  margin-bottom: var(--app-block-gap);
+}
+
+/* The old 4vmax wrapper gap also separated the description sections;
+   keep that spacing between sections (it is internal to the text block). */
+.app__wrapper.appPage__wrapper > * + .app__section {
+  margin-top: 4vmax;
+}

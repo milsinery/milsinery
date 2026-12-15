@@ -3,6 +3,7 @@ import Helmet from 'react-helmet';
 import AppsData from '../../data/appsData';
 import NextAppLink from '../../components/nextApp';
 import './index.css';
+import { SubpageHeader } from '../../components/subpage';
 
 const App = () => {
   const url = useRouteMatch().url;
@@ -33,11 +34,7 @@ const App = () => {
 
       <main className="appPage effect-fade-in effect-zoom-in">
         <div className="appPage__wrapper">
-          <header className="appPage__header">
-            <Link to="/">
-              <span className="t-h3">Back to main</span>
-            </Link>
-          </header>
+          <SubpageHeader to="/">Back to main</SubpageHeader>
 
           {appData &&
             appData.map(({ name, installLink, policyLink, EULA, aboutLink, aiLink, promoLink, page, screenshots }) => (

@@ -12,23 +12,8 @@
   flex-direction: column;
     width: calc(100% - 2 * var(--page-side));
   max-width: var(--page-max-width);
-  margin: 6vmax var(--page-side) 12vmax var(--page-side);
-  gap: 4vmax;
-}
-
-.trip__header {
-  display: flex;
-  margin-bottom: 1vmax;
-}
-
-.trip__intro {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5vmax;
-}
-
-.trip__dates {
-  color: var(--color-text-optional);
+  margin-top: 6vmax;
+  margin-bottom: 12vmax;
 }
 
 /* Photos keep their own proportions: columns, not rows, so portrait and

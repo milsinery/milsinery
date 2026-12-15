@@ -1,6 +1,7 @@
-import { Link, useRouteMatch } from 'react-router-dom';
 import Helmet from 'react-helmet';
 import './index.css';
+import '../index.css';
+import { SubpageHeader, SubpageTitle } from '../../../components/subpage';
 
 const Weather = () => {
   return (
@@ -14,15 +15,11 @@ const Weather = () => {
         <title>Privacy policy · Weather — how you feel</title>
       </Helmet>
 
-      <main className="app effect-fade-in effect-zoom-in">
-        <div className="app__wrapper">
-          <header className="app__header">
-            <Link to="/apps/weather">
-              <span className="t-h3">Back to app</span>
-            </Link>
-          </header>
+      <main className="app appPage effect-fade-in effect-zoom-in">
+        <div className="app__wrapper appPage__wrapper">
+          <SubpageHeader to="/apps/weather">Back to app</SubpageHeader>
 
-          <h1 className="app__title" tabIndex={-1}>Privacy policy</h1>
+          <SubpageTitle>Privacy policy</SubpageTitle>
           <div className="t-h2">Updated January 28th, 2025</div>
 
           <p className="app__section">

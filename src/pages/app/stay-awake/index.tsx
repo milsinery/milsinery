@@ -1,7 +1,7 @@
-import { Link } from 'react-router-dom';
 import Helmet from 'react-helmet';
 import NextAppLink from '../../../components/nextApp';
 import '../index.css';
+import { SubpageHeader } from '../../../components/subpage';
 
 const download =
   'https://github.com/milsinery/stay-awake/releases/latest/download/StayAwake.dmg';
@@ -22,11 +22,7 @@ const StayAwake = () => {
 
       <main className="appPage effect-fade-in effect-zoom-in">
         <div className="appPage__wrapper">
-          <header className="appPage__header">
-            <Link to="/">
-              <span className="t-h3">Back to main</span>
-            </Link>
-          </header>
+          <SubpageHeader to="/">Back to main</SubpageHeader>
 
           <div className="appPage__content">
             <div className="appPage__head">

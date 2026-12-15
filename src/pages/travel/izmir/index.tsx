@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import Helmet from 'react-helmet';
 import photos from '../../../data/izmirPhotos';
 import './index.css';
+import '../../app/index.css';
+import { SubpageHeader, SubpageTitle } from '../../../components/subpage';
 
 const Izmir = () => {
   // Index of the photo shown in the viewer, or null when it is closed.
@@ -51,16 +52,12 @@ const Izmir = () => {
         <title>İzmir · 15–20 August 2026</title>
       </Helmet>
 
-      <main className="trip effect-fade-in effect-zoom-in">
-        <div className="trip__wrapper">
-          <header className="trip__header">
-            <Link to="/">
-              <span className="t-h3">Vladimir Bykov</span>
-            </Link>
-          </header>
+      <main className="trip appPage effect-fade-in effect-zoom-in">
+        <div className="trip__wrapper appPage__wrapper">
+          <SubpageHeader to="/">Back to main</SubpageHeader>
 
           <div className="trip__intro">
-            <h1 className="trip__title" tabIndex={-1}>İzmir</h1>
+            <SubpageTitle>İzmir</SubpageTitle>
             <p className="trip__dates">
               <time dateTime="2026-08-15">15</time>
               {'–'}

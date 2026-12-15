@@ -1,6 +1,7 @@
-import { Link } from 'react-router-dom';
 import Helmet from 'react-helmet';
 import '../eula-pulse/index.css';
+import '../index.css';
+import { SubpageHeader, SubpageTitle } from '../../../components/subpage';
 import './index.css';
 
 const PulseForAI = () => {
@@ -14,16 +15,12 @@ const PulseForAI = () => {
         <title>Connect your AI · Pulse</title>
       </Helmet>
 
-      <main className="app app--pulse-ai effect-fade-in effect-zoom-in">
-        <div className="app__wrapper">
-          <header className="app__header">
-            <Link to="/apps/pulse">
-              <span className="t-h3">Back to app</span>
-            </Link>
-          </header>
+      <main className="app appPage app--pulse-ai effect-fade-in effect-zoom-in">
+        <div className="app__wrapper appPage__wrapper">
+          <SubpageHeader to="/apps/pulse">Back to app</SubpageHeader>
 
           <div className="app__intro">
-            <h1 className="app__title" tabIndex={-1}>Connect your AI</h1>
+            <SubpageTitle>Connect your AI</SubpageTitle>
             <p>
               Give your AI assistant the link to this page. It will walk you through the rest and help set everything up.
             </p>

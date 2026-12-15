@@ -1,6 +1,8 @@
-import { Link, useRouteMatch } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import Helmet from 'react-helmet';
 import './index.css';
+import '../index.css';
+import { SubpageHeader, SubpageTitle } from '../../../components/subpage';
 
 const Pulse = () => {
   return (
@@ -14,15 +16,11 @@ const Pulse = () => {
         <title>Terms of Use (EULA) · Pulse</title>
       </Helmet>
 
-      <main className="app effect-fade-in effect-zoom-in">
-        <div className="app__wrapper">
-          <header className="app__header">
-            <Link to="/apps/pulse">
-              <span className="t-h3">Back to app</span>
-            </Link>
-          </header>
+      <main className="app appPage effect-fade-in effect-zoom-in">
+        <div className="app__wrapper appPage__wrapper">
+          <SubpageHeader to="/apps/pulse">Back to app</SubpageHeader>
 
-          <h1 className="app__title" tabIndex={-1}>Terms of Use (EULA)</h1>
+          <SubpageTitle>Terms of Use (EULA)</SubpageTitle>
           <div className="t-h2">Updated November 23, 2026</div>
 
           <div className="app__section">
