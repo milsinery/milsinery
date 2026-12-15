@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.355c1129.css",
-    "main.js": "/static/js/main.ed85408e.js",
+    "main.css": "/static/css/main.f04d04d1.css",
+    "main.js": "/static/js/main.7b429316.js",
     "static/js/787.ec6ca389.chunk.js": "/static/js/787.ec6ca389.chunk.js",
     "static/media/poster-watch.png": "/static/media/poster-watch.c814f939b7a4e39f34f0.png",
     "static/media/izmir-07.webp": "/static/media/izmir-07.658c6b032e27b16a7d06.webp",
@@ -101,12 +101,12 @@
     "static/media/stay_awake.webp": "/static/media/stay_awake.52c920e022c640e06d14.webp",
     "static/media/colorFixer.webp": "/static/media/colorFixer.d7314d390e828f3775e4.webp",
     "index.html": "/index.html",
-    "main.355c1129.css.map": "/static/css/main.355c1129.css.map",
-    "main.ed85408e.js.map": "/static/js/main.ed85408e.js.map",
+    "main.f04d04d1.css.map": "/static/css/main.f04d04d1.css.map",
+    "main.7b429316.js.map": "/static/js/main.7b429316.js.map",
     "787.ec6ca389.chunk.js.map": "/static/js/787.ec6ca389.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.355c1129.css",
-    "static/js/main.ed85408e.js"
+    "static/css/main.f04d04d1.css",
+    "static/js/main.7b429316.js"
   ]
 }
