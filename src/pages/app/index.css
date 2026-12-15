@@ -250,9 +250,9 @@ a.appPage__shelf:visited {
   max-width: 100%;
 }
 
-/* Stay Awake menu screenshots are square; same strip, square cards. */
+/* Stay Awake menu screenshots (296x513); same strip, cards in their own ratio. */
 .appPage__shot--square {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 296 / 513;
 }
 
 /* Text subpages (trip, Connect your AI, privacy, EULA) use the same shared
