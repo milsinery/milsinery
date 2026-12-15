@@ -35,10 +35,13 @@
 
 .plugin__links {
   display: flex;
+  align-items: center;
+  gap: 1.5vmax;
+  flex-wrap: wrap;
 }
 
 .plugin__link {
-  margin: 0 1.5vmax 0 0;
+  margin: 0;
 }
 
 .plugin__link:last-child {

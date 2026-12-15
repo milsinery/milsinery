@@ -12,6 +12,7 @@ import StayAwake from './pages/app/stay-awake/index';
 import Error from './pages/error/index';
 import GridHeroPage from './lab/grid-hero/view/GridHeroPage';
 import Izmir from './pages/travel/izmir/index';
+import PluginPage from './pages/plugin/index';
 
 const usePageViews = () => {
   const location = useLocation();
@@ -51,9 +52,9 @@ const App = () => {
   return (
       <Switch>
         <Route exact path="/" component={Main} />
-        {/* The plugins list and plugin pages were removed: send old links
-            (/plugins and /plugins/:name) to the main page. */}
-        <Redirect from="/plugins" to="/" />
+        {/* Figma plugin subpages (the old /plugins list itself goes to main). */}
+        <Redirect exact from="/plugins" to="/" />
+        <Route exact path="/plugins/:name" component={PluginPage} />
         {/* The PropellerAds Advertiser extension was removed: send old links
             (/extensions and /extensions/:name) to the main page. */}
         <Redirect from="/extensions" to="/" />

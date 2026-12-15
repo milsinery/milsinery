@@ -1,0 +1,22 @@
+/* Figma plugin cover: a 2:1 Community banner shown whole (not cropped
+   like the portrait iPhone shots), as wide as the content column. */
+.appPage__shots--cover {
+  width: 100%;
+  overflow: visible;
+}
+
+.appPage__shot--cover {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+}
+
+/* Description copied from Figma Community: consecutive lines stay lines,
+   an empty line in the source is a paragraph gap. */
+.pluginPage__description .app__section > p {
+  margin: 0;
+}
+
+.pluginPage__break {
+  height: 1em;
+  font-size: max(16px, 2vmax);
+}
