@@ -409,7 +409,16 @@ small a:hover {
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
-  overflow-wrap: normal;
+  /* Long titles (e.g. "Abracadabra!") wrap inside the column instead of
+     running past the right padding: hyphenate when the language allows,
+     otherwise break the word. Font size is not reduced. */
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+  /* The title sits in a flex row (.appPage__head); without this a flex
+     item never shrinks below its longest word, so the word could not wrap. */
+  min-width: 0;
+  max-width: 100%;
   /* Fallback for browsers without container units. */
   font-size: clamp(32px, 12vw, 120px);
   font-size: clamp(32px, 16.4cqi, 120px);

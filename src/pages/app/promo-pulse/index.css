@@ -425,3 +425,10 @@ a.promo__card--store:focus:not(:focus-visible) {
 .promo__card:not(:first-child) {
   margin-top: var(--stack-base);
 }
+
+/* Same wrapping as the other big titles. */
+.promo__title {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}

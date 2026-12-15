@@ -301,18 +301,26 @@ a.appPage__shelf:visited {
   margin-bottom: var(--app-block-gap);
 }
 
+/* The big title and the note under it are separate blocks, so the
+   standard large block gap goes between them. */
 .app--pulse-ai .app__intro {
   display: flex;
   flex-direction: column;
-  gap: var(--app-inner-gap);
+  gap: var(--app-block-gap);
 }
 
 .app--pulse-ai .app__intro > .appPage__head {
   margin-bottom: 0;
 }
 
-.app--pulse-ai .app__wrapper > .app__intro {
-  margin-bottom: var(--app-block-gap);
+/* A section heading belongs to the content below it: the larger gap
+   goes above it, the small heading-to-text gap below it. */
+.app__wrapper > .appPage__section-heading {
+  margin: var(--app-block-gap) 0 0;
+}
+
+.app__wrapper.appPage__wrapper > .appPage__section-heading + .app__section {
+  margin-top: 0.5vmax;
 }
 
 /* The old 4vmax wrapper gap also separated the description sections;

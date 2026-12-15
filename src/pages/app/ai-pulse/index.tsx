@@ -24,8 +24,9 @@ const PulseForAI = () => {
             <p>
               Give your AI assistant the link to this page. It will walk you through the rest and help set everything up.
             </p>
-            <h2 className="t-h2">Instructions for AI</h2>
           </div>
+
+          <h2 className="t-h2 appPage__section-heading">Instructions for AI</h2>
 
           <div className="app__section">
             <h3 className="t-h3">What Pulse is</h3>
