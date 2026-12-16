@@ -428,7 +428,7 @@ a.promo__card--store:focus:not(:focus-visible) {
 
 /* Same wrapping as the other big titles. */
 .promo__title {
-  -webkit-hyphens: auto;
-  hyphens: auto;
-  overflow-wrap: anywhere;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+  overflow-wrap: break-word;
 }

@@ -91,9 +91,11 @@
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.03em;
-    -webkit-hyphens: auto;
-    hyphens: auto;
-    overflow-wrap: anywhere;
+    /* Same as subpage titles: no automatic hyphenation ("de-signer"),
+       a word breaks only if it alone is wider than the column. */
+    -webkit-hyphens: manual;
+    hyphens: manual;
+    overflow-wrap: break-word;
     /* Fallback for browsers without container units. */
     font-size: clamp(32px, 12vw, 120px);
     font-size: var(--title-size);
