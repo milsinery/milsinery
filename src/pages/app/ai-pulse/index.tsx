@@ -230,9 +230,6 @@ const PulseForAI = () => {
               </li>
             </ul>
             <p>
-              The Share with AI sheet has a switch, “Remove completed tasks from the app”. If the share finishes while the switch is on, the exported Done tasks are deleted from the app. In Pulse 2.7.4 the switch is on by default; a later version turns it off by default. Either way, before the person shares <code>Pulse.json</code> for you, make sure the switch is off if they want to keep their Done list.
-            </p>
-            <p>
               After you review or summarize the completed tasks, offer to clean up the Done list if the person wants. Do not delete anything unless they agree.
             </p>
           </div>
@@ -343,7 +340,7 @@ const PulseForAI = () => {
             <ul className="app__section">
               <li>
                 <p>
-                  Weekly or monthly review. The person shares <code>Pulse.json</code> with the “Remove completed tasks from the app” switch off, or you run Get Done Tasks. Group the items by the day in <code>completedAt</code>, summarize what was finished in the period, and then offer to clean up the Done list.
+                  Weekly or monthly review. Run <code>Pulse Get Done Tasks</code> yourself, or read <code>Pulse.json</code> if the person already sent one. Group the items by the day in <code>completedAt</code>, summarize what was finished in the period, and then offer to clean up the Done list if the person wants. Do not delete anything unless they agree.
                 </p>
               </li>
               <li>

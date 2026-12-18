@@ -107,16 +107,28 @@ test('Pulse AI page opens with a note for the person, then assistant instruction
   ).not.toBeInTheDocument();
 });
 
-test('Pulse AI docs tell the assistant to keep the Done list on Share with AI and offer cleanup', () => {
+test('Pulse AI docs tell the assistant to offer cleaning up Done and not delete without agreement', () => {
   renderPath('/apps/pulse/ai');
 
   expect(
-    screen.getByText(paragraphMatching(/make sure the switch is off if they want to keep their Done list/i))
+    screen.getByText(
+      paragraphMatching(
+        /After you review or summarize the completed tasks, offer to clean up the Done list if the person wants\. Do not delete anything unless they agree\./
+      )
+    )
   ).toBeInTheDocument();
   expect(
-    screen.getByText(paragraphMatching(/offer to clean up the Done list if the person wants/i))
+    screen.getByText(
+      paragraphMatching(
+        /Weekly or monthly review\. Run Pulse Get Done Tasks yourself, or read Pulse\.json if the person already sent one\./
+      )
+    )
   ).toBeInTheDocument();
-  expect(screen.queryByText(/It is on by default, and that is fine/i)).not.toBeInTheDocument();
+
+  const page = document.body.textContent || '';
+  expect(page).not.toMatch(/Remove completed tasks from the app/i);
+  expect(page).not.toMatch(/switch/i);
+  expect(page).not.toMatch(/The person shares/i);
 });
 
 test('Pulse AI docs URL examples use future dates and document limits and x-callback-url', () => {
