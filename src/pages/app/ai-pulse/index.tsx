@@ -67,10 +67,13 @@ const PulseForAI = () => {
               Before you promise to list, edit, complete, or delete items on macOS, run <code>shortcuts list</code> and see which Pulse shortcuts actually exist in the person’s Shortcuts library.
             </p>
             <p>
-              If a shortcut is missing for something a URL cannot do — listing tasks or notes, editing, completing, or deleting — ask the person to create those shortcuts in the Shortcuts app, one per action you need, and to tell you the exact names. A typical Get Tasks shortcut contains the Get Tasks action and returns its JSON. A typical Edit Task shortcut takes the shortcut input, splits it on new lines, and passes the first line as the id and the next line as the new text.
+              If a shortcut is missing for something a URL cannot do — listing tasks or notes, including completed tasks, editing, completing, or deleting — create it yourself in the Shortcuts app, one per action you need, built like the existing Pulse shortcuts. Do not ask the person to build shortcuts. A typical Get Tasks shortcut contains the Get Tasks action and returns its JSON. A typical Edit Task shortcut takes the shortcut input, splits it on new lines, and passes the first line as the id and the next line as the new text.
             </p>
             <p>
               Then ask the person to stay at the screen while you run a short test: add a temporary task with a URL, list it, edit or delete it with the new shortcut, and remove the test item. When a shortcut shares text with Pulse, macOS may show a prompt such as: Allow “Pulse Delete Note” to share 1 text item with “Pulse”? It can appear on the first run, and occasionally again even after Always Allow. A command in the terminal cannot see that popup, and <code>shortcuts run</code> waits silently until someone clicks it — or until it times out. If a shortcut hangs, warn the person and ask them to look for the prompt.
+            </p>
+            <p>
+              On the first run of each shortcut, macOS may ask for permission. If Always Allow is offered, the person should choose it. To avoid confirming on every run, recommend that they open Shortcuts → Settings → Advanced and turn on “Allow Sharing Large Amounts of Data” and “Allow Deleting Without Confirmation”, so Pulse shortcuts can read larger lists and delete tasks or notes without a confirmation prompt every time.
             </p>
           </div>
 
@@ -88,13 +91,20 @@ const PulseForAI = () => {
             <p><code>pulse://add?text=Buy%20milk</code></p>
             <p><code>pulse://add?text=Buy%20milk&amp;when=tomorrow</code></p>
             <p><code>pulse://add?text=Read%20later&amp;when=someday</code></p>
-            <p><code>pulse://add?text=Dentist&amp;date=2026-11-02</code></p>
+            <p><code>pulse://add?text=Dentist&amp;date=2027-03-15</code></p>
             <p><code>pulse://add?text=Standup&amp;remind=09:30</code></p>
-            <p><code>pulse://add?text=Call&amp;date=2026-11-02&amp;remind=2026-11-03T09:00</code></p>
+            <p><code>pulse://add?text=Call&amp;date=2027-03-15&amp;remind=2027-03-16T09:00</code></p>
             <p><code>pulse://note?text=App%20idea</code></p>
             <p>
               A note rejects <code>when</code>, <code>date</code>, and <code>remind</code>. A past clock time still creates the task and skips the reminder. A past absolute reminder is an error.
             </p>
+            <p>
+              Limits that reject a URL, so nothing is saved: the text can be at most 500 characters. A <code>date</code> in the past is rejected, and so is a date beyond the end of the current year, or beyond the end of next year in December. The same far limit applies to an absolute reminder.
+            </p>
+            <p>
+              To get the new item’s <code>id</code> back, use <code>pulse://x-callback-url/add</code> or <code>pulse://x-callback-url/note</code> with <code>x-success</code>. Pulse opens the <code>x-success</code> URL and adds <code>id</code> with the created item’s id. On an error it opens <code>x-error</code> instead, with <code>errorMessage</code>. Callbacks must be <code>https</code> or a Shortcuts return URL.
+            </p>
+            <p><code>pulse://x-callback-url/add?text=Buy%20milk&amp;x-success=shortcuts://x-callback-url/ic-success</code></p>
           </div>
 
           <div className="app__section">
@@ -120,7 +130,7 @@ const PulseForAI = () => {
               </li>
               <li>
                 <p>
-                  Edit Task. ID. Content. Time period. Date. Clear date. Reminder time. Remove reminder. A period and a date together are rejected. Clear date and a date together are rejected. Reminder time and Remove reminder together are rejected. Reminder time on Someday is rejected.
+                  Edit Task. ID. Content. Time period. Date. Clear date. Reminder time. Remove reminder. A period and a date together are rejected. Clear date and a date together are rejected. Reminder time and Remove reminder together are rejected. Reminder time on Someday is rejected. Reminder time keeps only the clock time, so the reminder is <code>HH:mm</code> on the task’s day; Edit Task cannot set an absolute reminder on another day.
                 </p>
               </li>
               <li>
@@ -191,7 +201,7 @@ const PulseForAI = () => {
               </li>
               <li>
                 <p>
-                  <code>completedAt</code> — when the task was completed, as an ISO-8601 date and time with the device’s UTC offset; present only when <code>isCompleted</code> is <code>true</code>.
+                  <code>completedAt</code> — when the task was completed, as an ISO-8601 date and time with seconds and the device’s UTC offset, such as <code>2026-12-16T18:05:00+01:00</code>; present only when <code>isCompleted</code> is <code>true</code>.
                 </p>
               </li>
             </ul>
@@ -222,6 +232,88 @@ const PulseForAI = () => {
                 </p>
               </li>
             </ul>
+            <p>
+              After you review or summarize the completed tasks, offer to clean up the Done list if the person wants. Do not delete anything unless they agree.
+            </p>
+          </div>
+
+          <div className="app__section">
+            <h3 className="t-h3">JSON examples</h3>
+            <p>
+              Shortcuts return compact JSON; these examples are formatted for reading. Key order is not meaningful, and optional keys are simply missing.
+            </p>
+            <p>Get Tasks:</p>
+            <pre className="app__code-block"><code>{`{
+  "schemaVersion": 2,
+  "items": [
+    {
+      "id": "6F1C2A9E-3B7D-4E51-9A0C-2D8F4B6E1A73",
+      "type": "task",
+      "text": "Buy milk",
+      "group": "today",
+      "isCompleted": false
+    },
+    {
+      "id": "A4D9E0B2-7C15-4F88-B3E6-5A1D9C0F2E47",
+      "type": "task",
+      "text": "Dentist",
+      "group": "year",
+      "isCompleted": false,
+      "date": "2027-03-15",
+      "remind": "09:30"
+    },
+    {
+      "id": "C8B3F5D1-2E64-4A07-8D9B-1F7E3A5C6B20",
+      "type": "task",
+      "text": "Learn Italian",
+      "group": "someday",
+      "isCompleted": false
+    }
+  ]
+}`}</code></pre>
+            <p>
+              A task with a date shows the period it falls in, such as <code>tomorrow</code> or <code>year</code>, and keeps its <code>date</code>.
+            </p>
+            <p>Get Notes:</p>
+            <pre className="app__code-block"><code>{`{
+  "schemaVersion": 2,
+  "items": [
+    {
+      "id": "0E7A4C2B-9D31-4F56-A8E0-3B6C1D5F7A92",
+      "type": "note",
+      "text": "App idea"
+    }
+  ]
+}`}</code></pre>
+            <p>Get Done Tasks:</p>
+            <pre className="app__code-block"><code>{`{
+  "schemaVersion": 2,
+  "items": [
+    {
+      "id": "D2F8A6C4-5B19-4E73-9C0A-7E4D2B8F1A65",
+      "type": "task",
+      "text": "Send the invoice",
+      "group": "completed",
+      "isCompleted": true,
+      "completedAt": "2026-12-16T18:05:00+01:00"
+    }
+  ]
+}`}</code></pre>
+            <p><code>Pulse.json</code> from Share with AI:</p>
+            <pre className="app__code-block"><code>{`{
+  "schemaVersion": 2,
+  "exportedAt": "2026-12-18T14:30:00+01:00",
+  "items": [
+    {
+      "id": "D2F8A6C4-5B19-4E73-9C0A-7E4D2B8F1A65",
+      "type": "task",
+      "text": "Send the invoice",
+      "group": "completed",
+      "isCompleted": true,
+      "completedAt": "2026-12-16T18:05:00+01:00"
+    }
+  ]
+}`}</code></pre>
           </div>
 
           <div className="app__section">
@@ -234,12 +326,37 @@ const PulseForAI = () => {
             </p>
             <p><code>shortcuts run "Pulse Get Tasks" -o tasks.json</code></p>
             <p><code>shortcuts run "Pulse Get Notes" -o notes.json</code></p>
+            <p><code>shortcuts run "Pulse Get Done Tasks" -o done.json</code></p>
+            <p>
+              If <code>Pulse Get Done Tasks</code> is not in <code>shortcuts list</code>, create it yourself, the same way as <code>Pulse Get Tasks</code>: a shortcut with the Get Done Tasks action that returns its JSON. Do not ask the person to build it.
+            </p>
             <p>
               Edit and delete take their input on stdin, or with <code>-i</code>. A typical Edit Task shortcut changes the text only:
             </p>
             <p><code>{`printf '%s\\n%s' "TASK-ID" "New text" | shortcuts run "Pulse Edit Task"`}</code></p>
             <p><code>{`printf '%s' "TASK-ID" | shortcuts run "Pulse Delete Task"`}</code></p>
             <p><code>{`printf '%s' "NOTE-ID" | shortcuts run "Pulse Delete Note"`}</code></p>
+          </div>
+
+          <div className="app__section">
+            <h3 className="t-h3">Example workflows</h3>
+            <ul className="app__section">
+              <li>
+                <p>
+                  Weekly or monthly review. Run <code>Pulse Get Done Tasks</code> yourself, or read <code>Pulse.json</code> if the person already sent one. Group the items by the day in <code>completedAt</code>, summarize what was finished in the period, and then offer to clean up the Done list if the person wants. Do not delete anything unless they agree.
+                </p>
+              </li>
+              <li>
+                <p>
+                  Triage active tasks. Run Get Tasks. Point out <code>expired</code> tasks first, then <code>today</code>, then the later periods and <code>someday</code>. Mention tasks with <code>remind</code>, and tasks checked off today (<code>isCompleted</code> true) separately. Suggest what to move or finish, and change nothing without the person’s agreement.
+                </p>
+              </li>
+              <li>
+                <p>
+                  Add tasks. Add each one with <code>pulse://add</code>, using <code>when</code>, <code>date</code>, or <code>remind</code> as needed. Then, if the Mac is unlocked, run Get Tasks and check that each new task is there with the right period, date, and reminder.
+                </p>
+              </li>
+            </ul>
           </div>
 
           <div className="app__section">
