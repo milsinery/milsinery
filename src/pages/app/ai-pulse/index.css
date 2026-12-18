@@ -1,3 +1,13 @@
 /* The AI page reuses the EULA layout. Its title and the short note for
    the person are one block (spacing in pages/app/index.css, shared
    tokens); "Instructions for AI" is a section heading of the text below. */
+
+/* JSON examples: keep line breaks, wrap long lines, scroll sideways
+   only if a single line is still wider than the column. */
+.app--pulse-ai pre.app__code-block {
+  margin: 0;
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}

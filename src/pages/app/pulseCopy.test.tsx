@@ -106,3 +106,69 @@ test('Pulse AI page opens with a note for the person, then assistant instruction
     screen.queryByText(paragraphMatching(/for a one-time test/i))
   ).not.toBeInTheDocument();
 });
+
+test('Pulse AI docs tell the assistant to keep the Done list on Share with AI and offer cleanup', () => {
+  renderPath('/apps/pulse/ai');
+
+  expect(
+    screen.getByText(paragraphMatching(/make sure the switch is off if they want to keep their Done list/i))
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText(paragraphMatching(/offer to clean up the Done list if the person wants/i))
+  ).toBeInTheDocument();
+  expect(screen.queryByText(/It is on by default, and that is fine/i)).not.toBeInTheDocument();
+});
+
+test('Pulse AI docs URL examples use future dates and document limits and x-callback-url', () => {
+  renderPath('/apps/pulse/ai');
+
+  expect(screen.getByText(/pulse:\/\/add\?text=Dentist&date=2027-03-15/)).toBeInTheDocument();
+  expect(
+    screen.getByText(/pulse:\/\/add\?text=Call&date=2027-03-15&remind=2027-03-16T09:00/)
+  ).toBeInTheDocument();
+  expect(screen.queryByText(/2026-11-0[23]/)).not.toBeInTheDocument();
+  expect(
+    screen.getByText(paragraphMatching(/the text can be at most 500 characters/i))
+  ).toBeInTheDocument();
+  expect(
+    screen.getAllByText(paragraphMatching(/pulse:\/\/x-callback-url\/add.*x-success/)).length
+  ).toBeGreaterThan(0);
+  expect(
+    screen.getByText(/Edit Task cannot set an absolute reminder/)
+  ).toBeInTheDocument();
+});
+
+test('Pulse AI docs include JSON v2 examples and the Get Done Tasks command', () => {
+  renderPath('/apps/pulse/ai');
+
+  const blocks = Array.from(document.querySelectorAll('pre.app__code-block code')).map(
+    (el) => JSON.parse(el.textContent || '')
+  );
+  expect(blocks).toHaveLength(4);
+  blocks.forEach((doc) => {
+    expect(doc.schemaVersion).toBe(2);
+    expect(Array.isArray(doc.items)).toBe(true);
+  });
+
+  const [tasks, notes, done, shared] = blocks;
+  expect(tasks.items.map((i: { group: string }) => i.group)).toEqual(['today', 'year', 'someday']);
+  expect(tasks.items[1]).toMatchObject({ date: '2027-03-15', remind: '09:30' });
+  expect(notes.items[0].type).toBe('note');
+  expect(Object.keys(notes.items[0]).sort()).toEqual(['id', 'text', 'type']);
+  expect(done.items[0]).toMatchObject({ group: 'completed', isCompleted: true });
+  expect(done.items[0].completedAt).toBeDefined();
+  expect(shared.exportedAt).toBeDefined();
+  expect(shared.items[0].group).toBe('completed');
+  blocks.forEach((doc) =>
+    doc.items.forEach((item: Record<string, unknown>) =>
+      Object.values(item).forEach((v) => expect(v).not.toBeNull())
+    )
+  );
+
+  expect(
+    screen.getByText('shortcuts run "Pulse Get Done Tasks" -o done.json')
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole('heading', { level: 3, name: 'Example workflows' })
+  ).toBeInTheDocument();
+});
