@@ -57,6 +57,25 @@ test('Pulse AI docs use someday as the undated period and keep later as a legacy
   ).not.toBeInTheDocument();
 });
 
+test('JSON format section contains schemaVersion and type, mentions completedAt, and does not contain isNote', () => {
+  renderPath('/apps/pulse/ai');
+
+  const section = screen.getByRole('heading', { level: 3, name: 'JSON format' }).closest('.app__section');
+  expect(section).not.toBeNull();
+  const text = section?.textContent ?? '';
+
+  expect(text).toContain('schemaVersion');
+  expect(text).toContain('type');
+  expect(text).toContain('completedAt');
+  expect(text).toContain('present only when isCompleted is true');
+
+  // Format 1 is named only so existing shortcuts can be updated. The current key list must not include it.
+  const currentFormat = text
+    .replace('format 1, with isNote,', 'format 1,')
+    .replace('instead of isNote,', 'instead of');
+  expect(currentFormat).not.toContain('isNote');
+});
+
 test('Pulse app page links to Connect your AI', () => {
   renderPath('/apps/pulse');
 
