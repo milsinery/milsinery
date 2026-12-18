@@ -72,6 +72,9 @@ const PulseForAI = () => {
             <p>
               Then ask the person to stay at the screen while you run a short test: add a temporary task with a URL, list it, edit or delete it with the new shortcut, and remove the test item. When a shortcut shares text with Pulse, macOS may show a prompt such as: Allow “Pulse Delete Note” to share 1 text item with “Pulse”? It can appear on the first run, and occasionally again even after Always Allow. A command in the terminal cannot see that popup, and <code>shortcuts run</code> waits silently until someone clicks it — or until it times out. If a shortcut hangs, warn the person and ask them to look for the prompt.
             </p>
+            <p>
+              On the first run of each shortcut, macOS may ask for permission. If Always Allow is offered, the person should choose it. To avoid confirming on every run, recommend that they open Shortcuts → Settings → Advanced and turn on “Allow Sharing Large Amounts of Data” and “Allow Deleting Without Confirmation”, so Pulse shortcuts can read larger lists and delete tasks or notes without a confirmation prompt every time.
+            </p>
           </div>
 
           <div className="app__section">

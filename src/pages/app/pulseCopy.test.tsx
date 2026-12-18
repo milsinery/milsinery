@@ -199,3 +199,16 @@ test('Pulse AI docs tell the assistant to create missing Pulse shortcuts itself'
     screen.getByText(paragraphMatching(/ISO-8601 date and time with seconds and the device’s UTC offset/))
   ).toBeInTheDocument();
 });
+
+test('Pulse AI docs explain macOS Shortcuts permissions for fewer Allow prompts', () => {
+  renderPath('/apps/pulse/ai');
+
+  const setup = screen.getByRole('heading', { level: 3, name: 'Set up once' }).closest('.app__section');
+  expect(setup).not.toBeNull();
+  const text = setup?.textContent ?? '';
+  expect(text).toMatch(/On the first run of each shortcut, macOS may ask for permission/);
+  expect(text).toContain('Always Allow');
+  expect(text).toContain('Shortcuts → Settings → Advanced');
+  expect(text).toContain('Allow Sharing Large Amounts of Data');
+  expect(text).toContain('Allow Deleting Without Confirmation');
+});
