@@ -67,7 +67,7 @@ const PulseForAI = () => {
               Before you promise to list, edit, complete, or delete items on macOS, run <code>shortcuts list</code> and see which Pulse shortcuts actually exist in the person’s Shortcuts library.
             </p>
             <p>
-              If a shortcut is missing for something a URL cannot do — listing tasks or notes, editing, completing, or deleting — ask the person to create those shortcuts in the Shortcuts app, one per action you need, and to tell you the exact names. A typical Get Tasks shortcut contains the Get Tasks action and returns its JSON. A typical Edit Task shortcut takes the shortcut input, splits it on new lines, and passes the first line as the id and the next line as the new text.
+              If a shortcut is missing for something a URL cannot do — listing tasks or notes, including completed tasks, editing, completing, or deleting — create it yourself in the Shortcuts app, one per action you need, built like the existing Pulse shortcuts. Do not ask the person to build shortcuts. A typical Get Tasks shortcut contains the Get Tasks action and returns its JSON. A typical Edit Task shortcut takes the shortcut input, splits it on new lines, and passes the first line as the id and the next line as the new text.
             </p>
             <p>
               Then ask the person to stay at the screen while you run a short test: add a temporary task with a URL, list it, edit or delete it with the new shortcut, and remove the test item. When a shortcut shares text with Pulse, macOS may show a prompt such as: Allow “Pulse Delete Note” to share 1 text item with “Pulse”? It can appear on the first run, and occasionally again even after Always Allow. A command in the terminal cannot see that popup, and <code>shortcuts run</code> waits silently until someone clicks it — or until it times out. If a shortcut hangs, warn the person and ask them to look for the prompt.
@@ -198,7 +198,7 @@ const PulseForAI = () => {
               </li>
               <li>
                 <p>
-                  <code>completedAt</code> — when the task was completed, as an ISO-8601 date and time with the device’s UTC offset; present only when <code>isCompleted</code> is <code>true</code>.
+                  <code>completedAt</code> — when the task was completed, as an ISO-8601 date and time with seconds and the device’s UTC offset, such as <code>2026-12-16T18:05:00+01:00</code>; present only when <code>isCompleted</code> is <code>true</code>.
                 </p>
               </li>
             </ul>
@@ -325,7 +325,7 @@ const PulseForAI = () => {
             <p><code>shortcuts run "Pulse Get Notes" -o notes.json</code></p>
             <p><code>shortcuts run "Pulse Get Done Tasks" -o done.json</code></p>
             <p>
-              If <code>Pulse Get Done Tasks</code> is not in <code>shortcuts list</code>, ask the person to create it first: a shortcut with the Get Done Tasks action that returns its JSON.
+              If <code>Pulse Get Done Tasks</code> is not in <code>shortcuts list</code>, create it yourself, the same way as <code>Pulse Get Tasks</code>: a shortcut with the Get Done Tasks action that returns its JSON. Do not ask the person to build it.
             </p>
             <p>
               Edit and delete take their input on stdin, or with <code>-i</code>. A typical Edit Task shortcut changes the text only:

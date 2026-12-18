@@ -184,3 +184,18 @@ test('Pulse AI docs include JSON v2 examples and the Get Done Tasks command', ()
     screen.getByRole('heading', { level: 3, name: 'Example workflows' })
   ).toBeInTheDocument();
 });
+
+test('Pulse AI docs tell the assistant to create missing Pulse shortcuts itself', () => {
+  renderPath('/apps/pulse/ai');
+
+  expect(
+    screen.getByText(paragraphMatching(/create it yourself in the Shortcuts app/i))
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText(paragraphMatching(/If Pulse Get Done Tasks is not in shortcuts list, create it yourself/i))
+  ).toBeInTheDocument();
+  expect(document.body.textContent || '').not.toMatch(/ask the person to create/i);
+  expect(
+    screen.getByText(paragraphMatching(/ISO-8601 date and time with seconds and the device’s UTC offset/))
+  ).toBeInTheDocument();
+});
