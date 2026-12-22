@@ -88,9 +88,18 @@ test('Pulse AI page opens with a note for the person, then assistant instruction
   renderPath('/apps/pulse/ai');
 
   expect(screen.getByRole('heading', { level: 1, name: 'Connect your AI' })).toBeInTheDocument();
-  expect(
-    screen.getByText(/give your AI assistant the link to this page/i)
-  ).toBeInTheDocument();
+
+  const intro = document.querySelector('.app__intro');
+  expect(intro).not.toBeNull();
+  const introParagraphs = Array.from(intro?.querySelectorAll(':scope > p') ?? []).map(
+    (el) => el.textContent
+  );
+  expect(introParagraphs).toEqual([
+    'Give your AI assistant the link to this page. It will walk you through the rest and help set everything up.',
+    'Works on Mac through URLs and Shortcuts, and syncs to your other devices via iCloud.',
+    'Once connected, your assistant can add tasks, view your current ones, edit or delete them, and run analytics on your tasks.',
+  ]);
+
   const instructions = screen.getByRole('heading', { level: 2, name: 'Instructions for AI' });
   expect(instructions).toHaveClass('t-h2');
   expect(
