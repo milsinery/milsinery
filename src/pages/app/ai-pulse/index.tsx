@@ -24,6 +24,12 @@ const PulseForAI = () => {
             <p>
               Give your AI assistant the link to this page. It will walk you through the rest and help set everything up.
             </p>
+            <p>
+              Works on Mac through URLs and Shortcuts, and syncs to your other devices via iCloud.
+            </p>
+            <p>
+              Once connected, your assistant can add tasks, view your current ones, edit or delete them, and run analytics on your tasks.
+            </p>
           </div>
 
           <h2 className="t-h2 appPage__section-heading">Instructions for AI</h2>

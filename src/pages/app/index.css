@@ -294,16 +294,20 @@ a.appPage__shelf:visited {
   margin-bottom: var(--app-block-gap);
 }
 
-/* The big title and the note under it are separate blocks, so the
-   standard large block gap goes between them. */
+/* The big title and the intro copy are separate blocks, so the
+   standard large block gap goes between them. Consecutive intro
+   paragraphs use the same 1vmax gap as section body text. */
 .app--pulse-ai .app__intro {
   display: flex;
   flex-direction: column;
-  gap: var(--app-block-gap);
 }
 
 .app--pulse-ai .app__intro > .appPage__head {
-  margin-bottom: 0;
+  margin-bottom: var(--app-block-gap);
+}
+
+.app--pulse-ai .app__intro > p + p {
+  margin-top: 1vmax;
 }
 
 /* A section heading belongs to the content below it: the larger gap

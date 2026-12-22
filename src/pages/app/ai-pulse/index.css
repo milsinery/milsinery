@@ -1,5 +1,5 @@
-/* The AI page reuses the EULA layout. Its title and the short note for
-   the person are one block (spacing in pages/app/index.css, shared
+/* The AI page reuses the EULA layout. Its title and the intro notes for
+   the person are separate blocks (spacing in pages/app/index.css, shared
    tokens); "Instructions for AI" is a section heading of the text below. */
 
 /* JSON examples: keep line breaks, wrap long lines, scroll sideways
