@@ -10,7 +10,7 @@ import PluginsData from './pluginsData';
 export const appPages = [...AppsData, ...MacAppsData, ...PluginsData]
   .filter((item) => item.infoLink && !item.comingSoon)
   .map((item) => ({
-    path: item.infoLink,
+    path: /** @type {string} */ (item.infoLink),
     // Short name as shown on the home page card.
     name: item.cardName || item.name,
   }));

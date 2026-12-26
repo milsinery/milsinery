@@ -94,6 +94,24 @@ test('an unknown plugin path shows Not found', () => {
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Not found');
 });
 
+test('coming-soon home cards show Soon and stay out of the Next chain', () => {
+  render(
+    <MemoryRouter initialEntries={['/']}>
+      <App />
+    </MemoryRouter>
+  );
+  expect(screen.getByRole('heading', { name: 'Mirrory' })).toBeInTheDocument();
+  expect(screen.getByText('Girl magic.')).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Origram' })).toBeInTheDocument();
+  expect(screen.getByText('Telegram client for macOS.')).toBeInTheDocument();
+  expect(screen.getAllByText('Soon')).toHaveLength(2);
+  const about = screen.getAllByRole('link', { name: /^About/ }).map((a) => a.getAttribute('href'));
+  expect(about).not.toContain('/apps/mirrory');
+  expect(about).not.toContain('/apps/origram');
+  expect(appPages.map((page) => page.path)).not.toContain('/apps/mirrory');
+  expect(appPages.map((page) => page.path)).not.toContain('/apps/origram');
+});
+
 test('home plugin cards link to their subpages with About, like the apps', () => {
   render(
     <MemoryRouter initialEntries={['/']}>
