@@ -15,7 +15,7 @@ const App = () => {
         appData.map((item) => {
           return (
             <Helmet>
-              <meta name="description" content={item.meta.content} />
+              <meta name="description" content={item.meta?.content} />
               <meta
                 name="keywords"
                 content="figma, design, development, apps"
@@ -24,8 +24,8 @@ const App = () => {
                 property="og:url"
                 content={`https://milsinery.com/#/apps/${item.infoLink}`}
               />
-              <meta property="og:title" content={item.meta.title} />
-              <meta property="og:description" content={item.meta.content} />
+              <meta property="og:title" content={item.meta?.title} />
+              <meta property="og:description" content={item.meta?.content} />
               <meta property="og:type" content="website" />
               <title>{item.name}</title>
             </Helmet>
@@ -77,9 +77,11 @@ const App = () => {
                       <span className="visually-hidden"> {name} (opens in new tab)</span>
                     </a>
                   )}
-                  <Link to={policyLink}>
-                    <span className="appPage__link t-h2">Privacy policy</span>
-                  </Link>
+                  {policyLink && (
+                    <Link to={policyLink}>
+                      <span className="appPage__link t-h2">Privacy policy</span>
+                    </Link>
+                  )}
                   {EULA && (
                     <Link to={EULA}>
                       <span className="appPage__link t-h2">Terms of Use (EULA)</span>

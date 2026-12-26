@@ -6,6 +6,10 @@ import pulseDark from '../pictures/apps/pulse_dark.png';
 import pulseDark2 from '../pictures/apps/pulse_dark.webp';
 import weatherDark from '../pictures/apps/weather_dark.png';
 import weatherDark2 from '../pictures/apps/weather_dark.webp';
+import mirrory from '../pictures/apps/mirrory.png';
+import mirrory2 from '../pictures/apps/mirrory.webp';
+import mirroryDark from '../pictures/apps/mirrory_dark.png';
+import mirroryDark2 from '../pictures/apps/mirrory_dark.webp';
 import pulseScreenshots from './pulseScreenshots';
 import weatherScreenshots from './weatherScreenshots';
 
@@ -238,6 +242,17 @@ const appsData = [
       title: 'Weather — how you feel',
     },
     isNewLabel: false
+  },
+  {
+    webp: mirrory2,
+    png: mirrory,
+    darkWebp: mirroryDark2,
+    darkPng: mirroryDark,
+    name: 'Mirrory',
+    info: 'A little bit of girl magic, right in your pocket.',
+    comments: [],
+    isNewLabel: false,
+    comingSoon: true,
   },
 ];
 
