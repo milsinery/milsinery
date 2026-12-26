@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.a446810c.css",
-    "main.js": "/static/js/main.adfafbd4.js",
+    "main.js": "/static/js/main.0b11d652.js",
     "static/js/787.ec6ca389.chunk.js": "/static/js/787.ec6ca389.chunk.js",
     "static/media/poster-watch.png": "/static/media/poster-watch.c814f939b7a4e39f34f0.png",
     "static/media/izmir-07.webp": "/static/media/izmir-07.658c6b032e27b16a7d06.webp",
@@ -73,6 +73,8 @@
     "static/media/weather_hyf.webp": "/static/media/weather_hyf.89dc6ba33b2c7646cd87.webp",
     "static/media/pulse.png": "/static/media/pulse.7d35a6b1ccada687cc35.png",
     "static/media/02-now.webp": "/static/media/02-now.64d62ea6a57c3ede59d6.webp",
+    "static/media/mirrory_dark.png": "/static/media/mirrory_dark.6f59e1bdf4e34d6080ac.png",
+    "static/media/mirrory.png": "/static/media/mirrory.af8945fd352f49e170c8.png",
     "static/media/izmir-14-thumb.webp": "/static/media/izmir-14-thumb.e1b0b6a98ee97b99622f.webp",
     "static/media/renamer.jpg": "/static/media/renamer.8ea2d4c5949ff3d1f8e9.jpg",
     "static/media/01-hey.webp": "/static/media/01-hey.4f8b8e707f416b2a95ee.webp",
@@ -88,29 +90,35 @@
     "static/media/izmir-12-thumb.webp": "/static/media/izmir-12-thumb.4d8e528a94dcfaae36a4.webp",
     "static/media/izmir-04-thumb.webp": "/static/media/izmir-04-thumb.833623ea92648a073220.webp",
     "static/media/pulse.webp": "/static/media/pulse.3e52c3655039bfb2e475.webp",
+    "static/media/origram_dark.png": "/static/media/origram_dark.2f6b48550a4077f5caa7.png",
+    "static/media/origram.png": "/static/media/origram.468b407af14ee2aad093.png",
     "static/media/izmir-15-thumb.webp": "/static/media/izmir-15-thumb.1d380e3ec94c72aa87dd.webp",
     "static/media/03-by-rule.webp": "/static/media/03-by-rule.366b51e3ca817083d406.webp",
     "static/media/pulse_dark.webp": "/static/media/pulse_dark.4b35859712a8f89d445e.webp",
     "static/media/weather_dark.webp": "/static/media/weather_dark.cc80c81cbd695651950b.webp",
     "static/media/stay_awake.png": "/static/media/stay_awake.0274797dd587ed956b3f.png",
+    "static/media/origram.webp": "/static/media/origram.42c7890eb2bb82f912ba.webp",
     "static/media/stay_awake_dark.png": "/static/media/stay_awake_dark.cf851a4c17215b490765.png",
+    "static/media/origram_dark.webp": "/static/media/origram_dark.3b265762fba5000c38fe.webp",
     "static/media/meow.png": "/static/media/meow.86b16fdba29631d10c2d.png",
     "static/media/02-stay-awake.webp": "/static/media/02-stay-awake.eafe56a967de32c92d64.webp",
     "static/media/01-allow-sleep.webp": "/static/media/01-allow-sleep.60241feea73070dcbff3.webp",
     "static/media/renamer.webp": "/static/media/renamer.ddf289c22638e4719142.webp",
     "static/media/renamer.png": "/static/media/renamer.531e72037732a8642833.png",
     "static/media/name_arc.svg": "/static/media/name_arc.61471134524423d8e7c8006e13329067.svg",
+    "static/media/mirrory_dark.webp": "/static/media/mirrory_dark.ef19044b1b30955eefe5.webp",
+    "static/media/mirrory.webp": "/static/media/mirrory.08019b70b9d20d6cb095.webp",
     "static/media/stay_awake_dark.webp": "/static/media/stay_awake_dark.48711582c256095d12b2.webp",
     "static/media/nowinside.webp": "/static/media/nowinside.7a6112f66abe03da531b.webp",
     "static/media/stay_awake.webp": "/static/media/stay_awake.52c920e022c640e06d14.webp",
     "static/media/colorFixer.webp": "/static/media/colorFixer.d7314d390e828f3775e4.webp",
     "index.html": "/index.html",
     "main.a446810c.css.map": "/static/css/main.a446810c.css.map",
-    "main.adfafbd4.js.map": "/static/js/main.adfafbd4.js.map",
+    "main.0b11d652.js.map": "/static/js/main.0b11d652.js.map",
     "787.ec6ca389.chunk.js.map": "/static/js/787.ec6ca389.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.a446810c.css",
-    "static/js/main.adfafbd4.js"
+    "static/js/main.0b11d652.js"
   ]
 }
