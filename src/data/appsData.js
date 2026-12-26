@@ -249,7 +249,7 @@ const appsData = [
     darkWebp: mirroryDark2,
     darkPng: mirroryDark,
     name: 'Mirrory',
-    info: 'Girl magic.',
+    info: 'A little bit of girl magic, right in your pocket.',
     comments: [],
     isNewLabel: false,
     comingSoon: true,

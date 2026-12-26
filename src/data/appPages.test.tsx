@@ -101,7 +101,7 @@ test('coming-soon home cards show Soon and stay out of the Next chain', () => {
     </MemoryRouter>
   );
   expect(screen.getByRole('heading', { name: 'Mirrory' })).toBeInTheDocument();
-  expect(screen.getByText('Girl magic.')).toBeInTheDocument();
+  expect(screen.getByText('A little bit of girl magic, right in your pocket.')).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Origram' })).toBeInTheDocument();
   expect(screen.getByText('Telegram client for macOS.')).toBeInTheDocument();
   expect(screen.getAllByText('Soon')).toHaveLength(2);
