@@ -221,6 +221,10 @@
     );
 }
 
+.application__fan-card--pulse {
+  aspect-ratio: 800 / 1739;
+}
+
 .application__fan-card img {
   display: block;
   width: 100%;
