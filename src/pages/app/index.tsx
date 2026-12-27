@@ -44,7 +44,11 @@ const App = () => {
                   <h1 className="appPage__title-text" tabIndex={-1}>{name === 'Weather — how you feel' ? 'Weather' : name}</h1>
                 </div>
                 {screenshots && screenshots.length > 0 && (
-                  <ScreenshotStrip name={name} shots={screenshots} />
+                  <ScreenshotStrip
+                    name={name}
+                    shots={screenshots}
+                    pulse={name === 'Pulse'}
+                  />
                 )}
                 <div className="appPage__links">
                   <a
@@ -101,7 +105,22 @@ const App = () => {
 
 type Shot = { webp: string; src: string; alt: string };
 
-export function ScreenshotStrip({ name, shots, square = false }: { name: string; shots: Shot[]; square?: boolean }) {
+export function ScreenshotStrip({
+  name,
+  shots,
+  square = false,
+  pulse = false,
+}: {
+  name: string;
+  shots: Shot[];
+  square?: boolean;
+  pulse?: boolean;
+}) {
+  const shotClass = square
+    ? 'appPage__shot appPage__shot--square'
+    : pulse
+      ? 'appPage__shot appPage__shot--pulse'
+      : 'appPage__shot';
   return (
     <div
       className={square ? 'appPage__shots appPage__shots--square' : 'appPage__shots'}
@@ -110,14 +129,14 @@ export function ScreenshotStrip({ name, shots, square = false }: { name: string;
       tabIndex={0}
     >
       {shots.map((shot) => (
-        <div className={square ? 'appPage__shot appPage__shot--square' : 'appPage__shot'} key={shot.src}>
+        <div className={shotClass} key={shot.src}>
           <picture>
             <source srcSet={shot.webp} type="image/webp" />
             <img
               src={shot.src}
               alt={shot.alt}
-              width={square ? 296 : 1242}
-              height={square ? 294 : 2688}
+              width={square ? 296 : pulse ? 800 : 1242}
+              height={square ? 294 : pulse ? 1739 : 2688}
               loading="lazy"
             />
           </picture>

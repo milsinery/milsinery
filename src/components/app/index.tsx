@@ -285,12 +285,20 @@ const Application = ({
             >
               {item.shots.map((shot, index) => (
                 <picture
-                  className="application__fan-card"
+                  className={
+                    'application__fan-card' +
+                    (infoLink === '/apps/pulse' ? ' application__fan-card--pulse' : '')
+                  }
                   key={shot.src}
                   style={{ '--fan-index': index } as CSSProperties}
                 >
                   <source srcSet={shot.webp} type="image/webp" />
-                  <img src={shot.src} alt="" width="1242" height="2688" />
+                  <img
+                    src={shot.src}
+                    alt=""
+                    width={infoLink === '/apps/pulse' ? 800 : 1242}
+                    height={infoLink === '/apps/pulse' ? 1739 : 2688}
+                  />
                 </picture>
               ))}
             </div>

@@ -52,9 +52,9 @@ const FAN = [
   { shot: 2, rot: -4, y: -0.04, z: 2 },
   { shot: 3, rot: 9, y: 0.18, z: 5 },
   { shot: 4, rot: -7, y: 0.02, z: 4 },
-  { shot: 6, rot: 4, y: -0.12, z: 6 },
-  { shot: 8, rot: -9, y: 0.14, z: 3 },
-  { shot: 9, rot: 13, y: -0.05, z: 2 },
+  { shot: 5, rot: 4, y: -0.12, z: 6 },
+  { shot: 6, rot: -9, y: 0.14, z: 3 },
+  { shot: 7, rot: 13, y: -0.05, z: 2 },
 ];
 
 const PulsePromo = () => {
@@ -124,7 +124,7 @@ const PulsePromo = () => {
                 <div className="promo__shot-enter">
                   <picture>
                     <source srcSet={s.webp} type="image/webp" />
-                    <img src={s.src} alt={s.alt} width={800} height={1731} />
+                    <img src={s.src} alt={s.alt} width={800} height={1739} />
                   </picture>
                 </div>
               </div>
